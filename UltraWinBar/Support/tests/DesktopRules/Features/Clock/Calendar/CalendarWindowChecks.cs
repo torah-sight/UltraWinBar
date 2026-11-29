@@ -337,7 +337,7 @@ internal static class CalendarWindowChecks
     private static void CheckWindows(DirectoryInfo root, Dictionary<string, string> english)
     {
         string folder = Path.Combine(root.FullName, "UltraWinBar", "UI", "Clock", "Calendar", "Window");
-        var windows = new[] { "CalendarWindow", "CalendarSettingsWindow" }.Select(name => (Name: name, Xaml: File.ReadAllText(Path.Combine(folder, name + ".xaml")), Code: File.ReadAllText(Path.Combine(folder, name + ".xaml.cs")))).ToArray();
+        var windows = new[] { "CalendarWindow", "CalendarSettingsWindow" }.Select(name => (Name: name, Xaml: File.ReadAllText(Path.Combine(folder, name + ".xaml")), Code: File.ReadAllText(Path.Combine(folder, name + ".xaml.cs")) + (name == "CalendarWindow" ? File.ReadAllText(Path.Combine(folder, "CalendarWindow.Details.cs")) : ""))).ToArray();
         var used = new HashSet<string>();
         foreach (var (name, xaml, code) in windows)
         {
@@ -833,7 +833,7 @@ internal static class CalendarWindowChecks
         // A year of months before and after is made ahead in hidden lists (when idle; the two next ones when the calendar
         // is prepared); an arrow brings a list into sight, the lists out of the year are reused, and a change of the
         // settings, the day or the evening makes them again.
-        Check(calendarCode.Contains("private const int MonthsAround = 12;") && calendarCode.Contains("int reach = IsVisible ? MonthsAround : 1;") &&
+        Check(calendarCode.Contains("private const int MonthsAround = 12;") && calendarCode.Contains("int reach = IsVisible && !warm ? MonthsAround : 1;") &&
               calendarCode.Contains("current = made.TryGetValue(start, out var had) && had.Stamp == stamp ? had.List : Make(start, now, stamp);") &&
               calendarCode.Contains("!near.Contains(pair.Key)") && calendarCode.Contains("spare.Count > 0 ? spare.Pop() : NewMonthList()") &&
               calendarCode.Contains("DispatcherPriority.ApplicationIdle") && calendarCode.Contains("() => window.MakeAround(),") && calendarCode.Contains("settingsVersion++;"),
