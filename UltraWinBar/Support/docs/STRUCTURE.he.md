@@ -13,6 +13,8 @@
 - `Assets/Languages` משתמשת בשבע קבוצות ממוספרות של עד שבעה תרגומים. מספר הקבוצה הוא חלוקה של עץ המקורות, לא הגדרת שפה.
 - `Assets/Themes` מקבצת את ערכות הנושא המובנות (Modern Glass Light ו-Modern Glass); `Assets/Resources` מקבצת תמונות, נתוני לוח ואפקטים מהודרים.
 - `Support` מכילה סקריפטים למפתחים, אריזת גרסאות, בדיקות ומסמכים.
+- `Shell/Automation` הוא מצב האוטומציה (`UltraWinBar.exe --automation NAME`): עותק של התוכנה שסקריפט מפעיל על שולחן עבודה משלו, דרך צינור הפתוח למשתמש הנוכחי בלבד. הוא שומר הגדרות ויומנים בתיקייה ש-`ULTRAWINBAR_DATA_DIR` מציינת, יש לו mutex משלו, הוא אינו כותב את אזור העבודה של ההפעלה, מסרב להתחיל על שולחן העבודה שהמשתמש עובד עליו, ומצייר בעצמו תמונות של החלונות שלו.
+- `Support/screenshots` מחזיקה את הסקריפטים שמכינים בעזרת המצב הזה את תמונות האתר: `make_site_shots.py` מצלם כל שפה בשתי ערכות הצבעים של התוכנה, מניח את התמונות על אורות ניאון ומעתיק אותן אל `site/src/content/shots`. נדרשים Python ו-Pillow.
 - `site` הוא אתר האינטרנט של התוכנה (React, TypeScript, Tailwind, Rsbuild) באנגלית, בעברית וברוסית, המפורסם ב-GitHub Pages בכתובת https://torah-sight.github.io/UltraWinBar/. יש לו `package.json` משלו, בודקי קוד (oxlint, carburetor-lint, tsgo), בדיקות ותהליך (`.github/workflows/site.yml`); מגבלות שבעת הפריטים ו-1000 השורות חלות גם על הקוד שלו, ו-`package-lock.json` אינו נכלל במגבלת השורות.
 - `Support/vendor/ManagedShell` הוא מקור ManagedShell המשולב (קומיט upstream ‏`b4521b2`, גרסה 0.0.358) הנבנה כהפניות פרויקט; ה-`README.md` שלו מונה כל תיקון מקומי. קוד משולב שומר על מבנה ה-upstream ופטור ממגבלת שבעת הפריטים ו-1000 השורות כדי שיישאר ניתן להשוואה מול ה-upstream.
 
