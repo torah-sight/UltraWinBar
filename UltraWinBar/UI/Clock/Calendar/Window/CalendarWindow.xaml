@@ -196,8 +196,11 @@
                        TextTrimming="CharacterEllipsis" />
         </DockPanel>
     </Border>
+    <!-- The two columns keep their places whatever way the language runs: the month and its grid on the left, the details (the times
+         of the day) on the right, in Hebrew too. Each part below takes the direction of the language back for its own content. -->
     <Grid Grid.Row="1"
-          Margin="9,12">
+          Margin="9,12"
+          FlowDirection="LeftToRight">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -217,7 +220,8 @@
              arrows stand over the first and the last card's edges. -->
         <DockPanel Grid.Row="0"
                    Grid.Column="0"
-                   Margin="7,0,7,10">
+                   Margin="7,0,7,10"
+                   FlowDirection="{DynamicResource flow_direction}">
             <Button x:Name="PreviousButton"
                     DockPanel.Dock="Left"
                     Content="&#x25C0;"
@@ -275,9 +279,11 @@
                      Grid.Row="1"
                      Grid.Column="0"
                      Margin="3,0"
-                     Columns="7" />
+                     Columns="7"
+                     FlowDirection="{DynamicResource flow_direction}" />
         <Grid Grid.Row="2"
-              Grid.Column="0">
+              Grid.Column="0"
+              FlowDirection="{DynamicResource flow_direction}">
             <ListBox x:Name="MonthList"
                      SelectionMode="Single"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -632,7 +638,8 @@
                 Background="{DynamicResource ModernInput}"
                 BorderBrush="{DynamicResource ModernGlassBorder}"
                 BorderThickness="1"
-                CornerRadius="8">
+                CornerRadius="8"
+                FlowDirection="{DynamicResource flow_direction}">
             <!-- The inset of the cards is the day list's: its padding and the margins of its cards (2 + 1 + 1 + 2), less the frame. -->
             <ScrollViewer x:Name="DetailsScroll"
                           Margin="6,6,6,0"

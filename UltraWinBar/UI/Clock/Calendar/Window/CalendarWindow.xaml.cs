@@ -21,6 +21,11 @@ namespace UltraWinBar
     {
         private static CalendarWindow shown;
 
+        // For the automation mode: the calendar that is open, and a way to bring it to a given day.
+        internal static CalendarWindow Current => shown;
+
+        internal void ShowDay(DateTime day) => ShowMonth(day, day);
+
         // The first day of the month in the grid: a civil month, or a Hebrew one (CalendarGrid).
         private DateTime month = CalendarGrid.MonthStart(DateTime.Today, Settings.Instance.CalendarHebrewGrid);
 

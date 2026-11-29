@@ -33,6 +33,7 @@ namespace UltraWinBar
         private DesktopActivationGuard _desktopActivationGuard;
         private HealthReporter _health;
         private WindowActivityLog _windowActivity;
+        private Automation.AutomationServer _automation;
 
         private readonly DictionaryManager _dictionaryManager;
         private readonly ExplorerMonitor _explorerMonitor;
@@ -95,6 +96,8 @@ namespace UltraWinBar
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(UpdateDesktopActivationGuard));
             StartupTimeline.Mark("Panels shown, Explorer taskbar hidden");
             Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() => StartupTimeline.Mark("UI idle")));
+            // An automation copy answers a script on its pipe once the panels are up.
+            if (Automation.AutomationMode.IsOn) _automation = new Automation.AutomationServer(Automation.AutomationCommands.HandleAsync);
         }
 
         private void App_OnExit(object sender, ExitEventArgs e)
@@ -220,6 +223,7 @@ namespace UltraWinBar
 
             Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
 
+            _automation?.Dispose();
             _explorerMonitor.Dispose();
             _health?.Dispose();
             _windowActivity?.Dispose();

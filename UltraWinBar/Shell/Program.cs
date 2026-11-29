@@ -9,7 +9,6 @@ namespace UltraWinBar
 {
     internal sealed class Program
     {
-        private const string MutexName = "UltraWinBar";
         private const int MutexAttempts = 10;
         private const int MutexWaitMs = 1000;
         private static readonly TimeSpan WorkAreaBroadcastTimeout = TimeSpan.FromSeconds(3);
@@ -25,6 +24,12 @@ namespace UltraWinBar
             if (args.Length == 6 && args[0] == "--restore-work-area")
             {
                 return RunWorkAreaWatchdog(args);
+            }
+
+            // An automation copy (--automation NAME) is switched on, or refused, before it touches anything of the user's.
+            if (Automation.AutomationMode.Enter(args) != null)
+            {
+                return 2;
             }
 
             StartupTimeline.Mark("Main entered");
@@ -61,7 +66,7 @@ namespace UltraWinBar
             try
             {
                 const int SM_CXSCREEN = 0, SM_CYSCREEN = 1, SM_CMONITORS = 80;
-                if (!RestartMarker.IsFresh() || Settings.Instance.AutoHide || GetSystemMetrics(SM_CMONITORS) != 1 ||
+                if (Automation.AutomationMode.IsOn || !RestartMarker.IsFresh() || Settings.Instance.AutoHide || GetSystemMetrics(SM_CMONITORS) != 1 ||
                     !WorkAreaMemory.TryParse(Settings.Instance.LastWorkArea, out var area, out var screen) ||
                     !screen.Equals(new NativeMethods.Rect(0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN))))
                 {
@@ -74,6 +79,12 @@ namespace UltraWinBar
 
         internal static Process StartWorkAreaWatchdog(NativeMethods.Rect workArea)
         {
+            // An automation copy never writes the work area, so there is nothing for a watchdog to give back.
+            if (Automation.AutomationMode.IsOn)
+            {
+                return null;
+            }
+
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = Application.ExecutablePath,
@@ -157,7 +168,7 @@ namespace UltraWinBar
 
         private static bool GetMutex()
         {
-            _UltraWinBarMutex = new System.Threading.Mutex(true, MutexName, out bool ok);
+            _UltraWinBarMutex = new System.Threading.Mutex(true, Automation.AutomationMode.MutexName, out bool ok);
 
             return ok;
         }

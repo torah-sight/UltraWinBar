@@ -38,6 +38,8 @@ namespace UltraWinBar.Utilities
 
         public static void Apply(NativeMethods.Rect workArea, uint UltraWinBarProcessId)
         {
+            // The work area belongs to the whole session, not to a desktop: an automation copy must not move the user's.
+            if (UltraWinBar.Automation.AutomationMode.IsOn) return;
             if (IsCurrent(workArea)) return;
             if (!NativeMethods.SystemParametersInfo((int)NativeMethods.SPI.SETWORKAREA, 0, ref workArea, 0))
             {
@@ -245,8 +247,7 @@ namespace UltraWinBar.Utilities
         /// <summary>For the tests: another place for the file.</summary>
         internal static string PathOverride { get; set; }
 
-        internal static string FilePath => PathOverride ?? System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UltraWinBar", "restarting");
+        internal static string FilePath => PathOverride ?? "restarting".InLocalAppData();
 
         internal static void Create()
         {

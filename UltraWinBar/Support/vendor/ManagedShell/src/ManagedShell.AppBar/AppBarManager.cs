@@ -21,6 +21,9 @@ namespace ManagedShell.AppBar
         // UltraWinBar: cross-process forward to Explorer's tray must not block on a hung Explorer.
         private const uint ForwardTimeoutMs = 500;
 
+        // UltraWinBar: the work area is the session's, not a desktop's. A copy run on another desktop (automation) must not write it.
+        public static bool WorkAreaWritesDisabled { get; set; }
+
         public List<AppBarWindow> AppBars { get; } = new List<AppBarWindow>();
         public List<AppBarWindow> AutoHideBars { get; } = new List<AppBarWindow>();
         public List<AppBarWindow> OverlappingBars { get; } = new List<AppBarWindow>();
@@ -610,6 +613,7 @@ namespace ManagedShell.AppBar
 
         public void SetWorkArea(AppBarScreen screen)
         {
+            if (WorkAreaWritesDisabled) return;
             Rect rc = GetWorkArea(screen, false, true, IntPtr.Zero);
 
             SystemParametersInfo((int)SPI.SETWORKAREA, 1, ref rc, (uint)(SPIF.UPDATEINIFILE | SPIF.SENDWININICHANGE));
@@ -617,6 +621,7 @@ namespace ManagedShell.AppBar
 
         public static void ResetWorkArea()
         {
+            if (WorkAreaWritesDisabled) return;
             if (EnvironmentHelper.IsAppRunningAsShell)
             {
                 // TODO this is wrong for multi-display

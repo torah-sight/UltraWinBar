@@ -58,6 +58,7 @@ Step("StartupChecks", () => StartupChecks.Run());
 Step("TaskOrderAuditChecks", () => TaskOrderAuditChecks.Run());
 Step("TaskButtonSizingChecks", () => TaskButtonSizingChecks.Run());
 Step("WindowActivityLogChecks", () => WindowActivityLogChecks.Run());
+Step("AutomationChecks", () => AutomationChecks.Run(args, repositoryRoot));
 Step("WindowDictionaryChecks", () => WindowDictionaryChecks.Run());
 Step("GhostSweepChecks", () => GhostSweepChecks.Run());
 Step("StartMenuFadeChecks", () => StartMenuFadeChecks.Run());
