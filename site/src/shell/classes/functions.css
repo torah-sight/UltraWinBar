@@ -121,64 +121,81 @@
     @apply type-body tone-neutral-subtle;
   }
 
-  /* The sample month. */
-  .calendar-mock {
-    @apply pattern-panel shape-mock-wide layout-stack tone-surface-raised;
+  /* The pictures of the program, and the viewer that enlarges them. */
+  .shot-figure {
+    @apply layout-figure tone-neutral-plain;
   }
-  .calendar-month {
+  .shot-button {
+    @apply shape-shot layout-clip effect-raised focus-ring motion-fade behavior-zoom tone-surface-sunken;
+  }
+  .shot-image {
+    @apply shape-picture layout-block tone-neutral-inherit;
+  }
+  .shot-caption {
+    @apply layout-caption tone-neutral-plain;
+  }
+  .shot-title {
     @apply type-title tone-neutral-plain;
   }
-  .calendar-weekdays {
-    @apply layout-days tone-neutral-plain;
+  .shot-text {
+    @apply type-body tone-neutral-subtle;
   }
-  .weekday-cell {
-    @apply type-small type-center tone-neutral-subtle;
+  .hero-shots {
+    @apply layout-figure tone-neutral-plain;
   }
-  .calendar-grid {
-    @apply layout-days tone-neutral-plain;
+  .shot-theme {
+    @apply layout-wrap tone-neutral-plain;
   }
-  .day-cell {
-    @apply shape-cell layout-cell tone-surface-sunken;
-
-    &[data-kind="shabbat"] {
-      @apply tone-accent-soft;
-    }
-
-    &[data-kind="minor"] {
-      @apply tone-accent-outline;
-    }
-
-    &[data-kind="chodesh"] {
-      @apply tone-neutral-outline;
-    }
-
-    &[data-kind="today"] {
-      @apply tone-accent-solid;
-    }
+  .shot-theme-label {
+    @apply type-label tone-neutral-subtle;
   }
-  .day-hebrew {
-    @apply type-number tone-neutral-inherit;
-  }
-  .day-civil {
-    @apply type-small tone-neutral-inherit;
-  }
-  .calendar-legend {
+  .shot-switch {
     @apply layout-wrap shape-stack-end tone-neutral-plain;
   }
-  .legend-chip {
-    @apply pattern-chip shape-outline type-small tone-neutral-outline;
-
-    &[data-kind="shabbat"] {
-      @apply tone-accent-soft;
-    }
-
-    &[data-kind="minor"] {
-      @apply tone-accent-outline;
-    }
-
-    &[data-kind="today"] {
-      @apply tone-accent-solid;
-    }
+  .lightbox-theme {
+    @apply layout-corner-start tone-neutral-plain;
+  }
+  .shot-spotlight {
+    @apply shape-spotlight shape-stack-wide tone-neutral-plain;
+  }
+  .shot-pair {
+    @apply layout-pair shape-stack-wide tone-neutral-plain;
+  }
+  .shot-trio {
+    @apply layout-trio shape-stack-wide tone-neutral-plain;
+  }
+  .lightbox-dialog {
+    @apply layout-overlay shape-overlay effect-glass tone-surface-raised;
+  }
+  .lightbox-scrim {
+    @apply layout-cover shape-cover behavior-passive tone-neutral-inherit;
+  }
+  .lightbox-figure {
+    @apply layout-viewer shape-viewer tone-neutral-plain;
+  }
+  .lightbox-image {
+    @apply shape-viewer-image layout-block tone-neutral-inherit;
+  }
+  .lightbox-caption {
+    @apply layout-caption type-viewer-caption tone-neutral-plain;
+  }
+  .lightbox-title {
+    @apply type-title tone-neutral-plain;
+  }
+  .lightbox-text {
+    @apply type-body tone-neutral-subtle;
+  }
+  .lightbox-count {
+    @apply type-number tone-neutral-subtle;
+  }
+  .lightbox-close {
+    @apply pattern-round layout-corner-top tone-neutral-soft;
+  }
+  .lightbox-previous {
+    @apply pattern-round layout-edge-start motion-center-y tone-neutral-soft;
+  }
+  .lightbox-next {
+    @apply pattern-round layout-edge-end motion-center-y tone-neutral-soft;
   }
 
   /* The theme. */

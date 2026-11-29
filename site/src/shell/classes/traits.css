@@ -50,8 +50,29 @@
 @utility shape-bar-mock {
   @apply rounded-2xl border px-3 py-2.5;
 }
-@utility shape-cell {
-  @apply min-h-14 rounded-lg border p-1.5 sm:min-h-16;
+@utility shape-spotlight {
+  @apply mx-auto max-w-3xl;
+}
+@utility shape-round {
+  @apply size-11 rounded-full;
+}
+@utility shape-shot {
+  @apply w-full rounded-2xl border;
+}
+@utility shape-picture {
+  @apply aspect-video w-full object-cover;
+}
+@utility shape-viewer-image {
+  @apply max-h-[76vh] w-auto max-w-full rounded-xl;
+}
+@utility shape-overlay {
+  @apply m-0 h-full max-h-none w-full max-w-none border-0 p-4 sm:p-8;
+}
+@utility shape-cover {
+  @apply size-full;
+}
+@utility shape-viewer {
+  @apply m-0 max-h-full max-w-6xl;
 }
 @utility shape-swatch {
   @apply size-7 rounded-full;
@@ -67,9 +88,6 @@
 }
 @utility shape-stack-wide {
   @apply mt-10;
-}
-@utility shape-mock-wide {
-  @apply mx-auto w-full max-w-xl;
 }
 
 /* type: font, size, spacing and alignment of text. */
@@ -103,6 +121,12 @@
 @utility type-center {
   @apply text-center;
 }
+@utility type-glyph {
+  @apply text-2xl leading-none;
+}
+@utility type-viewer-caption {
+  @apply text-center text-sm text-pretty;
+}
 @utility type-brand {
   @apply text-lg font-bold tracking-tight;
 }
@@ -135,20 +159,56 @@
 @utility layout-split {
   @apply grid items-center gap-10 lg:grid-cols-2;
 }
-@utility layout-days {
-  @apply grid grid-cols-7 gap-1.5;
-}
 @utility layout-nav {
   @apply hidden items-center gap-1 lg:flex;
 }
 @utility layout-sticky {
   @apply sticky top-0 z-20;
 }
-@utility layout-cell {
-  @apply flex flex-col justify-between;
-}
 @utility layout-page-column {
   @apply flex flex-col;
+}
+@utility layout-figure {
+  @apply flex flex-col gap-3;
+}
+@utility layout-caption {
+  @apply flex flex-col gap-1;
+}
+@utility layout-pair {
+  @apply grid gap-8 lg:grid-cols-2;
+}
+@utility layout-trio {
+  @apply grid gap-8 lg:grid-cols-3;
+}
+@utility layout-corner-top {
+  @apply absolute end-4 top-4 z-20;
+}
+@utility layout-glyph {
+  @apply flex items-center justify-center;
+}
+@utility layout-block {
+  @apply block;
+}
+@utility layout-clip {
+  @apply overflow-hidden;
+}
+@utility layout-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+}
+@utility layout-cover {
+  @apply absolute inset-0;
+}
+@utility layout-viewer {
+  @apply relative z-10 flex flex-col items-center gap-3;
+}
+@utility layout-corner-start {
+  @apply absolute start-4 top-4 z-20;
+}
+@utility layout-edge-start {
+  @apply absolute start-4 top-1/2 z-20;
+}
+@utility layout-edge-end {
+  @apply absolute end-4 top-1/2 z-20;
 }
 @utility layout-fixed {
   @apply shrink-0;
@@ -160,6 +220,10 @@
 }
 @utility motion-fade {
   @apply transition-colors duration-150;
+}
+
+@utility motion-center-y {
+  @apply -translate-y-1/2;
 }
 
 /* focus: outline and ring. */
@@ -181,6 +245,12 @@
 /* behavior: cursor, selection, pointer events. */
 @utility behavior-clickable {
   @apply cursor-pointer select-none;
+}
+@utility behavior-passive {
+  @apply cursor-default;
+}
+@utility behavior-zoom {
+  @apply cursor-zoom-in;
 }
 @utility behavior-anchor {
   @apply scroll-mt-16;

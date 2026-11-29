@@ -19,18 +19,29 @@ const memoryStorage = (initial: Record<string, string> = {}) => {
 };
 
 describe('the preferences', () => {
-    it('start in English with the light theme', () => {
+    it('start in English with the light theme, for the page and for the pictures', () => {
         const {scope, dispose} = createAppScope();
-        expect(scope.get(prefsToken).getData()).toEqual({locale: 'en', theme: 'light'});
+        expect(scope.get(prefsToken).getData()).toEqual({locale: 'en', theme: 'light', shotTheme: 'light'});
         dispose();
     });
 
-    it('change the language and the theme', () => {
+    it('change the language and the theme of the page, and leave the theme of the pictures as it was', () => {
         const {scope, dispose} = createAppScope();
         const prefs = scope.get(prefsToken);
         prefs.setLocale('he');
         prefs.setTheme('dark');
-        expect(prefs.getData()).toEqual({locale: 'he', theme: 'dark'});
+        expect(prefs.getData()).toEqual({locale: 'he', theme: 'dark', shotTheme: 'light'});
+        dispose();
+    });
+
+    it('change the theme of the pictures apart from the theme of the page', () => {
+        const {scope, dispose} = createAppScope();
+        const prefs = scope.get(prefsToken);
+        prefs.setShotTheme('dark');
+        expect(prefs.getData()).toEqual({locale: 'en', theme: 'light', shotTheme: 'dark'});
+        prefs.setTheme('dark');
+        prefs.setShotTheme('light');
+        expect(prefs.getData()).toEqual({locale: 'en', theme: 'dark', shotTheme: 'light'});
         dispose();
     });
 

@@ -33,9 +33,6 @@
 @utility tone-accent-plain {
   @apply text-accent-ink focus-visible:outline-accent-edge;
 }
-@utility tone-accent-outline {
-  @apply border-accent-edge text-accent-ink focus-visible:outline-accent-edge;
-}
 @utility tone-surface-page {
   @apply bg-surface-page text-neutral-ink border-neutral-edge;
 }

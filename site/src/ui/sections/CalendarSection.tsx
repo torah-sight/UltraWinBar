@@ -5,11 +5,12 @@ import type {IItem} from '#src/i18n/messages/types.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {ItemCard} from '#src/ui/common/ItemCard.tsx';
 import {SectionFrame} from '#src/ui/common/SectionFrame.tsx';
-import {CalendarMock} from '#src/ui/mock/CalendarMock.tsx';
+import {ShotFigure} from '#src/ui/gallery/ShotFigure.tsx';
+import {ShotThemeSwitch} from '#src/ui/gallery/ShotThemeSwitch.tsx';
 
 const renderItem = (item: IItem): ReactNode => <ItemCard key={item.title} item={item} />;
 
-/** The Jewish calendar: a drawing of its month grid and a card for each of its capabilities. */
+/** The Jewish calendar: two pictures of it (an ordinary day and a festival) and a card for each of its capabilities. */
 export class CalendarSection extends ScopedAntiHookComponent {
     /** The section. */
     public render(): ReactNode {
@@ -17,7 +18,13 @@ export class CalendarSection extends ScopedAntiHookComponent {
         const t = MESSAGES[locale].calendar;
         return (
             <SectionFrame id="calendar" title={t.title} lead={t.lead}>
-                <CalendarMock />
+                <div className="shot-switch">
+                    <ShotThemeSwitch />
+                </div>
+                <div className="shot-pair">
+                    <ShotFigure id="calendar" />
+                    <ShotFigure id="calendar-hanukkah" />
+                </div>
                 <div className="item-grid-four">{t.items.map(renderItem)}</div>
             </SectionFrame>
         );

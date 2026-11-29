@@ -1,7 +1,6 @@
 import {describe, expect, it} from '@rstest/core';
 import {ACCENTS} from '#src/content/accents.ts';
 import {docUrl} from '#src/content/docUrl.ts';
-import {KISLEV} from '#src/content/kislev.ts';
 import {LANGUAGE_NAMES} from '#src/content/languages.ts';
 import {LOCALES} from '#src/i18n/locales.ts';
 import {MESSAGES} from '#src/i18n/messages/messages.ts';
@@ -18,24 +17,6 @@ describe('the accents', () => {
         for (const locale of LOCALES) {
             expect(Object.keys(MESSAGES[locale].themes.accentNames)).toEqual([...ACCENTS]);
         }
-    });
-});
-
-describe('the sample month', () => {
-    it('fills five weeks of seven days: thirty days between the blanks', () => {
-        expect(KISLEV).toHaveLength(35);
-        expect(KISLEV.filter((cell) => cell.kind !== 'blank')).toHaveLength(30);
-    });
-
-    it('shades the Shabbatot of Kislev 5787 (the 25th is dressed as Hanukkah), 7 days apart', () => {
-        const shabbat = KISLEV.filter((cell) => cell.kind === 'shabbat').map((cell) => Number(cell.hebrew));
-        expect(shabbat).toEqual([4, 11, 18]);
-    });
-
-    it('begins Hanukkah on the 25th and ends the month on Rosh Chodesh', () => {
-        const minor = KISLEV.filter((cell) => cell.kind === 'minor').map((cell) => Number(cell.hebrew));
-        expect(minor).toEqual([25, 26, 27, 28, 29]);
-        expect(KISLEV.findLast((cell) => cell.kind !== 'blank')?.kind).toBe('chodesh');
     });
 });
 

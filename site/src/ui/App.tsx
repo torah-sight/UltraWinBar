@@ -7,6 +7,7 @@ import {textDir} from '#src/i18n/textDir.ts';
 import type {IPrefs, Theme} from '#src/stores/prefs/PrefsStore.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {Footer} from '#src/ui/common/Footer.tsx';
+import {Lightbox} from '#src/ui/gallery/Lightbox.tsx';
 import {Header} from '#src/ui/header/Header.tsx';
 import {CalendarSection} from '#src/ui/sections/CalendarSection.tsx';
 import {FeaturesSection} from '#src/ui/sections/FeaturesSection.tsx';
@@ -14,6 +15,7 @@ import {HeroSection} from '#src/ui/sections/HeroSection.tsx';
 import {InstallSection} from '#src/ui/sections/InstallSection.tsx';
 import {LanguagesSection} from '#src/ui/sections/LanguagesSection.tsx';
 import {LinksSection} from '#src/ui/sections/LinksSection.tsx';
+import {SetupSection} from '#src/ui/gallery/SetupSection.tsx';
 import {ThemesSection} from '#src/ui/sections/ThemesSection.tsx';
 
 /** The language from the preferences. */
@@ -62,12 +64,14 @@ export class App extends ScopedAntiHookComponent {
                     <HeroSection />
                     <FeaturesSection />
                     <CalendarSection />
+                    <SetupSection />
                     <ThemesSection />
                     <LanguagesSection />
                     <InstallSection />
                     <LinksSection />
                 </main>
                 <Footer />
+                <Lightbox />
             </div>
         );
     }

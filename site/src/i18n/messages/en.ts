@@ -11,7 +11,14 @@ export const EN: IMessages = {
     themeLight: 'Light',
     themeDark: 'Dark',
     menu: 'Sections',
-    nav: {features: 'Features', calendar: 'Jewish calendar', themes: 'Themes', languages: 'Languages', install: 'Download'},
+    nav: {
+        features: 'Features',
+        calendar: 'Jewish calendar',
+        setup: 'Set up',
+        themes: 'Themes',
+        languages: 'Languages',
+        install: 'Download'
+    },
     hero: {
         eyebrow: 'Windows 7 to 11 · open source',
         title: 'Your Windows taskbar, in glass.',
@@ -52,11 +59,48 @@ export const EN: IMessages = {
             {title: 'Yahrzeits', text: 'Memorial days of 365 figures in 13 categories, each date confirmed by two sources, with a candle in the cell and a button to copy or look up a name.'},
             {title: 'Places and time zones', text: 'Three time zones, and a Hebrew day that turns at the sunset of the place, in the language of the program.'}
         ],
-        month: 'Kislev',
-        shabbat: 'Shabbat',
-        hanukkah: 'Hanukkah',
-        roshChodesh: 'Rosh Chodesh',
-        today: 'Today'
+        month: 'Kislev'
+    },
+    setup: {
+        title: 'Turn it on in three steps',
+        lead: 'The Hebrew calendar is off until you ask for it. Everything is set in the program itself, with nothing to install or look up.'
+    },
+    shots: {
+        screen: {
+            title: 'Four panels, one for each side',
+            caption: 'Panels on all four sides of the screen: windows are put on the panel you choose, and the clock and the notification area have a side of their own.'
+        },
+        clocks: {
+            title: 'Three clocks and the Hebrew date',
+            caption: 'Up to three time zones with their names, the weekday as a number and the Hebrew date. A click on the date opens the calendar.'
+        },
+        calendar: {
+            title: 'The Jewish calendar',
+            caption: 'A month of days with their Hebrew dates, festivals and the weekly portion; on the right, for the chosen day, the Daf Yomi, yahrzeits, the times of the day and the molad.'
+        },
+        'calendar-hanukkah': {
+            title: 'A festival day',
+            caption: 'The first day of Hanukkah: the candles of the day, the maftir and haftarah of the Shabbat, the complete Hallel, and the times with the candle lighting.'
+        },
+        'settings-date': {
+            title: 'Step 1: turn on the Hebrew date',
+            caption: 'Right-click a panel, choose Properties, then Notification area, Hebrew date, and tick "Show Hebrew date and numbered weekdays".'
+        },
+        'settings-zones': {
+            title: 'Step 2: the time zones and the place',
+            caption: 'On the Time zones tab choose up to three zones and, with Choose..., the place of each: the Hebrew date, the change of the day and the times of the day follow it.'
+        },
+        'calendar-place': {
+            title: 'Step 3: the place of the times of the day',
+            caption: 'In the calendar press the gear (Settings...): the place of the zone, the zone the date and the times go by, and the yahrzeits to show.'
+        }
+    },
+    gallery: {
+        theme: 'Program screenshots:',
+        open: 'Enlarge',
+        close: 'Close',
+        previous: 'Previous picture',
+        next: 'Next picture'
     },
     themes: {
         title: 'Modern Glass',

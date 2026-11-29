@@ -30,7 +30,11 @@ const boot = (): void => {
     const urlLocale = localeFromPath(window.location.pathname);
     if (urlLocale !== null) prefs.setLocale(urlLocale);
     else if (!saved) prefs.setLocale(localeFromTags(window.navigator.languages));
-    if (!saved) prefs.setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (!saved) {
+        const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        prefs.setTheme(preferred);
+        prefs.setShotTheme(preferred);
+    }
     createRoot(container).render(
         <StrictMode>
             <CarburetorProvider scope={scope}>

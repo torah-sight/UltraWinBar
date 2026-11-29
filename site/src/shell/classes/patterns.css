@@ -14,6 +14,9 @@
 @utility pattern-panel {
   @apply shape-panel effect-glass;
 }
+@utility pattern-round {
+  @apply shape-round type-glyph layout-glyph focus-ring motion-fade behavior-clickable;
+}
 @utility pattern-tile {
   @apply shape-tile layout-fixed motion-fade;
 }

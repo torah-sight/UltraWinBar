@@ -4,9 +4,10 @@ import {LINKS} from '#src/content/links.ts';
 import {MESSAGES} from '#src/i18n/messages/messages.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {ExternalLink} from '#src/ui/common/ExternalLink.tsx';
-import {PanelMock} from '#src/ui/mock/PanelMock.tsx';
+import {ShotFigure} from '#src/ui/gallery/ShotFigure.tsx';
+import {ShotThemeSwitch} from '#src/ui/gallery/ShotThemeSwitch.tsx';
 
-/** The first screen: what the program is, the two ways on (download, source) and a drawing of its panel. */
+/** The first screen: what the program is, the two ways on (download, source) and the screen with its four panels. */
 export class HeroSection extends ScopedAntiHookComponent {
     /** The screen. */
     public render(): ReactNode {
@@ -23,7 +24,10 @@ export class HeroSection extends ScopedAntiHookComponent {
                         <ExternalLink kind="secondary" href={LINKS.repo} label={t.source} />
                     </div>
                 </div>
-                <PanelMock />
+                <div className="hero-shots">
+                    <ShotFigure id="screen" eager />
+                    <ShotThemeSwitch />
+                </div>
             </section>
         );
     }
