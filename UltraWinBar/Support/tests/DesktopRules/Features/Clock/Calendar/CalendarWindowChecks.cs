@@ -775,7 +775,7 @@ internal static class CalendarWindowChecks
         int cardStart = calendarCode.IndexOf("private Panel Card(FrameworkElement heading)", StringComparison.Ordinal);
         string cardCode = calendarCode.Substring(cardStart, calendarCode.IndexOf("private TextBlock Heading(", cardStart, StringComparison.Ordinal) - cardStart);
         Check(!calendarXaml.Contains("Grid.ColumnSpan") && Regex.IsMatch(calendarXaml, @"<Border Grid\.Row=""0""\s+Grid\.RowSpan=""3""\s+Grid\.Column=""1""\s+Margin=""10,-7,0,0""\s+Background=""\{DynamicResource ModernInput\}""\s+BorderBrush=""\{DynamicResource ModernGlassBorder\}""") &&
-              Regex.IsMatch(calendarXaml, @"<DockPanel Grid\.Row=""0""\s+Grid\.Column=""0""\s+Margin=""7,0,7,10"">") && calendarXaml.Contains("Margin=\"3,0\"") &&
+              Regex.IsMatch(calendarXaml, @"<DockPanel Grid\.Row=""0""\s+Grid\.Column=""0""\s+Margin=""7,0,7,10""(\s+FlowDirection=""\{DynamicResource flow_direction\}"")?>") && calendarXaml.Contains("Margin=\"3,0\"") &&
               cardCode.Contains("ModernGlass") && !cardCode.Contains("BorderBrush") && !cardCode.Contains("BorderThickness"),
             "The month row is over the grid only, in line with its cards; the details are a block like the day list, and their cards have no frames.");
         // The grid switches between civil and Hebrew months; the arrows, PageUp/PageDown and the keys follow the kind shown.
