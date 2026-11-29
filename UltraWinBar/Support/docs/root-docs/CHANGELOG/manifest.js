@@ -1,0 +1,13 @@
+export default [
+  "title",
+  "v3-intro",
+  "v3-window",
+  "v3-cell",
+  "v3-details",
+  "v3-zmanim",
+  "v3-days",
+  "v3-yahrzeits",
+  "v3-changed",
+  "v3-fixed",
+  "earlier"
+]

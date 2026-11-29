@@ -1,0 +1,48 @@
+name: Docs
+
+# The README and the documents are written in English, Hebrew and Russian with polydoc: the generated files must match
+# their units (root-docs/). Runs only when a document, a unit or the builder changes.
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'root-docs/**'
+      - 'README*.md'
+      - 'UltraWinBar/Support/docs/**'
+      - '.github/workflows/docs.yml'
+  pull_request:
+    branches: [ master ]
+    paths:
+      - 'root-docs/**'
+      - 'README*.md'
+      - 'UltraWinBar/Support/docs/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  docs:
+    name: Documents match their units
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Setup Node
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: UltraWinBar/Support/docs/package-lock.json
+
+    - name: Install polydoc
+      working-directory: UltraWinBar/Support/docs
+      run: npm ci
+
+    - name: Check the documents
+      working-directory: UltraWinBar/Support/docs
+      run: npm run docs:check

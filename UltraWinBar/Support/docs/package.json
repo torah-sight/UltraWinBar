@@ -1,0 +1,17 @@
+{
+  "name": "ultrawinbar-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the documents of UltraWinBar in English, Hebrew and Russian from the units of root-docs/ with polydoc.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "docs:build": "node build-docs.mjs",
+    "docs:check": "node build-docs.mjs --check"
+  },
+  "dependencies": {
+    "@ktav-lang/polydoc": "0.1.1"
+  }
+}

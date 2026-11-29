@@ -2,11 +2,13 @@ UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the ups
 
 # UltraWinBar
 
+**Languages:** **English** · [עברית](README.he.md) · [Русский](README.ru.md)
+
 [Changelog](UltraWinBar/Support/docs/CHANGELOG.md)
 
 [Source tree and build instructions](UltraWinBar/Support/docs/STRUCTURE.md)
 
-[Jewish calendar: how it works and where the data comes from](UltraWinBar/Support/docs/clock-calendar.md)
+[Jewish calendar: what it does, how it works and where the data comes from](UltraWinBar/Support/docs/clock-calendar.md)
 
 [Modern Glass theme](UltraWinBar/Support/docs/modern-theme.md)
 
@@ -37,7 +39,7 @@ UltraWinBar is based on the [ManagedShell](https://github.com/cairoshell/Managed
 - The Jewish calendar, opened from the Hebrew date (see below)
 - Pinned applications per panel and per virtual desktop (see below)
 - Modern Glass themes with a choice of accent color, and custom theme support
-- 46 languages
+- 47 languages
 
 ## Themes
 - Modern Glass Light - the default: slate surfaces with the blur, dark text
@@ -55,55 +57,10 @@ Turn on the Hebrew date next to the clock in Properties (Notification area), and
 - **Places and time zones**: the clock has the computer's time zone and two more, and the calendar goes by the one it is told to, with that zone's own place; the Hebrew day turns at the sunset of the place. Festivals and readings follow the Land of Israel or the diaspora by the place's country.
 - **Languages**: every label of the calendar is in all 46 languages; the names of the Shabbatot, the fasts, the books of the haftarot and the tractates are in English, Russian and Hebrew.
 
-The times are computed by the program from the sun's coordinates, by the commonly kept opinions. More in [the calendar's notes](UltraWinBar/Support/docs/clock-calendar.md).
+The times are computed by the program from the sun's coordinates, by the commonly kept opinions. Every feature has a block of its own in [the calendar's notes](UltraWinBar/Support/docs/clock-calendar.md).
 
 ## Supported languages
-- Arabic (العربية)
-- Basque (euskara)
-- Belarusian (беларуская)
-- Bulgarian (български)
-- Catalan (català)
-- Chinese (Simplified) (中文(简体))
-- Chinese (Traditional) (中文(繁體))
-- Croatian (hrvatski)
-- Czech (čeština)
-- Danish (dansk)
-- Dutch (Nederlands)
-- English
-- English (United Kingdom)
-- Finnish (Suomi)
-- French (français)
-- German (Deutsch)
-- Greek (ελληνικά)
-- Hebrew (עברית)
-- Hungarian (magyar)
-- Icelandic (íslenska)
-- Indonesian (Indonesia)
-- Italian (italiano)
-- Japanese (日本語)
-- Korean (한국어)
-- Latvian (latviešu)
-- Lithuanian (lietuvių)
-- Luxembourgish (Lëtzebuergesch)
-- Macedonian (Македонски)
-- Malay (Melayu)
-- Maltese (Malti)
-- Norsk (bokmål)
-- Persian (فارسی)
-- Polish (polski)
-- Portuguese (português)
-- Romanian (română)
-- Russian (русский)
-- Serbian (Cyrillic) (српски)
-- Serbian (Latin) (srpski)
-- Slovak (slovenčina)
-- Spanish (español)
-- Swedish (svenska)
-- Thai (ไทย)
-- Turkish (Türkçe)
-- Ukrainian (українська)
-- Vietnamese (Tiếng Việt)
-- Welsh (Cymraeg)
+Arabic (العربية), Basque (euskara), Belarusian (беларуская), Bulgarian (български), Catalan (català), Chinese (Simplified) (中文(简体)), Chinese (Traditional) (中文(繁體)), Croatian (hrvatski), Czech (čeština), Danish (dansk), Dutch (Nederlands), English, English (United Kingdom), Finnish (Suomi), French (français), German (Deutsch), Greek (ελληνικά), Hebrew (עברית), Hungarian (magyar), Icelandic (íslenska), Indonesian (Indonesia), Italian (italiano), Japanese (日本語), Korean (한국어), Latvian (latviešu), Lithuanian (lietuvių), Luxembourgish (Lëtzebuergesch), Macedonian (Македонски), Malay (Melayu), Maltese (Malti), Norsk (bokmål), Persian (فارسی), Polish (polski), Portuguese (português), Romanian (română), Russian (русский), Serbian (Cyrillic) (српски), Serbian (Latin) (srpski), Slovak (slovenčina), Slovenian (slovenščina), Spanish (español), Swedish (svenska), Thai (ไทย), Turkish (Türkçe), Ukrainian (українська), Vietnamese (Tiếng Việt), Welsh (Cymraeg).
 
 ## Custom languages and themes
 UltraWinBar supports custom languages and themes.
@@ -153,7 +110,6 @@ directory and the shortcut's administrator flag are retained.
 This does not intercept links/documents launched from other applications or
 change file/URL associations. Tray activation keeps its existing behavior.
 Keyboard-modified desktop clicks are left to Windows.
-
 
 Panel assignments, pinned applications, and task order are saved by virtual
 desktop ID. Restarting UltraWinBar preserves these settings for already-running
