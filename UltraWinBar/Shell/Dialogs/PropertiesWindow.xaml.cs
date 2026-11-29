@@ -105,7 +105,10 @@ namespace UltraWinBar
             {
                 LoadPreviewHeight();
                 LoadAccent();
-                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(ReloadStyles));
+                // In the same turn as the theme (the manager has already changed it): a turn later the window would show
+                // the new brushes under the styles of the previous theme.
+                if (Dispatcher.CheckAccess()) ReloadStyles();
+                else Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(ReloadStyles));
             }
             else if (e.PropertyName == nameof(Settings.Language))
             {

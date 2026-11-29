@@ -63,7 +63,7 @@ The first alpha of 3.0. The major number is for the Jewish calendar, which has g
 ### Changed
 
 - The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
-- A theme change merges the brushes it derives (the accent's layers, the panel's fills) as one dictionary instead of putting about seventy keys into the application's resources one by one, each of which made every window refresh its references; the log tells how long each step took, and a busy UI thread is named when it is free again.
+- A theme change puts the new theme together off to the side (its file and the brushes it derives, the accent's layers and the panel's fills, as one layer) and merges it in one step, the previous one going after it, instead of removing the old theme, leaving the base alone for a moment and putting about seventy keys into the application's resources one by one: the windows no longer show the plain system look for an instant while the theme changes, and they are walked twice instead of six times. The base is read once; the Properties window restyles in the same turn. The log tells how long each step took, and a busy UI thread is named when it is free again.
 - The documents are written in English, Hebrew and Russian with polydoc, from units under `root-docs/`; the Jewish calendar's features are described in blocks of their own, so each can be translated and kept up to date alone (see `STRUCTURE.md`).
 
 ### Fixed

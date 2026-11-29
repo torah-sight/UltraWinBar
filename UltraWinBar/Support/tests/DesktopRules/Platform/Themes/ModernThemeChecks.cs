@@ -76,14 +76,22 @@ internal static class ModernThemeChecks
             !glass.Contains("<Setter Property=\"FontWeight\" Value=\"{DynamicResource PanelFontWeight}\" />") || !lightTheme.Contains("<Setter Property=\"FontWeight\" Value=\"{DynamicResource PanelFontWeight}\" />"))
             throw new Exception("The clock renders as the task labels with digits of one width; the windows take the panel's weight.");
         // Regression: a theme change removed every theme dictionary before adding the new base, and the show-desktop
-        // button's FindResource in that gap threw "resource not found" (a crash dialog).
+        // button's FindResource in that gap threw "resource not found" (a crash dialog); the windows open in that gap
+        // took the plain look of the base (the default frame, colors and templates) for as long as it lasted. The new
+        // theme is put together off to the side, the brushes it derives inside it, and merged in one step; the previous
+        // one goes after it. The base is read once, and the Properties window restyles in the same turn.
         string manager = File.ReadAllText(Path.Combine(project, "Core", "Appearance", "DictionaryManager.cs"));
         string showDesktop = File.ReadAllText(Path.Combine(project, "UI", "Tray", "Flyouts", "ShowDesktopButton.xaml.cs"));
-        int added = manager.IndexOf("GetMergedDictionaries().Add(loaded);", StringComparison.Ordinal);
-        int removed = added < 0 ? -1 : manager.IndexOf("foreach (var old in previous) GetMergedDictionaries().Remove(old);", added, StringComparison.Ordinal);
-        if (added < 0 || removed < added || manager.Contains("ClearPreviousThemes()") ||
+        int assembled = manager.IndexOf("layer.MergedDictionaries.Add(derived);", StringComparison.Ordinal);
+        int added = assembled < 0 ? -1 : manager.IndexOf("merged.Add(layer);", assembled, StringComparison.Ordinal);
+        int removed = added < 0 ? -1 : manager.IndexOf("if (previous != null) merged.Remove(previous);", added, StringComparison.Ordinal);
+        if (assembled < 0 || added < assembled || removed < added || manager.Contains("ClearPreviousThemes()") || manager.Contains("SetTheme(THEME_DEFAULT)") ||
+            !manager.Contains("if (baseDictionary == null || refreshBase)") ||
             showDesktop.Contains("FindResource(\"ShowDesktopIconImage") || !showDesktop.Contains("SetResourceReference(Image.SourceProperty"))
-            throw new Exception("A theme change adds the new base before removing the old themes; the show-desktop icon is a resource reference.");
+            throw new Exception("A theme change merges the new theme in one step before removing the previous one; the show-desktop icon is a resource reference.");
+        string properties = File.ReadAllText(Path.Combine(project, "Shell", "Dialogs", "PropertiesWindow.xaml.cs"));
+        if (!properties.Contains("if (Dispatcher.CheckAccess()) ReloadStyles();"))
+            throw new Exception("The Properties window restyles in the turn of the theme change, not a turn later.");
         // Regression: a language switch removed every language dictionary before adding the new ones, and windows open at
         // that moment were left with empty labels. The new language now comes in before the previous one goes.
         int setLanguage = manager.IndexOf("public void SetLanguageFromSettings()", StringComparison.Ordinal);

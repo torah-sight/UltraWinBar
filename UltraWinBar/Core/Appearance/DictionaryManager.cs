@@ -22,6 +22,8 @@ namespace UltraWinBar.Utilities
         public const string THEME_DEFAULT = DICT_DEFAULT;
         private const string THEME_FOLDER = "Themes";
         private const string THEME_EXT = DICT_EXT;
+        private const string BASE_PATH = "pack://application:,,,/UltraWinBar;component/Assets/Themes/Core/System.xaml";
+        private const string LANG_FALLBACK_PATH = "pack://application:,,,/UltraWinBar;component/Assets/Languages/Group01/English.xaml";
 
         private bool _themeReloadPending;
 
@@ -42,11 +44,22 @@ namespace UltraWinBar.Utilities
             Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
             {
                 _themeReloadPending = false;
-                SetThemeFromSettings();
+                // The system colors changed: the base reads them, so it is read again.
+                SetThemeFromSettings(refreshBase: true);
             }));
         }
 
-        public void SetThemeFromSettings()
+        // The base every theme lies on (System.xaml): read once, and again only when the system colors change.
+        private static ResourceDictionary baseDictionary;
+
+        // What the chosen theme is made of: its file and the brushes it derives, merged as one dictionary.
+        private static ResourceDictionary themeLayer;
+
+        // A theme change puts the new theme together off to the side (the file, the brushes it derives) and merges it in one
+        // step; the previous one goes after it. There is no moment with the base alone or with half a theme: a window open at
+        // such a moment took the system look (the default frame, colors and templates) for the time it lasted, and the
+        // windows were walked six times instead of twice.
+        public void SetThemeFromSettings(bool refreshBase = false)
         {
             // The log tells how long each step took, so a slow theme change names its step.
             var timer = System.Diagnostics.Stopwatch.StartNew();
@@ -67,7 +80,27 @@ namespace UltraWinBar.Utilities
             if (!GetThemes().Contains(Settings.Instance.Theme))
                 Settings.Instance.Theme = ModernTheme.LightThemeName;
             Step("resources");
-            SetTheme(THEME_DEFAULT);
+
+            var merged = GetMergedDictionaries();
+            ResourceDictionary replacedBase = null;
+            if (baseDictionary == null || refreshBase)
+            {
+                var fresh = LoadDictionary(BASE_PATH);
+                if (fresh != null)
+                {
+                    if (baseDictionary != null)
+                    {
+                        // Under the old base, which keeps serving until the new layer is in.
+                        merged.Insert(Math.Max(0, merged.IndexOf(baseDictionary)), fresh);
+                        replacedBase = baseDictionary;
+                    }
+                    else
+                    {
+                        merged.Add(fresh);
+                    }
+                    baseDictionary = fresh;
+                }
+            }
             Step("base");
 
             if (Settings.Instance.Theme.StartsWith(THEME_DEFAULT))
@@ -80,13 +113,26 @@ namespace UltraWinBar.Utilities
             }
 
             Step("font");
+            var layer = new ResourceDictionary();
             if (Settings.Instance.Theme != THEME_DEFAULT)
             {
-                SetTheme(Settings.Instance.Theme);
+                string path = FindDictionaryPath(Settings.Instance.Theme, THEME_FOLDER, THEME_EXT);
+                var theme = path == null ? null : LoadDictionary(path);
+                if (theme != null) layer.MergedDictionaries.Add(theme);
             }
             Step("theme");
-            ApplyDerivedBrushes();
+            var previous = themeLayer;
+            var derived = BuildDerivedBrushes(layer, previous);
+            layer.MergedDictionaries.Add(derived);
             Step("brushes");
+
+            // The new theme comes in over the previous one, and only then does the previous one go.
+            merged.Add(layer);
+            themeLayer = layer;
+            derivedBrushes = derived;
+            if (previous != null) merged.Remove(previous);
+            if (replacedBase != null) merged.Remove(replacedBase);
+            Step("swap");
             ManagedShell.Common.Logging.ShellLogger.Info($"DictionaryManager: theme {Settings.Instance.Theme} loaded, ms: {string.Join(", ", steps)}");
         }
 
@@ -96,10 +142,10 @@ namespace UltraWinBar.Utilities
 
         // The accent of Modern Glass first (it sets the surfaces the panel's colors come from), then the flat
         // panel's brushes, then the accent on them.
-        internal static void ApplyDerivedBrushes()
+        private static ResourceDictionary BuildDerivedBrushes(ResourceDictionary assembling, ResourceDictionary replaced)
         {
             var staged = new ResourceDictionary();
-            ThemeBatch.Begin(staged);
+            ThemeBatch.Begin(staged, assembling, replaced);
             try
             {
                 ModernTheme.Apply();
@@ -110,25 +156,33 @@ namespace UltraWinBar.Utilities
             {
                 ThemeBatch.End();
             }
-            var merged = GetMergedDictionaries();
+            return staged;
+        }
+
+        // A change of the accent or of the blur: only the derived brushes are made again, inside the theme's layer.
+        internal static void ApplyDerivedBrushes()
+        {
+            var staged = BuildDerivedBrushes(themeLayer, null);
+            var merged = themeLayer != null ? themeLayer.MergedDictionaries : GetMergedDictionaries();
             merged.Add(staged);
             if (derivedBrushes != null) merged.Remove(derivedBrushes);
             derivedBrushes = staged;
         }
 
+        // Removing a key that was never put there would still make every window refresh its references.
+        private static bool systemFontSet;
+
         private void SetSystemThemeParams()
         {
             Application.Current.Resources["GlobalFontFamily"] = SystemFonts.CaptionFontFamily;
+            systemFontSet = true;
         }
 
         private void ClearSystemThemeParams()
         {
+            if (!systemFontSet) return;
+            systemFontSet = false;
             Application.Current.Resources.Remove("GlobalFontFamily");
-        }
-
-        private void SetTheme(string theme)
-        {
-            SetDictionary(theme, THEME_FOLDER, THEME_DEFAULT, THEME_EXT, 0);
         }
 
         private static Collection<ResourceDictionary> GetMergedDictionaries()
@@ -193,68 +247,35 @@ namespace UltraWinBar.Utilities
 
         private void SetLanguage(string language)
         {
-            SetDictionary(language, LANG_FOLDER, LANG_FALLBACK, LANG_EXT, 1);
+            string path = language == LANG_FALLBACK ? LANG_FALLBACK_PATH : FindDictionaryPath(language, LANG_FOLDER, LANG_EXT);
+            if (path == null) return;
+            var loaded = LoadDictionary(path);
+            if (loaded != null) GetMergedDictionaries().Add(loaded);
         }
 
-        private void SetDictionary(string dictionary, string dictFolder, string dictDefault, string dictExtension, int dictType)
+        // The file of a dictionary: built in, installed in the AppData directory, or a custom one beside the executable.
+        private static string FindDictionaryPath(string dictionary, string dictFolder, string dictExtension)
         {
-            string dictFilePath;
+            string path = Path.ChangeExtension(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dictFolder, dictionary), dictExtension);
+            if (File.Exists(path)) return path;
 
-            bool replaceThemes = false;
-            if (dictionary == dictDefault)
-            {
-                // The previous themes go only once the new base is in: no moment without the theme's resources.
-                replaceThemes = dictType == 0;
-                dictFilePath = dictType == 0
-                    ? "pack://application:,,,/UltraWinBar;component/Assets/Themes/Core/System.xaml"
-                    : "pack://application:,,,/UltraWinBar;component/Assets/Languages/Group01/English.xaml";
-            }
-            else
-            {
-                // Built-in dictionary
-                dictFilePath = Path.ChangeExtension(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, dictFolder, dictionary),
-                                                    dictExtension);
+            path = Path.ChangeExtension(dictFolder.InLocalAppData(dictionary), dictExtension);
+            if (File.Exists(path)) return path;
 
-                if (!File.Exists(dictFilePath))
-                {
-                    // Installed dictionary in AppData directory
-                    dictFilePath = Path.ChangeExtension(dictFolder.InLocalAppData(dictionary), dictExtension);
+            path = Path.ChangeExtension(Path.Combine(Path.GetDirectoryName(ExePath.GetExecutablePath()), dictFolder, dictionary), dictExtension);
+            return File.Exists(path) ? path : null;
+        }
 
-                    if (!File.Exists(dictFilePath))
-                    {
-                        // Custom dictionary in app directory
-                        dictFilePath =
-                            Path.ChangeExtension(Path.Combine(Path.GetDirectoryName(ExePath.GetExecutablePath()), dictFolder, dictionary),
-                                                 dictExtension);
-
-                        if (!File.Exists(dictFilePath))
-                        {
-                            return;
-                        }
-                    }
-                }
-            }
-
+        private static ResourceDictionary LoadDictionary(string path)
+        {
             try
             {
-                var loaded = new ResourceDictionary()
-                {
-                    Source = new Uri(dictFilePath, UriKind.RelativeOrAbsolute)
-                };
-                if (replaceThemes)
-                {
-                    var previous = GetMergedDictionaries().Where(IsThemeDictionary).ToArray();
-                    GetMergedDictionaries().Add(loaded);
-                    foreach (var old in previous) GetMergedDictionaries().Remove(old);
-                }
-                else
-                {
-                    GetMergedDictionaries().Add(loaded);
-                }
+                return new ResourceDictionary { Source = new Uri(path, UriKind.RelativeOrAbsolute) };
             }
             catch (Exception e)
             {
                 ManagedShell.Common.Logging.ShellLogger.Error($"Error loading dictionaries: {e.Message} {e.InnerException?.Message}");
+                return null;
             }
         }
 
