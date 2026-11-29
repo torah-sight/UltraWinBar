@@ -8,7 +8,7 @@ UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the ups
 
 [Source tree and build instructions](UltraWinBar/Support/docs/STRUCTURE.md)
 
-[![Current release](https://img.shields.io/github/v/release/PHPCraftdream/UltraWinBar)](https://github.com/PHPCraftdream/UltraWinBar/releases/latest) ![Build status](https://github.com/PHPCraftdream/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
+[![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 Pining for simpler times? UltraWinBar teleports you back in time by replacing your modern Windows taskbar with the classic Windows 95, 98, Me, 2000, XP, or Vista style.
 
@@ -112,7 +112,7 @@ UltraWinBar supports custom languages and themes. You may install community-made
 
 You may manually install custom languages or themes by creating a `Languages` or a `Themes` directory in `%localappdata%\UltraWinBar`, and placing valid `.xaml` language or theme files there.
 
-Themes use the XAML `ResourceDictionary` format. When creating a new theme, [view the included example themes](https://github.com/PHPCraftdream/UltraWinBar/tree/master/UltraWinBar/Assets/Themes) to get started.
+Themes use the XAML `ResourceDictionary` format. When creating a new theme, [view the included example themes](https://github.com/torah-sight/UltraWinBar/tree/master/UltraWinBar/Assets/Themes) to get started.
 
 ## Per-panel pinned applications and virtual desktops
 

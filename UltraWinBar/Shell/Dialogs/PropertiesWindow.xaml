@@ -939,7 +939,7 @@
                                 DockPanel.Dock="Right"
                                 TextAlignment="Right">
                                 <Hyperlink
-                                    NavigateUri="https://github.com/PHPCraftdream/UltraWinBar"
+                                    NavigateUri="https://github.com/torah-sight/UltraWinBar"
                                     RequestNavigate="Hyperlink_RequestNavigate">
                                     <Hyperlink.Inlines>
                                         <Run

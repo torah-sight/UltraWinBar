@@ -115,6 +115,8 @@ steps that led to it are in 2.5.2-alpha below.
 
 ### Changed
 
+- The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the
+  link in the settings and the README name the new one.
 - A theme change merges the brushes it derives (the accent's layers, the panel's fills) as one dictionary instead of
   putting about seventy keys into the application's resources one by one, each of which made every window refresh its
   references; the log tells how long each step took, and a busy UI thread is named when it is free again.

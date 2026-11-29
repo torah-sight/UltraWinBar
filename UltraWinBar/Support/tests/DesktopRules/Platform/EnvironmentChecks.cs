@@ -11,8 +11,8 @@ internal static class EnvironmentChecks
     internal static void Run(string[] args, System.IO.DirectoryInfo repositoryRoot)
     {
         if (Array.IndexOf(args, "--themes") >= 0) ThemeChecks.Run();
-        if (ReleaseEndpoints.Releases != "https://github.com/PHPCraftdream/UltraWinBar/releases" ||
-            ReleaseEndpoints.LatestReleaseApi != "https://api.github.com/repos/PHPCraftdream/UltraWinBar/releases/latest")
+        if (ReleaseEndpoints.Releases != "https://github.com/torah-sight/UltraWinBar/releases" ||
+            ReleaseEndpoints.LatestReleaseApi != "https://api.github.com/repos/torah-sight/UltraWinBar/releases/latest")
             throw new Exception("Release endpoints do not target this project.");
         if (Array.IndexOf(args, "--desktop-interop") >= 0)
         {

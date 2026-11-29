@@ -1,6 +1,6 @@
 #define UltraWinBarName "UltraWinBar"
 #define UltraWinBarPublisher "Sam Johnson"
-#define UltraWinBarRepository "PHPCraftdream/UltraWinBar"
+#define UltraWinBarRepository "torah-sight/UltraWinBar"
 #define UltraWinBarURL "https://github.com/" + UltraWinBarRepository
 #define UltraWinBarReleasesURL UltraWinBarURL + "/releases"
 #define UltraWinBarExeName "UltraWinBar.exe"
