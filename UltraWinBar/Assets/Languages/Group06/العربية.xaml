@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_now">الآن</s:String>
     <s:String x:Key="calendar_times">مواقيت اليوم</s:String>
     <s:String x:Key="calendar_yahrzeits">ذكرى الوفاة السنوية (يورتسايت)</s:String>
-    <s:String x:Key="calendar_candles_after_dark">إشعال الشموع (بعد حلول الليل)</s:String>
-    <s:String x:Key="calendar_havdalah">نهاية يوم الراحة (هفدالا)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">إشعال الشموع بعد حلول الليل</s:String>
+    <s:String x:Key="calendar_havdalah">هفدالا</s:String>
     <s:String x:Key="calendar_chanukah_candles">شموع حانوكا: {0} + الشمّاش</s:String>
     <s:String x:Key="calendar_likui_chama">ليكوي حاما</s:String>
     <s:String x:Key="calendar_likui_levana">ليكوي ليفانا</s:String>
@@ -284,8 +284,8 @@
     <s:String x:Key="calendar_eclipse_at">الذروة عند {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">مرئي هنا</s:String>
     <s:String x:Key="calendar_eclipse_hidden">غير مرئي هنا</s:String>
-    <s:String x:Key="calendar_moon_new">مولاد إميت (القمر الجديد)</s:String>
-    <s:String x:Key="calendar_moon_full">ميلوي هاليفانا (البدر)</s:String>
+    <s:String x:Key="calendar_moon_new">مولاد إميت</s:String>
+    <s:String x:Key="calendar_moon_full">ميلوي هاليفانا</s:String>
     <s:String x:Key="calendar_prayer_mashiv">ماشيف هاروآح أومورد هاغيشم</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">فتن طل أوماطار</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">فتن براخا</s:String>

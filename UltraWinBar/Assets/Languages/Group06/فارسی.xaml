@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_now">اکنون</s:String>
     <s:String x:Key="calendar_times">اوقات روز</s:String>
     <s:String x:Key="calendar_yahrzeits">یادبودهای سالگرد درگذشت</s:String>
-    <s:String x:Key="calendar_candles_after_dark">روشن‌کردن شمع (پس از تاریک‌شدن)</s:String>
-    <s:String x:Key="calendar_havdalah">پایان روز استراحت (هاودالا)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">روشن‌کردن شمع پس از تاریک‌شدن</s:String>
+    <s:String x:Key="calendar_havdalah">هاودالا</s:String>
     <s:String x:Key="calendar_chanukah_candles">شمع‌های حانوکا: {0} + شمش</s:String>
     <s:String x:Key="calendar_likui_chama">لیکوی حاما</s:String>
     <s:String x:Key="calendar_likui_levana">لیکوی لِوانا</s:String>
@@ -284,8 +284,8 @@
     <s:String x:Key="calendar_eclipse_at">اوج در {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">اینجا دیده می‌شود</s:String>
     <s:String x:Key="calendar_eclipse_hidden">اینجا دیده نمی‌شود</s:String>
-    <s:String x:Key="calendar_moon_new">مولاد امت (ماه نو)</s:String>
-    <s:String x:Key="calendar_moon_full">میلوی هالوانا (ماه کامل)</s:String>
+    <s:String x:Key="calendar_moon_new">مولاد امت</s:String>
+    <s:String x:Key="calendar_moon_full">میلوی هالوانا</s:String>
     <s:String x:Key="calendar_prayer_mashiv">ماشیو هاروآخ اومورید هاگشم</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">وتن طل اوماطار</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">وتن براخا</s:String>

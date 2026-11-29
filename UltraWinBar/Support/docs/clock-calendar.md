@@ -77,6 +77,16 @@ The code is in `../../UI/Clock/Calendar/`; the tests are in `../tests/DesktopRul
   candles: the commonly kept, more lenient opinions.
 - `Window/CalendarWindow.xaml`: the window a click on the Hebrew date opens; `Window/CalendarSettingsWindow.xaml`: its
   settings (place, second time zone, the tree of yahrzeits, `Window/YahrzeitNode.cs`).
+- `Learning/DafYomi.cs` and `Learning/Haftarot.cs`: the Daf Yomi of the Bavli (cycles of 2702 days, since 1975 of 2711) and
+  the maftir and haftarah of every Shabbat and festival, Ashkenazi with the Sephardi one where it differs.
+- `Window/WeekRowsPanel.cs`: the panel of the grid: seven equal columns and weeks on whole device pixels, so the gaps between
+  the day cards are equal whatever the width.
+- The window is made ahead (`CalendarWindow.Prepare`, called on a hover over the clock, once when the program is idle and
+  after a closing): in steps at the lowest priority a window is made, laid out at the size of the work area of the clock's
+  screen and shown at (-10000, -10000) without the focus, with only the two next months made; a click takes it,
+  `FillWorkArea` moves it to its place and the rest of the year is made when idle. The log says how long the opening took.
+  A window made on the click took about 200 ms and one made ahead but not yet shown about 600 ms: the cost is in the
+  window's handle, its first layout and its first render, which the off-screen show pays beforehand.
 
 The Land of Israel is the country codes IL and PS of the place data: the festivals last a day less there. Names are in
 English, Russian and Hebrew; other languages get English. The Hebrew date itself is still counted by .NET.
@@ -88,7 +98,8 @@ Jean Meeus' "Astronomical Algorithms", the schedules of Torah readings (facts of
 days. The widespread libraries Hebcal (GPL-2.0) and KosherJava Zmanim and its .NET ports (LGPL-2.1) are not used, linked,
 copied or ported: their licenses do not fit a program under Apache-2.0 that is handed out as a whole.
 
-The expected values in the tests were taken from two programs run as black boxes, only their printed numbers kept:
+The expected values in the tests were taken from programs run as black boxes, only their printed numbers kept:
 pyluach (MIT) for Torah portions, festivals, fasts, Rosh Chodesh and the molad, astral (Apache-2.0) for the moments of
-the sun. Neither is part of the program or of its build. The solar fixtures drop the 21 of 200 values on which astral
+the sun, and the printed references of Hebcal for the maftir and haftarah and for the Daf Yomi (the books, chapters and
+verses are facts of the Torah; no code or table of Hebcal is part of the program). Neither is part of the program or of its build. The solar fixtures drop the 21 of 200 values on which astral
 and this code name the day differently (astral takes the UTC date of the event, this code the solar date of the place).

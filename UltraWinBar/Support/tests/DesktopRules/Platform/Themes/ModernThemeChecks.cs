@@ -221,6 +221,31 @@ internal static class ModernThemeChecks
                     Math.Abs(pixel.B - Convert.ToInt32(light.Substring(4, 2), 16)) > 3)
                     throw new Exception($"A checked box is {pixel.R:X2}{pixel.G:X2}{pixel.B:X2} under the {name} accent, expected {light}.");
             }
+            // A batch collects the derived brushes in a dictionary of its own (the application's resources are not written key by key,
+            // each of which makes every window refresh what refers to it), and the theme merges that dictionary once, the previous one going.
+            var collected = new ResourceDictionary();
+            ThemeBatch.Begin(collected);
+            try
+            {
+                ModernTheme.Apply();
+                FlatTheme.Apply();
+                ModernTheme.ApplyPanel();
+            }
+            finally
+            {
+                ThemeBatch.End();
+            }
+            if (!ReferenceEquals(ThemeBatch.Target, app.Resources) || !collected.Contains("ModernAccent") || !collected.Contains("ButtonFace") ||
+                !collected.Contains("FlatPanel") || !collected.Contains("FlatPanelFill") || !collected.Contains("FlatTask"))
+                throw new Exception("A batch of the theme's brushes did not collect what the theme derives.");
+            var mergedBefore = app.Resources.MergedDictionaries.ToArray();
+            DictionaryManager.ApplyDerivedBrushes();
+            int merged = app.Resources.MergedDictionaries.Count;
+            DictionaryManager.ApplyDerivedBrushes();
+            bool oneAtATime = app.Resources.MergedDictionaries.Count == merged && merged - mergedBefore.Length is 0 or 1;
+            foreach (var added in app.Resources.MergedDictionaries.Except(mergedBefore).ToArray()) app.Resources.MergedDictionaries.Remove(added);
+            if (!oneAtATime) throw new Exception("The derived brushes are not merged as one dictionary that replaces the previous one.");
+
             settings.Theme = "System";
             ModernTheme.Apply();
             if (app.Resources.Contains("ModernAccent") || app.Resources.Contains("ModernBase") || app.Resources.Contains("ButtonFace") || app.Resources.Contains(SystemColors.HighlightBrushKey))

@@ -67,7 +67,11 @@ namespace UltraWinBar.Utilities
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             InvalidateEdgeCaches(propertyName);
+            long started = System.Diagnostics.Stopwatch.GetTimestamp();
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            // A change whose subscribers take long (a theme change reloads the resources of every window) is named in the log.
+            long took = (System.Diagnostics.Stopwatch.GetTimestamp() - started) * 1000 / System.Diagnostics.Stopwatch.Frequency;
+            if (took >= 100) ManagedShell.Common.Logging.ShellLogger.Info($"Settings: {propertyName} changed, its subscribers took {took} ms");
         }
 
         protected void Set<T>(ref T field, T value, [CallerMemberName] string propertyName = "")

@@ -32,7 +32,12 @@ namespace UltraWinBar.Utilities
         {
             long lateness = actualTickMs - expectedTickMs;
             if (lateness > maxLatenessMs) maxLatenessMs = lateness;
-            if (lateness > SevereThresholdMs) severeCount++;
+            if (lateness > SevereThresholdMs)
+            {
+                severeCount++;
+                // Said when it ends: the lines before it in the log tell what the thread was doing.
+                ManagedShell.Common.Logging.ShellLogger.Info($"UiThreadLatency: the UI thread was busy for about {lateness} ms");
+            }
             else if (lateness > WarnThresholdMs) warnCount++;
             expectedTickMs = actualTickMs + (long)TickInterval.TotalMilliseconds;
         }

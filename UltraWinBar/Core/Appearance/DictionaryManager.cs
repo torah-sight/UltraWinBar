@@ -48,6 +48,14 @@ namespace UltraWinBar.Utilities
 
         public void SetThemeFromSettings()
         {
+            // The log tells how long each step took, so a slow theme change names its step.
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            var steps = new System.Collections.Generic.List<string>();
+            void Step(string name)
+            {
+                steps.Add($"{name} {timer.ElapsedMilliseconds}");
+                timer.Restart();
+            }
             FlatTheme.LoadResources();
             // Only Modern Glass and its light variant ship: the light one is the main theme. A theme that is no longer
             // there (the classic themes were removed) and, once, the dark Modern Glass of earlier runs go to it.
@@ -58,7 +66,9 @@ namespace UltraWinBar.Utilities
             }
             if (!GetThemes().Contains(Settings.Instance.Theme))
                 Settings.Instance.Theme = ModernTheme.LightThemeName;
+            Step("resources");
             SetTheme(THEME_DEFAULT);
+            Step("base");
 
             if (Settings.Instance.Theme.StartsWith(THEME_DEFAULT))
             {
@@ -69,20 +79,41 @@ namespace UltraWinBar.Utilities
                 ClearSystemThemeParams();
             }
 
+            Step("font");
             if (Settings.Instance.Theme != THEME_DEFAULT)
             {
                 SetTheme(Settings.Instance.Theme);
             }
+            Step("theme");
             ApplyDerivedBrushes();
+            Step("brushes");
+            ManagedShell.Common.Logging.ShellLogger.Info($"DictionaryManager: theme {Settings.Instance.Theme} loaded, ms: {string.Join(", ", steps)}");
         }
+
+        // The brushes that the theme derives, in one dictionary that is merged at once (and the previous one goes after it, as the
+        // theme's dictionaries do): the windows refresh their references twice, not once for each of about seventy brushes.
+        private static ResourceDictionary derivedBrushes;
 
         // The accent of Modern Glass first (it sets the surfaces the panel's colors come from), then the flat
         // panel's brushes, then the accent on them.
-        private static void ApplyDerivedBrushes()
+        internal static void ApplyDerivedBrushes()
         {
-            ModernTheme.Apply();
-            FlatTheme.Apply();
-            ModernTheme.ApplyPanel();
+            var staged = new ResourceDictionary();
+            ThemeBatch.Begin(staged);
+            try
+            {
+                ModernTheme.Apply();
+                FlatTheme.Apply();
+                ModernTheme.ApplyPanel();
+            }
+            finally
+            {
+                ThemeBatch.End();
+            }
+            var merged = GetMergedDictionaries();
+            merged.Add(staged);
+            if (derivedBrushes != null) merged.Remove(derivedBrushes);
+            derivedBrushes = staged;
         }
 
         private void SetSystemThemeParams()

@@ -65,3 +65,12 @@ the settings under the theme, shown only for this theme. No restart is needed.
 ## Colors
 
 The palette is the one of Tailwind CSS (MIT License, Copyright (c) Tailwind Labs, Inc.); only the color values are used.
+
+## Applying the theme
+
+A theme change loads the base dictionary and the theme's, then the brushes the theme derives from the accent
+(`ModernTheme.Apply`, `FlatTheme.Apply`, `ModernTheme.ApplyPanel`). Those brushes are collected in a dictionary of their
+own (`ThemeBatch`, `DictionaryManager.ApplyDerivedBrushes`) and merged once, the previous one going after it: every key put
+into the application's resources makes WPF walk all its windows to refresh what refers to the key, and about seventy keys
+put one by one made a theme change hang. The log names the time of each step (`DictionaryManager: theme ... loaded, ms:
+...`), and `Settings: Theme changed, its subscribers took ... ms` when the subscribers are slow.

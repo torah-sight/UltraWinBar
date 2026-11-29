@@ -72,7 +72,7 @@
                 <Setter Property="CornerRadius"
                         Value="6" />
                 <Setter Property="Padding"
-                        Value="10,3" />
+                        Value="8,1" />
                 <Setter Property="Margin"
                         Value="0" />
                 <Style.Triggers>
@@ -206,14 +206,18 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"
                               MinWidth="520" />
-            <ColumnDefinition Width="390" />
+            <!-- The width is fitted to the times of the day (see FitDetailsWidth); 390 until then. -->
+            <ColumnDefinition x:Name="DetailsColumn"
+                              Width="390" />
         </Grid.ColumnDefinitions>
-        <!-- The month row, over the whole width: the civil month by the left arrow, the Hebrew ones by the right,
-             the chosen day's Hebrew date and its week's portion in the middle. -->
+        <!-- The area is two columns: on the left the month row over the grid, on the right the details for the whole height.
+             The month row: the civil month by the left arrow, the Hebrew ones by the right, the chosen day's Hebrew date
+             and its week's portion in the middle. -->
+        <!-- Its sides are inset like the day cards (the list's frame and padding, the margins of its items and cards: 7), so the
+             arrows stand over the first and the last card's edges. -->
         <DockPanel Grid.Row="0"
                    Grid.Column="0"
-                   Grid.ColumnSpan="2"
-                   Margin="0,0,0,10">
+                   Margin="7,0,7,10">
             <Button x:Name="PreviousButton"
                     DockPanel.Dock="Left"
                     Content="&#x25C0;"
@@ -265,10 +269,12 @@
                            FontWeight="Bold" />
             </Grid>
         </DockPanel>
-        <!-- The weekday numbers have a row of their own, so the day cards and the details on the right start on one line. -->
+        <!-- The weekday numbers have a row of their own, above the day cards; inset by the list's frame and padding, so each
+             stands over its column. -->
         <UniformGrid x:Name="WeekdayHeader"
                      Grid.Row="1"
                      Grid.Column="0"
+                     Margin="3,0"
                      Columns="7" />
         <Grid Grid.Row="2"
               Grid.Column="0">
@@ -307,46 +313,20 @@
                                 Background="{DynamicResource ModernGlass}"
                                 BorderBrush="{DynamicResource ModernGlassBorder}"
                                 Padding="6,4">
-                            <!-- The tooltip: the day's lines, during the Omer its day and sefira after the tree of the sefirot, during Hanukkah the candles of its evening after a hanukkiah. -->
-                            <Border.ToolTip>
-                                <ToolTip>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Tooltip}" />
-                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0" Visibility="{Binding HasOmer, Converter={StaticResource OmerVisibility}}">
-                                            <Viewbox Height="18" Margin="0,0,4,0" VerticalAlignment="Center">
-                                                <ContentControl Focusable="False" Content="{DynamicResource OmerIcon}" />
-                                            </Viewbox>
-                                            <TextBlock Text="{Binding OmerText}" />
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0" Visibility="{Binding HasChanukah, Converter={StaticResource OmerVisibility}}">
-                                            <Viewbox Height="16" Margin="0,0,4,0" VerticalAlignment="Center">
-                                                <ContentControl Focusable="False" Content="{DynamicResource ChanukiahIcon}" />
-                                            </Viewbox>
-                                            <TextBlock Text="{Binding Chanukah}" FontWeight="Bold" VerticalAlignment="Center" />
-                                        </StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
-                                            <Viewbox Height="16" Margin="0,0,4,0" Visibility="{Binding SolarEclipse, Converter={StaticResource OmerVisibility}}">
-                                                <ContentControl Focusable="False" Content="{DynamicResource SolarEclipseIcon}" />
-                                            </Viewbox>
-                                            <Viewbox Height="16" Margin="0,0,4,0" Visibility="{Binding LunarEclipse, Converter={StaticResource OmerVisibility}}">
-                                                <ContentControl Focusable="False" Content="{DynamicResource LunarEclipseIcon}" />
-                                            </Viewbox>
-                                            <Viewbox Height="16" Margin="0,0,4,0" Visibility="{Binding NewMoon, Converter={StaticResource OmerVisibility}}">
-                                                <ContentControl Focusable="False" Content="{DynamicResource NewMoonIcon}" />
-                                            </Viewbox>
-                                            <Viewbox Height="16" Margin="0,0,4,0" Visibility="{Binding FullMoon, Converter={StaticResource OmerVisibility}}">
-                                                <ContentControl Focusable="False" Content="{DynamicResource FullMoonIcon}" />
-                                            </Viewbox>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </ToolTip>
-                            </Border.ToolTip>
                             <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
+                                <!-- The fill of a Shabbat (lighter), of a festival (rose) and of a lesser fast (darker): a layer over the cell's
+                                     own fill, so the pointer's and today's fills still show through. -->
+                                <Border x:Name="ShadeLayer"
+                                        Grid.RowSpan="3"
+                                        Margin="-7,-5"
+                                        CornerRadius="5"
+                                        IsHitTestVisible="False"
+                                        Visibility="Collapsed" />
                                 <!-- After sunset: the lower right half of the day that is ending and the upper left half of the
                                      day that has begun are shaded, a parallelogram across the two cells. -->
                                 <Polygon x:Name="EveningEndShade"
@@ -530,6 +510,33 @@
                                         Property="BorderBrush"
                                         Value="{DynamicResource ModernGlassBorderStrong}" />
                             </DataTrigger>
+                            <DataTrigger Binding="{Binding Shade}"
+                                         Value="Shabbat">
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Background"
+                                        Value="#33FFFFFF" />
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Shade}"
+                                         Value="YomTov">
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Background"
+                                        Value="#33FB7185" />
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Shade}"
+                                         Value="Fast">
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Background"
+                                        Value="#33000000" />
+                                <Setter TargetName="ShadeLayer"
+                                        Property="Visibility"
+                                        Value="Visible" />
+                            </DataTrigger>
                             <DataTrigger Binding="{Binding OutsideMonth}"
                                          Value="True">
                                 <Setter TargetName="Cell"
@@ -549,6 +556,16 @@
                             </DataTrigger>
                             <DataTrigger Binding="{Binding Mourning}"
                                          Value="NineDays">
+                                <Setter TargetName="Cell"
+                                        Property="BorderBrush"
+                                        Value="#FF000000" />
+                                <Setter TargetName="Cell"
+                                        Property="BorderThickness"
+                                        Value="3" />
+                            </DataTrigger>
+                            <!-- 10 Tevet, 17 Tammuz and Tisha B'Av: the black frame of the Nine Days, over the Three Weeks' one. -->
+                            <DataTrigger Binding="{Binding MajorFast}"
+                                         Value="True">
                                 <Setter TargetName="Cell"
                                         Property="BorderBrush"
                                         Value="#FF000000" />
@@ -605,16 +622,27 @@
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
-        <!-- Top margin: the list's border and padding and the cards' own margins (1 + 2 + 1 + 2), so the first detail
-             card's top is the first day card's top. -->
-        <ScrollViewer Grid.Row="2"
-                      Grid.Column="1"
-                      Margin="10,6,0,0"
-                      VerticalScrollBarVisibility="Auto">
-            <!-- The day's details (the times of the day, yahrzeits, Omer) in a larger font than the grid's. -->
-            <StackPanel x:Name="Details"
-                        TextElement.FontSize="17" />
-        </ScrollViewer>
+        <!-- The right block is a surface like the day list on the left (the same deep fill, the same hairline and corners),
+             the whole height of the area; it begins 7 above the month row (its frame 1 and the view's margin 6), so its first card
+             stands level with the buttons of the row. The cards in it have no frames of their own. -->
+        <Border Grid.Row="0"
+                Grid.RowSpan="3"
+                Grid.Column="1"
+                Margin="10,-7,0,0"
+                Background="{DynamicResource ModernInput}"
+                BorderBrush="{DynamicResource ModernGlassBorder}"
+                BorderThickness="1"
+                CornerRadius="8">
+            <!-- The inset of the cards is the day list's: its padding and the margins of its cards (2 + 1 + 1 + 2), less the frame. -->
+            <ScrollViewer x:Name="DetailsScroll"
+                          Margin="6,6,6,0"
+                          VerticalScrollBarVisibility="Auto"
+                          ScrollChanged="DetailsScroll_ScrollChanged">
+                <!-- The day's details (the times of the day, yahrzeits, Omer) in a larger font than the grid's. -->
+                <StackPanel x:Name="Details"
+                            TextElement.FontSize="17" />
+            </ScrollViewer>
+        </Border>
     </Grid>
     </Grid>
 </Window>

@@ -229,8 +229,8 @@
     <s:String x:Key="calendar_now">Сега</s:String>
     <s:String x:Key="calendar_times">Часове за деня</s:String>
     <s:String x:Key="calendar_yahrzeits">Ярцайти</s:String>
-    <s:String x:Key="calendar_candles_after_dark">Запалване на свещите (след свечеряване)</s:String>
-    <s:String x:Key="calendar_havdalah">Край на почивния ден (хавдала)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">Запалване на свещите след свечеряване</s:String>
+    <s:String x:Key="calendar_havdalah">Хавдала</s:String>
     <s:String x:Key="calendar_chanukah_candles">Ханукални свещи: {0} + шамаш</s:String>
     <s:String x:Key="calendar_likui_chama">Ликуй хама</s:String>
     <s:String x:Key="calendar_likui_levana">Ликуй левана</s:String>
@@ -244,8 +244,8 @@
     <s:String x:Key="calendar_eclipse_at">максимум в {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">видимо тук</s:String>
     <s:String x:Key="calendar_eclipse_hidden">не се вижда тук</s:String>
-    <s:String x:Key="calendar_moon_new">Молад емет (новолуние)</s:String>
-    <s:String x:Key="calendar_moon_full">Милуй ха-левана (пълнолуние)</s:String>
+    <s:String x:Key="calendar_moon_new">Молад емет</s:String>
+    <s:String x:Key="calendar_moon_full">Милуй ха-левана</s:String>
     <s:String x:Key="calendar_prayer_mashiv">Машив ха-руах у-морид ха-гешем</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">Ве-тен тал у-матар</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">Ве-тен браха</s:String>

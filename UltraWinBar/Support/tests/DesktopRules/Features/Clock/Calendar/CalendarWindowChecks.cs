@@ -60,8 +60,8 @@ internal static class CalendarWindowChecks
         Check(shabbat.Molad == $"Molad of Tevet: Day 4, {eleven} and 4 chalakim", $"The molad of the coming month: {shabbat.Molad}.");
         Check(shabbat.Place.StartsWith("Place: Jerusalem, Jerusalem, Israel · Asia/Jerusalem (UTC"), $"The place and its zone: {shabbat.Place}.");
         Check(shabbat.Place.EndsWith(" · Land of Israel"), $"The place says that the festivals and portions are those of the Land of Israel: {shabbat.Place}.");
-        Check(shabbat.Times.Count == 13 && shabbat.Times[2].Name == "Sunrise (Netz)" && shabbat.Times[9].Name == "Sunset (Shkiah)" && shabbat.Times[10].Name == "Nightfall (Tzeit HaKochavim)" &&
-            shabbat.Times[11].Name == "End of the day of rest (havdalah)" && shabbat.Times[12].Name == "Midnight (Chatzot HaLayla)" && shabbat.Times.All(time => Regex.IsMatch(time.Time, @"^\d{1,2}:\d\d\s[AP]M$")), $"The times of the day: {string.Join("; ", shabbat.Times)}.");
+        Check(shabbat.Times.Count == 13 && shabbat.Times[2].Name == "Netz HaChama" && shabbat.Times[9].Name == "Shkiah" && shabbat.Times[10].Name == "Tzeit HaKochavim" &&
+            shabbat.Times[11].Name == "Havdalah" && shabbat.Times[12].Name == "Chatzot HaLayla" && shabbat.Times.All(time => Regex.IsMatch(time.Time, @"^\d{1,2}:\d\d\s[AP]M$")), $"The times of the day: {string.Join("; ", shabbat.Times)}.");
         Check(shabbat.Times[11].Time == shabbat.Times[10].Time, "Havdalah is at nightfall.");
         Check(shabbat.Times[11].Rest && shabbat.Times.Count(time => time.Rest) == 1, "Only the havdalah is marked as a line of the day of rest.");
         // One line from the candles to nightfall, with no names of the nations' days of the week.
@@ -71,7 +71,7 @@ internal static class CalendarWindowChecks
 
         // A weekday has the portion of the coming Shabbat, the evening's candles and no end of rest; a Friday has the candles.
         var thursday = DayDetailsBuilder.Describe(Day("2026-11-19"), Jerusalem, "English", null, text);
-        Check(thursday.Portion == "Weekly portion: Vayetze" && thursday.Rest == null && thursday.Times.Count == 12 && thursday.Times[11].Name == "Midnight (Chatzot HaLayla)", "A weekday: the portion, no rest, no evening line, midnight last.");
+        Check(thursday.Portion == "Weekly portion: Vayetze" && thursday.Rest == null && thursday.Times.Count == 12 && thursday.Times[11].Name == "Chatzot HaLayla", "A weekday: the portion, no rest, no evening line, midnight last.");
         var friday = DayDetailsBuilder.Describe(Day("2026-11-20"), Jerusalem, "English", null, text);
         Check(friday.Times.Count == 13 && friday.Times[11].Name == "Candle lighting" && friday.Times[11].Time != friday.Times[9].Time, "A Friday has the candle lighting before sunset.");
         // Hanukkah 5787 in the times: Friday 4 December the first candle before the Shabbat's, at its time; Saturday the second
@@ -84,9 +84,9 @@ internal static class CalendarWindowChecks
         Check(TimeAt(chanukahFriday, "Hanukkah candles: 1 + shamash") == 11 && chanukahFriday.Times[11].Chanukah && !chanukahFriday.Times[11].Rest &&
               chanukahFriday.Times[12].Name == "Candle lighting" && chanukahFriday.Times[11].Time == chanukahFriday.Times[12].Time,
             $"On a Friday of Hanukkah its candles come before the Shabbat's: {string.Join("; ", chanukahFriday.Times)}.");
-        Check(TimeAt(chanukahShabbat, "Hanukkah candles: 2 + shamash") == TimeAt(chanukahShabbat, "End of the day of rest (havdalah)") + 1 &&
+        Check(TimeAt(chanukahShabbat, "Hanukkah candles: 2 + shamash") == TimeAt(chanukahShabbat, "Havdalah") + 1 &&
               TimeAt(chanukahSunday, "Hanukkah candles: 3 + shamash") == 11 && chanukahSunday.Times[11].Time == chanukahSunday.Times[10].Time &&
-              chanukahSunday.Times.Last().Name == "Midnight (Chatzot HaLayla)" && !chanukahLast.Times.Any(time => time.Chanukah),
+              chanukahSunday.Times.Last().Name == "Chatzot HaLayla" && !chanukahLast.Times.Any(time => time.Chanukah),
             $"After the Shabbat the candles follow the havdalah, on a weekday they are at nightfall: {string.Join("; ", chanukahSunday.Times)}.");
 
         // Festivals: the days of Pesach are one more in the diaspora than in Israel; the festival's days run from the candles to nightfall.
@@ -95,7 +95,7 @@ internal static class CalendarWindowChecks
         Check(seder.Events.Single() == "Pesach, day 1 of 8" && sederIsrael.Events.Single() == "Pesach, day 1 of 7", "Pesach has 8 days in London and 7 in Jerusalem.");
         Check(seder.Rest.StartsWith("Day 4 ") && seder.Rest.Contains(" – Shabbat ") && !sederIsrael.Rest.Contains("Day ") && !sederIsrael.Rest.Contains("Shabbat"),
             $"Days of rest in a row name their days by number, one day only its times: {seder.Rest}, Israel {sederIsrael.Rest}.");
-        Check(seder.Times.Any(time => time.Name == "Candle lighting (after nightfall)"), "The first night of a two-day festival has the candles after nightfall.");
+        Check(seder.Times.Any(time => time.Name == "Candle lighting after nightfall"), "The first night of a two-day festival has the candles after nightfall.");
         // No Rosh Chodesh word without the number of days: two days read "day 1 of 2".
         var roshChodesh = DayDetailsBuilder.Describe(Day("2025-12-20"), London, "English", null, text);
         Check(roshChodesh.Events.Any(name => name == "Rosh Chodesh Tevet, day 1 of 2"), $"Rosh Chodesh of two days: {string.Join("; ", roshChodesh.Events)}.");
@@ -142,14 +142,14 @@ internal static class CalendarWindowChecks
 
         // A fast of dawn (Gedaliah, Monday 14 September 2026): it begins at dawn and ends at nightfall, each as a row of its own.
         var gedaliah = DayDetailsBuilder.Describe(Day("2026-09-14"), Jerusalem, "English", null, text);
-        Check(gedaliah.Times.Count(time => time.Fast) == 2 && TimeOf(gedaliah, "Fast begins") == TimeOf(gedaliah, "Dawn (Alot HaShachar)") &&
-              TimeOf(gedaliah, "Fast ends") == TimeOf(gedaliah, "Nightfall (Tzeit HaKochavim)") && IndexOf(gedaliah, "Fast begins") < IndexOf(gedaliah, "Sunrise (Netz)") &&
-              IndexOf(gedaliah, "Fast ends") > IndexOf(gedaliah, "Sunset (Shkiah)"), $"A fast of dawn: {string.Join("; ", gedaliah.Times)}.");
+        Check(gedaliah.Times.Count(time => time.Fast) == 2 && TimeOf(gedaliah, "Fast begins") == TimeOf(gedaliah, "Alot HaShachar") &&
+              TimeOf(gedaliah, "Fast ends") == TimeOf(gedaliah, "Tzeit HaKochavim") && IndexOf(gedaliah, "Fast begins") < IndexOf(gedaliah, "Netz HaChama") &&
+              IndexOf(gedaliah, "Fast ends") > IndexOf(gedaliah, "Shkiah"), $"A fast of dawn: {string.Join("; ", gedaliah.Times)}.");
         // Tisha B'Av (Thursday 23 July 2026) begins at the sunset before it, on its eve, and ends at nightfall.
         var tishaEve = DayDetailsBuilder.Describe(Day("2026-07-22"), Jerusalem, "English", null, text);
         var tisha = DayDetailsBuilder.Describe(Day("2026-07-23"), Jerusalem, "English", null, text);
-        Check(tishaEve.Times.Count(time => time.Fast) == 1 && TimeOf(tishaEve, "Fast begins — Tisha B'Av") == TimeOf(tishaEve, "Sunset (Shkiah)") &&
-              tisha.Times.Count(time => time.Fast) == 1 && TimeOf(tisha, "Fast ends") == TimeOf(tisha, "Nightfall (Tzeit HaKochavim)"),
+        Check(tishaEve.Times.Count(time => time.Fast) == 1 && TimeOf(tishaEve, "Fast begins — Tisha B'Av") == TimeOf(tishaEve, "Shkiah") &&
+              tisha.Times.Count(time => time.Fast) == 1 && TimeOf(tisha, "Fast ends") == TimeOf(tisha, "Tzeit HaKochavim"),
             $"Tisha B'Av begins on its eve at sunset and ends at nightfall: {string.Join("; ", tishaEve.Times)} / {string.Join("; ", tisha.Times)}.");
         // Yom Kippur (Monday 21 September 2026) begins with the candles of its eve.
         var kippurEve = DayDetailsBuilder.Describe(Day("2026-09-20"), Jerusalem, "English", null, text);
@@ -169,11 +169,11 @@ internal static class CalendarWindowChecks
         // The Shabbat that blesses the month, beside the Shabbat with a name of its own (Shekalim, the blessing of Adar), and the blessing of the sun.
         var month = Day("2026-02-01");
         var blessing = DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text);
-        Check(blessing.Events.Any(day => day.Name == "Shabbat Mevarchim HaChodesh — Iyar" && day.Kind == DayKind.Minor) &&
-              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "русский", null, text).Events.Any(day => day.Name == "Шаббат Мевархим а-ходеш — ияр") &&
-              DayDetailsBuilder.Cell(Day("2026-02-14"), month, Day("2026-04-02"), false, "English", null, text).Tooltip.Contains("Shabbat Mevarchim HaChodesh — Adar") &&
-              !DayDetailsBuilder.Cell(Day("2026-04-18"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Shabbat Mevarchim")),
-            "The Shabbat before Rosh Chodesh is a block of its cell; Shabbat that is Rosh Chodesh is not.");
+        Check(blessing.Events.Any(day => day.Name == "Mevarchim — Iyar" && day.Kind == DayKind.Minor) &&
+              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "русский", null, text).Events.Any(day => day.Name == "Мевархим — ияр") &&
+              DayDetailsBuilder.Cell(Day("2026-02-14"), month, Day("2026-04-02"), false, "English", null, text).Tooltip.Contains("Mevarchim — Adar") &&
+              !DayDetailsBuilder.Cell(Day("2026-04-18"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Mevarchim")),
+            "The Shabbat before Rosh Chodesh is a block of its cell in two words (Mevarchim and the month); Shabbat that is Rosh Chodesh is not.");
         var sun = DayDetailsBuilder.Cell(Day("2037-04-08"), Day("2037-04-01"), Day("2037-04-02"), false, "English", null, text);
         Check(sun.Events.Any(day => day.Name == "Birkat HaChama (blessing of the sun)") && sun.Tooltip.Contains("Birkat HaChama") &&
               !DayDetailsBuilder.Cell(Day("2037-04-15"), Day("2037-04-01"), Day("2037-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Birkat")),
@@ -213,11 +213,28 @@ internal static class CalendarWindowChecks
         var hagadolRussian = DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "русский", null, text);
         var hagadolHebrew = DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "עברית", null, text);
         var shekalim = DayDetailsBuilder.Cell(Day("2026-02-14"), Day("2026-02-01"), Day("2026-04-02"), false, "English", null, text);
-        Check(hagadol.Portion != null && hagadol.Events.Count == 1 && hagadol.Events[0].Name == "Shabbat HaGadol" && hagadol.Events[0].Kind == DayKind.Minor &&
-              hagadol.Tooltip.Contains("Shabbat HaGadol") && hagadolRussian.Events.Single().Name == "Шаббат а-Гадоль" && hagadolHebrew.Events.Single().Name == "שבת הגדול" &&
-              shekalim.Events.Count == 2 && shekalim.Events[0].Name == "Shabbat Shekalim" && shekalim.Events[1].Name == "Shabbat Mevarchim HaChodesh — Adar" && DayDetailsBuilder.Describe(Day("2026-03-28"), null, "English", null, text).Events.Contains("Shabbat HaGadol") &&
+        Check(hagadol.Portion != null && hagadol.Events.Count == 1 && hagadol.Events[0].Name == "HaGadol" && hagadol.Events[0].Kind == DayKind.Minor &&
+              hagadol.Tooltip.Contains("HaGadol") && !hagadol.Tooltip.Contains("Shabbat HaGadol") && hagadolRussian.Events.Single().Name == "А-Гадоль" && hagadolHebrew.Events.Single().Name == "הגדול" &&
+              shekalim.Events.Count == 2 && shekalim.Events[0].Name == "Shekalim" && shekalim.Events[1].Name == "Mevarchim — Adar" && DayDetailsBuilder.Describe(Day("2026-03-28"), null, "English", null, text).Events.Contains("Shabbat HaGadol") &&
               DayDetailsBuilder.Cell(Day("2026-03-27"), month, Day("2026-04-02"), false, "English", null, text).Events.Count == 0,
-            $"A special Shabbat is a block of its cell, in its language: {string.Join("; ", hagadol.Events.Select(day => day.Name))}.");
+            $"A special Shabbat is a block of its cell, without the word Shabbat, in its language: {string.Join("; ", hagadol.Events.Select(day => day.Name))}.");
+        // In the details (the cell asked for whole names) the names have the word Shabbat, in every language that has them.
+        Check(DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "English", null, text, null, fullNames: true).Events.Single().Name == "Shabbat HaGadol" &&
+              DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "русский", null, text, null, fullNames: true).Events.Single().Name == "Шаббат а-Гадоль" &&
+              DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "עברית", null, text, null, fullNames: true).Events.Single().Name == "שבת הגדול" &&
+              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text, null, fullNames: true).Events.Any(day => day.Name == "Shabbat Mevarchim HaChodesh — Iyar") &&
+              JewishCalendar.SpecialShabbatKeys.All(key => new[] { "English", "русский", "עברית" }.All(language => JewishCalendar.SpecialShabbatName(key, language).Length > JewishCalendar.SpecialShabbatName(key, language, false).Length &&
+                  !JewishCalendar.SpecialShabbatName(key, language, false).Contains(' '))) &&
+              calendarCode.Contains("Settings.Instance.HiddenYahrzeits, Text, place, fullNames: true);"),
+            "The details name a special Shabbat whole, with the word Shabbat; only the cell leaves it out.");
+        // The fill of a cell: lighter for a Shabbat, rose for a festival (also one on a Shabbat), darker for a lesser fast; the fasts of the
+        // destruction (10 Tevet, 17 Tammuz, Tisha B'Av) have the black frame of the Nine Days instead, and no fill of their own.
+        DayCell ShadeOf(string iso) => DayDetailsBuilder.Cell(Day(iso), Day(iso), Day("2026-04-02"), false, "English", null, text);
+        Check(ShadeOf("2026-11-21").Shade == DayShade.Shabbat && ShadeOf("2026-04-02").Shade == DayShade.YomTov && ShadeOf("2026-09-12").Shade == DayShade.YomTov &&
+              ShadeOf("2026-11-19").Shade == DayShade.None && !ShadeOf("2026-11-19").MajorFast && !ShadeOf("2026-11-21").MajorFast &&
+              new[] { "2026-09-14", "2026-03-02", "2026-04-01" }.All(iso => ShadeOf(iso).Shade == DayShade.Fast && !ShadeOf(iso).MajorFast) &&
+              new[] { "2026-07-02", "2026-07-23", "2026-12-20" }.All(iso => ShadeOf(iso).MajorFast && ShadeOf(iso).Shade == DayShade.None),
+            "A Shabbat is lighter, a festival rose, a lesser fast darker; 10 Tevet, 17 Tammuz and Tisha B'Av have the black frame.");
         var firstborn = DayDetailsBuilder.Cell(Day("2026-04-01"), month, Day("2026-04-02"), false, "English", null, text);
         Check(firstborn.Events.Count == 1 && firstborn.Events[0].Name == "Fast of the Firstborn" && firstborn.Events[0].Kind == DayKind.Fast, "The eve of Pesach carries the fast of the firstborn.");
         // The names as they are usually written (a search engine does not correct them).
@@ -356,10 +373,11 @@ internal static class CalendarWindowChecks
               clockCode.IndexOf("IsOverHebrewDate()", doubleClick, StringComparison.Ordinal) < clockCode.IndexOf("timedate.cpl", doubleClick, StringComparison.Ordinal) &&
               clockCode.Contains("CalendarWindow.ShowSingle(this, toggle: _pressClickCount < 2)") && calendarCode.Contains("clock != null && toggle && here"),
             "A double click on the Hebrew date shows the calendar like a click and never opens the system's date and time settings.");
-        // The calendar is made ahead (hover over the clock, idle after the start); a click takes the prepared one.
-        Check(calendarCode.Contains("public static void Prepare()") && calendarCode.Contains("shown = prepared ?? new CalendarWindow();") &&
+        // The calendar is made ahead (hover over the clock, idle after the start, closing of one) and kept far off the screen, shown and
+        // rendered; a click takes it and moves it to its place; one of another day is not shown.
+        Check(calendarCode.Contains("public static void Prepare(FrameworkElement clock = null)") && calendarCode.Contains("shown = prepared ?? new CalendarWindow();") &&
               calendarCode.Contains("prepared.madeOn != DateTime.Today") && clockCode.Contains("MouseEnter += (_, _) => PrepareCalendar();") &&
-              clockCode.Contains("new Action(CalendarWindow.Prepare)"),
+              clockCode.Contains("new Action(() => CalendarWindow.Prepare(this))"),
             "The calendar is prepared before the click and a stale one (made on another day) is not shown.");
         // The place: a popup above the globe, right-aligned to it; shown on hover, hidden on leave, pinned and unpinned by clicks.
         Check(calendarCode.Contains("PlacementMode.Custom") && calendarCode.Contains("new Point(targetSize.Width - popupSize.Width, -popupSize.Height - 4)") &&
@@ -412,10 +430,14 @@ internal static class CalendarWindowChecks
         var lagBaomer = DayDetailsBuilder.Cell(Day("2026-05-05"), Day("2026-05-01"), Day("2026-05-05"), false, "English", new List<string>(), Text);
         Check(lagBaomer.HasOmer && lagBaomer.Omer == 33 && lagBaomer.OmerText.EndsWith("Hod she'b'Hod") &&
               !DayDetailsBuilder.Cell(Day("2026-11-23"), Day("2026-11-01"), Day("2026-11-23"), false, "English", new List<string>(), Text).HasOmer &&
-              calendarXaml.Contains("Visibility=\"{Binding HasOmer, Converter={StaticResource OmerVisibility}}\"") && calendarXaml.Contains("<Border.ToolTip>"),
-            $"A cell of the Omer has its day, the tree of the sefirot by the candle's place, and the sefira in its tooltip: {lagBaomer.OmerText}.");
+              calendarXaml.Contains("Visibility=\"{Binding HasOmer, Converter={StaticResource OmerVisibility}}\"") && !calendarXaml.Contains("<Border.ToolTip>"),
+            $"A cell of the Omer has its day and the tree of the sefirot by the candle's place (the cell has no popup): {lagBaomer.OmerText}.");
         Check(calendarCode.Contains("JewishCalendar.OmerDay(chosen)") && calendarCode.Contains("Text(\"calendar_omer\")") && clockCode.Contains("DayDetailsBuilder.MarksOf(hebrewDay.Day, Settings.Instance.HiddenYahrzeits)") && icons.Contains("x:Key=\"OmerIcon\""),
             "The calendar has an Omer card; the clock shows the Omer's day with the tree of the sefirot and a candle on a yahrzeit.");
+        Check(calendarXaml.Contains("x:Name=\"ShadeLayer\"") && calendarXaml.Contains("Value=\"#33FFFFFF\"") && calendarXaml.Contains("Value=\"#33FB7185\"") && calendarXaml.Contains("Value=\"#33000000\"") &&
+              calendarXaml.IndexOf("Binding=\"{Binding MajorFast}\"", StringComparison.Ordinal) > calendarXaml.IndexOf("Value=\"NineDays\"", StringComparison.Ordinal) &&
+              calendarXaml.IndexOf("Binding=\"{Binding MajorFast}\"", StringComparison.Ordinal) < calendarXaml.IndexOf("Binding=\"{Binding IsToday}\"", StringComparison.Ordinal),
+            "The cell has a layer of fill over its own, and the black frame of the big fasts comes after the Nine Days' and before today's.");
         // Hanukkah 5787: 25 Kislev is 5 December 2026 (a Shabbat), 2 Tevet (day 8) 12 December; a full Kislev of 30 days.
         Check(JewishCalendar.ChanukahCandles(Day("2026-12-04")) == 0 && JewishCalendar.ChanukahCandles(Day("2026-12-05")) == 1 &&
               JewishCalendar.ChanukahCandles(Day("2026-12-10")) == 6 && JewishCalendar.ChanukahCandles(Day("2026-12-11")) == 7 &&
@@ -501,17 +523,17 @@ internal static class CalendarWindowChecks
         var fullMoonDay = DayDetailsBuilder.Cell(Day("2022-11-08"), Day("2022-11-01"), Day("2022-11-08"), false, "English", new List<string>(), Text, Jerusalem);
         var newMoonDay = DayDetailsBuilder.Cell(Day("2024-04-08"), Day("2024-04-01"), Day("2024-04-08"), false, "English", new List<string>(), Text, Jerusalem);
         var plainDay = DayDetailsBuilder.Cell(Day("2022-11-09"), Day("2022-11-01"), Day("2022-11-08"), false, "English", new List<string>(), Text, Jerusalem);
-        Check(fullMoonDay.FullMoon && !fullMoonDay.NewMoon && fullMoonDay.Tooltip.Contains("Milui HaLevana (full moon) — ") && newMoonDay.NewMoon && !newMoonDay.FullMoon &&
-              newMoonDay.Tooltip.Contains("Molad Emet (new moon) — ") && !plainDay.NewMoon && !plainDay.FullMoon,
+        Check(fullMoonDay.FullMoon && !fullMoonDay.NewMoon && fullMoonDay.Tooltip.Contains("Milui HaLevana — ") && newMoonDay.NewMoon && !newMoonDay.FullMoon &&
+              newMoonDay.Tooltip.Contains("Molad Emet — ") && !plainDay.NewMoon && !plainDay.FullMoon,
             $"A day of a new or full moon is marked in its cell and tooltip: {fullMoonDay.Tooltip.Replace(Environment.NewLine, " / ")}.");
         var fullTimes = DayDetailsBuilder.Describe(Day("2022-11-08"), Jerusalem, "English", null, Text).Times;
         int fullAt = fullTimes.ToList().FindIndex(time => time.Moon == 2);
-        Check(fullAt > 0 && fullTimes[fullAt].Name == "Milui HaLevana (full moon)" && fullTimes[fullAt - 1].Name == Zmanim.NameOf(Zman.MinchaGedola, "English") &&
+        Check(fullAt > 0 && fullTimes[fullAt].Name == "Milui HaLevana" && fullTimes[fullAt - 1].Name == Zmanim.NameOf(Zman.MinchaGedola, "English") &&
               fullTimes[fullAt + 1].Name == Zmanim.NameOf(Zman.MinchaKetana, "English") && fullTimes.Count(time => time.Moon != 0) == 1,
             $"The full moon stands among the times of the day where it falls: {string.Join(" | ", fullTimes.Select(time => time.Name + " " + time.Time))}.");
         var newTimes = DayDetailsBuilder.Describe(Day("2024-04-08"), Jerusalem, "English", null, Text).Times;
         int newAt = newTimes.ToList().FindIndex(time => time.Moon == 1);
-        Check(newAt > 0 && newTimes[newAt].Name == "Molad Emet (new moon)" && newTimes[newAt + 1].Name == Zmanim.NameOf(Zman.ChatzotHaLayla, "English") &&
+        Check(newAt > 0 && newTimes[newAt].Name == "Molad Emet" && newTimes[newAt + 1].Name == Zmanim.NameOf(Zman.ChatzotHaLayla, "English") &&
               newTimes.ToList().FindIndex(time => time.Name == Zmanim.NameOf(Zman.Tzeit, "English")) < newAt &&
               !DayDetailsBuilder.Describe(Day("2022-11-09"), Jerusalem, "English", null, Text).Times.Any(time => time.Moon != 0),
             $"The new moon of the evening comes after nightfall and before midnight: {string.Join(" | ", newTimes.Select(time => time.Name + " " + time.Time))}.");
@@ -532,10 +554,25 @@ internal static class CalendarWindowChecks
         // The Hebrew names of the new and full moon: in the language files in Hebrew (and Cyrillic) letters too.
         var russianStrings = Strings(Path.Combine(root.FullName, "UltraWinBar", "Assets", "Languages", "Group06", "русский.xaml"));
         var hebrewStrings = Strings(Path.Combine(root.FullName, "UltraWinBar", "Assets", "Languages", "Group06", "עברית.xaml"));
-        Check(Text("calendar_moon_new") == "Molad Emet (new moon)" && Text("calendar_moon_full") == "Milui HaLevana (full moon)" &&
-              russianStrings["calendar_moon_new"] == "Молад эмет (новолуние)" && russianStrings["calendar_moon_full"] == "Милуй ха-левана (полнолуние)" &&
+        Check(Text("calendar_moon_new") == "Molad Emet" && Text("calendar_moon_full") == "Milui HaLevana" &&
+              russianStrings["calendar_moon_new"] == "Молад эмет" && russianStrings["calendar_moon_full"] == "Милуй ха-левана" &&
               hebrewStrings["calendar_moon_new"] == "מולד אמיתי" && hebrewStrings["calendar_moon_full"] == "מילוי הלבנה",
             "The new moon is the true molad and the full moon the milui halevana, in the languages' own letters.");
+        // The times of the day have no brackets and no explanations: the names are the Hebrew ones as they are said, in every language file too.
+        char[] roundBrackets = { '(', ')', '（', '）' };
+        var bracketed = new List<string>();
+        foreach (string languageFile in Directory.GetFiles(Path.Combine(root.FullName, "UltraWinBar", "Assets", "Languages"), "*.xaml", SearchOption.AllDirectories))
+        {
+            var fileStrings = Strings(languageFile);
+            foreach (string key in new[] { "calendar_candles_after_dark", "calendar_havdalah", "calendar_moon_new", "calendar_moon_full" })
+                if (fileStrings.TryGetValue(key, out string fileValue) && fileValue.IndexOfAny(roundBrackets) >= 0) bracketed.Add(Path.GetFileName(languageFile) + ":" + key);
+        }
+        foreach (Zman zman in Enum.GetValues<Zman>())
+            foreach (string zmanLanguage in new[] { "English", "русский", "עברית" })
+                if (Zmanim.NameOf(zman, zmanLanguage).IndexOfAny(roundBrackets) >= 0) bracketed.Add(zmanLanguage + ":" + zman);
+        Check(bracketed.Count == 0 && Zmanim.NameOf(Zman.Alot, "English") == "Alot HaShachar" && Zmanim.NameOf(Zman.MinchaGedola, "English") == "Mincha Gedola" &&
+              Zmanim.NameOf(Zman.Alot, "русский") == "Алот а-шахар" && Text("calendar_havdalah") == "Havdalah" && Text("calendar_candles_after_dark") == "Candle lighting after nightfall",
+            $"The names of the times are transliterations without brackets in every language; with brackets: {string.Join(", ", bracketed)}.");
         // The changes between the summer and the winter prayers. Shemini Atzeret 5787 is 3 October 2026, Pesach 2 April 2026 (a Thursday).
         bool Changes(string date, bool israel, params PrayerChange[] expected) => JewishCalendar.PrayerChangesOn(Day(date), israel).SequenceEqual(expected);
         Check(Changes("2026-10-03", false, PrayerChange.MashivHaruach) && Changes("2026-10-03", true, PrayerChange.MashivHaruach) &&
@@ -585,7 +622,7 @@ internal static class CalendarWindowChecks
         {
             var times = DayDetailsBuilder.Describe(Day("2026-11-20"), place, "English", null, Text).Times;
             var us = System.Globalization.CultureInfo.GetCultureInfo("en-US");
-            return DateTime.Parse(times.First(line => line.Name == "Sunset (Shkiah)").Time, us) - DateTime.Parse(times.First(line => line.Rest).Time, us);
+            return DateTime.Parse(times.First(line => line.Name == "Shkiah").Time, us) - DateTime.Parse(times.First(line => line.Rest).Time, us);
         }
         Check(Zmanim.CandleLightingMinutesAt(31.778, 35.235) == 40 && Zmanim.CandleLightingMinutesAt(31.7054, 35.2024) == 40 &&
               Zmanim.CandleLightingMinutesAt(32.0853, 34.7818) == 18 && Zmanim.CandleLightingMinutesAt(51.5074, -0.1278) == 18 &&
@@ -661,18 +698,87 @@ internal static class CalendarWindowChecks
               calendarCode.Contains("WeekRowsPanel.SetRightToLeft(list, hebrew)") && calendarCode.Contains("WeekdayHeader.FlowDirection = FlowDirection.RightToLeft") &&
               calendarCode.Contains("(HebrewGrid || FlowDirection == FlowDirection.RightToLeft)"),
             $"A Hebrew month's days run right to left: left edges {DayLeft(true, 0, System.Windows.FlowDirection.LeftToRight)}/{DayLeft(true, 6, System.Windows.FlowDirection.LeftToRight)} (civil {DayLeft(false, 0, System.Windows.FlowDirection.LeftToRight)}/{DayLeft(false, 6, System.Windows.FlowDirection.LeftToRight)}), the header and the arrow keys follow.");
-        // The rows of the times are no wider than their longest and a gap, so the times stand near the names.
-        Check(calendarCode.Contains("timesRows.MaxWidth = timesRows.DesiredSize.Width + TimesGap;") && calendarCode.Contains("private const double TimesGap = 28;") &&
-              calendarCode.Contains("timesRows.HorizontalAlignment = HorizontalAlignment.Left;"),
-            "The rows of the times of the day are as wide as the longest needs plus a small gap.");
+        // The day cards lie on whole pixels, all the columns and all the weeks the same: the gaps between the cards are the same
+        // everywhere, whatever the width (it changes with the details beside the grid), not 9 and 10 pixels by turns.
+        static string UnevenGrid(double width, double height)
+        {
+            string problem = null;
+            Exception failure = null;
+            var thread = new System.Threading.Thread(() =>
+            {
+                try
+                {
+                    var panel = new WeekRowsPanel();
+                    for (int i = 0; i < 14; i++) panel.Children.Add(new System.Windows.Controls.Border { MinHeight = 10 });
+                    panel.Measure(new System.Windows.Size(width, height));
+                    panel.Arrange(new System.Windows.Rect(0, 0, width, height));
+                    var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(panel);
+                    var slots = panel.Children.Cast<System.Windows.FrameworkElement>().Select(child => System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(child)).ToArray();
+                    bool Whole(double value, double scale) => Math.Abs(value * scale - Math.Round(value * scale)) < 1e-6;
+                    for (int i = 0; i < 7; i++)
+                        if (!Whole(slots[i].X, dpi.DpiScaleX) || !Whole(slots[i].Width, dpi.DpiScaleX) || Math.Abs(slots[i].Width - slots[0].Width) > 1e-9 ||
+                            Math.Abs(slots[i].X - slots[0].X - i * slots[0].Width) > 1e-6)
+                            problem ??= $"{width}: column {i} at {slots[i].X} is {slots[i].Width} wide";
+                    if (slots[6].X + slots[6].Width > width + 1e-6) problem ??= $"{width}: the columns reach {slots[6].X + slots[6].Width}";
+                    if (!Whole(slots[7].Y, dpi.DpiScaleY) || !Whole(slots[7].Height, dpi.DpiScaleY) || Math.Abs(slots[7].Y - slots[0].Height) > 1e-6 || slots[7].Y + slots[7].Height > height + 1e-6)
+                        problem ??= $"{height}: the second week at {slots[7].Y} is {slots[7].Height} high";
+                }
+                catch (Exception error)
+                {
+                    failure = error;
+                }
+            });
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            if (failure != null) throw new Exception("The week panel could not be laid out: " + failure.Message, failure);
+            return problem;
+        }
+        string uneven = new[] { (1310.3, 401.7), (1309.0, 400.0), (1187.6, 733.9), (700.0, 100.0) }.Select(size => UnevenGrid(size.Item1, size.Item2)).FirstOrDefault(found => found != null);
+        string calendarCodeOfPanel = File.ReadAllText(Path.Combine(folder, "WeekRowsPanel.cs"));
+        Check(uneven == null && calendarCodeOfPanel.Contains("Math.Floor(final.Width * dpi.DpiScaleX / 7 + Slack)") && calendarCodeOfPanel.Contains("VisualTreeHelper.GetDpi(this)"),
+            $"The day cards lie on whole pixels, the same width and height each, so the gaps between them are equal: {uneven}.");
+        // In a Hebrew month (days to the left) the left arrow goes to the next month and the right one to the previous; the tips follow.
+        Check(calendarCode.Contains("private bool ArrowsSwapped => HebrewGrid && FlowDirection == FlowDirection.LeftToRight;") &&
+              calendarCode.Contains("ShowOther(ArrowsSwapped ? CalendarGrid.Next(month, HebrewGrid) : CalendarGrid.Previous(month, HebrewGrid))") &&
+              calendarCode.Contains("ShowOther(ArrowsSwapped ? CalendarGrid.Previous(month, HebrewGrid) : CalendarGrid.Next(month, HebrewGrid))") &&
+              calendarCode.Contains("PreviousButton.SetResourceReference(ToolTipProperty, ArrowsSwapped ? \"calendar_next_month\" : \"calendar_previous_month\");"),
+            "The month arrows of the Hebrew grid go the other way, with their tips.");
+        // The details column is as wide as the longest plain row of the times needs, a gap and the frames, so the times stand at the
+        // right edge of their card; the candles, fasts and moons are not counted (the width stays from day to day), and a scroll
+        // bar's width is added when it shows.
+        // The rows reach into the card's padding (so the times are at the right edge of its content, the names under its heading),
+        // and the colored rows have the inset of the plain ones, so all the times end on one line.
+        Check(CalendarWindow.DetailsWidth(300) == 356 && CalendarWindow.DetailsWidth(300.2) == 357 &&
+              calendarCode.Contains("private const double TimesGap = 28;") && calendarCode.Contains("private const double DetailsChrome = 44, CardPadding = 20;") &&
+              calendarCode.Contains("private const double RowsBleed = 8;") && calendarCode.Contains("private const double RowInset = 9;") &&
+              calendarCode.Contains("timesRows = new StackPanel { Margin = new Thickness(-RowsBleed, 0, -RowsBleed, 0) };") &&
+              calendarCode.Split("RowInset, 1)").Length == 4 && !calendarCode.Contains("Padding = new Thickness(8, 2, 10, 2)") &&
+              calendarCode.Contains("if (time.Moon == 0) plain.Add((plainRow, when));") && calendarCode.Contains("when.Text = sample;") && calendarCode.Contains("if (need > 0) FitDetailsWidth(need);") &&
+              !calendarCode.Contains("timesRows.MaxWidth") && !calendarCode.Contains("timesRows.HorizontalAlignment") &&
+              // Close spacing: the cards, their headings and the rows of the times keep little room around them.
+              calendarCode.Contains("Padding = new Thickness(10, 6, 10, 6),") && calendarCode.Contains("heading.Margin = new Thickness(0, 0, 0, 3);") &&
+              calendarCode.Contains("MinHeight = 24,") && calendarXaml.Contains("Value=\"8,1\"") &&
+              calendarXaml.Contains("x:Name=\"DetailsColumn\"") && calendarXaml.Contains("ScrollChanged=\"DetailsScroll_ScrollChanged\"") &&
+              calendarCode.Contains("DetailsColumn.Width = new GridLength(DetailsColumn.Width.Value + detailsViewport - view);"),
+            "The details column is as wide as the times of the day need plus a small gap, and the times are at the right edge of the card.");
         // The details are a narrower column, and the molad is two lines: what it is of, and when (the colon of a time does not split it).
         Check(CalendarWindow.MoladLines("Molad of Tevet: Day 4, 11:11 and 4 chalakim") == ("Molad of Tevet", "Day 4, 11:11 and 4 chalakim") &&
               CalendarWindow.MoladLines("Molad de Tevet : mardi, 11:11 et 4 halakim") == ("Molad de Tevet", "mardi, 11:11 et 4 halakim") &&
               CalendarWindow.MoladLines("Молад месяца Тевет: 4-й день, 11:11 и 4 халаким") == ("Молад месяца Тевет", "4-й день, 11:11 и 4 халаким") &&
               CalendarWindow.MoladLines("Tevet的新月時刻：星期四，11:11及 4 個 chalakim") == ("Tevet的新月時刻", "星期四，11:11及 4 個 chalakim") &&
               CalendarWindow.MoladLines("11:11") == ("11:11", null) && CalendarWindow.MoladLines("no colon") == ("no colon", null) &&
-              calendarXaml.Contains("<ColumnDefinition Width=\"390\" />") && calendarCode.Contains("var (head, tail) = MoladLines(details.Molad);"),
-            "The details column is 390 wide and the molad is written in two lines.");
+              calendarXaml.Contains("Width=\"390\" />") && calendarCode.Contains("private const double DefaultDetailsWidth = 390;") &&
+              calendarCode.Contains("var (head, tail) = MoladLines(details.Molad);"),
+            "The details column starts 390 wide (until the times fit it) and the molad is written in two lines.");
+        // Two columns: the month row stays over the grid (no span), inset like the day cards; the details are a block of the day
+        // list's look (its fill and hairline) the whole height beside it, and the cards in it have no frames of their own.
+        int cardStart = calendarCode.IndexOf("private Panel Card(FrameworkElement heading)", StringComparison.Ordinal);
+        string cardCode = calendarCode.Substring(cardStart, calendarCode.IndexOf("private TextBlock Heading(", cardStart, StringComparison.Ordinal) - cardStart);
+        Check(!calendarXaml.Contains("Grid.ColumnSpan") && Regex.IsMatch(calendarXaml, @"<Border Grid\.Row=""0""\s+Grid\.RowSpan=""3""\s+Grid\.Column=""1""\s+Margin=""10,-7,0,0""\s+Background=""\{DynamicResource ModernInput\}""\s+BorderBrush=""\{DynamicResource ModernGlassBorder\}""") &&
+              Regex.IsMatch(calendarXaml, @"<DockPanel Grid\.Row=""0""\s+Grid\.Column=""0""\s+Margin=""7,0,7,10"">") && calendarXaml.Contains("Margin=\"3,0\"") &&
+              cardCode.Contains("ModernGlass") && !cardCode.Contains("BorderBrush") && !cardCode.Contains("BorderThickness"),
+            "The month row is over the grid only, in line with its cards; the details are a block like the day list, and their cards have no frames.");
         // The grid switches between civil and Hebrew months; the arrows, PageUp/PageDown and the keys follow the kind shown.
         Check(calendarXaml.Contains("Click=\"GridSwitch_Click\"") && calendarCode.Contains("Settings.Instance.CalendarHebrewGrid = !Settings.Instance.CalendarHebrewGrid;") &&
               calendarCode.Contains("CalendarGrid.InMonth(cell.Date, start, hebrew)") && !calendarCode.Contains("AddMonths("),
@@ -682,8 +788,15 @@ internal static class CalendarWindowChecks
               CalendarWindow.SearchAddress("Vilna Gaon (Gra)") == "https://www.google.com/search?q=Vilna%20Gaon" &&
               CalendarWindow.SearchAddress("רש״י").StartsWith("https://www.google.com/search?q=%D7%A8") &&
               calendarCode.Contains("Clipboard.SetText(name)") && calendarCode.Contains("UseShellExecute = true") &&
-              calendarXaml.Contains("x:Key=\"ChromeIcon\"") && calendarCode.Contains("row.MouseEnter += (_, _) => actions.Visibility = Visibility.Visible;"),
-            "Each yahrzeit name can be copied or looked up with Google from buttons shown on hover.");
+              calendarXaml.Contains("x:Key=\"ChromeIcon\"") && calendarCode.Contains("zone.MouseEnter += (_, _) => actions.Visibility = Visibility.Visible;") &&
+              // The buttons float over the end of the row (no room kept for them), on a raised chip, and only while the pointer is on
+              // the square at the right end of the row; the Daf Yomi line has them too.
+              calendarCode.Contains("zone.MouseLeave += (_, _) => actions.Visibility = Visibility.Collapsed;") && !calendarCode.Contains("row.MouseEnter") &&
+              calendarCode.Contains("private const double ActionsZone = 60;") && !calendarCode.Contains("DockPanel.SetDock(actions") &&
+              calendarCode.Contains("FrameworkElement line = ActionRow(row, name);") && calendarCode.Contains("ActionRow(new TextBlock { Text = details.DafYomi") &&
+              calendarCode.Contains("private FrameworkElement ActionRow(FrameworkElement content, string name)") &&
+              calendarCode.Contains("Margin = new Thickness(0, -6, 0, -6),"),
+            "Each yahrzeit name and the Daf Yomi line can be copied or looked up with Google from buttons that float over the row on hover.");
         // After sunset the ending day (lower right half) and the begun one (upper left half) are shaded: a parallelogram.
         Check(calendarXaml.Contains("x:Name=\"EveningEndShade\"") && calendarXaml.Contains("Points=\"1,0 1,1 0,1\"") &&
               calendarXaml.Contains("x:Name=\"EveningBeginShade\"") && calendarXaml.Contains("Points=\"0,0 1,0 0,1\"") &&
@@ -724,8 +837,19 @@ internal static class CalendarWindowChecks
         Check(calendarCode.Contains("private const int MonthsAround = 12;") && calendarCode.Contains("int reach = IsVisible ? MonthsAround : 1;") &&
               calendarCode.Contains("current = made.TryGetValue(start, out var had) && had.Stamp == stamp ? had.List : Make(start, now, stamp);") &&
               calendarCode.Contains("!near.Contains(pair.Key)") && calendarCode.Contains("spare.Count > 0 ? spare.Pop() : NewMonthList()") &&
-              calendarCode.Contains("DispatcherPriority.ApplicationIdle") && calendarCode.Contains("prepared.MakeAround();") && calendarCode.Contains("settingsVersion++;"),
+              calendarCode.Contains("DispatcherPriority.ApplicationIdle") && calendarCode.Contains("() => window.MakeAround(),") && calendarCode.Contains("settingsVersion++;"),
             "A year of months around the one shown is ready before an arrow is clicked.");
+        // It is made in steps queued at the lowest priority (a click between them is served at once and takes what is made), laid out
+        // at the size of the work area (its width is NaN before: Measure refuses it), shown at a place far off the screen without
+        // the focus, and made only for its two next months until it is brought on; a click moves it, and the log tells how long that took.
+        Check(calendarCode.Contains("private static bool preparing;") && calendarCode.Contains("private const double OffScreen = -10000;") &&
+              calendarCode.Contains("window.FillWorkArea(clock);") && calendarCode.Contains("window.Left = window.Top = OffScreen;") &&
+              calendarCode.Contains("window.Measure(new Size(window.Width, window.Height));") && calendarCode.Contains("() => window.Show(),") &&
+              calendarCode.Contains("new CalendarWindow { warm = true, ShowActivated = false }") && calendarCode.Contains("int reach = IsVisible && !warm ? MonthsAround : 1;") &&
+              calendarCode.Contains("if (created && shown.warm)") && calendarCode.Contains("if (created && !shown.IsVisible) shown.Show();") &&
+              calendarCode.Contains("if (next > 0 && !ReferenceEquals(prepared, window))") &&
+              calendarCode.Contains("new Action(() => Prepare())") && calendarCode.Contains("CalendarWindow: opened in {timer.ElapsedMilliseconds} ms"),
+            "The calendar is made ahead in small steps and waits off the screen; the click moves it, and the opening is timed in the log.");
         // Window.Resources holds one dictionary: a resource after it set Resources twice and the window failed to load.
         int resourcesEnd = calendarXaml.IndexOf("</Window.Resources>", StringComparison.Ordinal);
         int dictionaryEnd = calendarXaml.LastIndexOf("</ResourceDictionary>", resourcesEnd, StringComparison.Ordinal);

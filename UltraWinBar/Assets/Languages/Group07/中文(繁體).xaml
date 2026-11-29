@@ -254,8 +254,8 @@
     <s:String x:Key="calendar_now">現在</s:String>
     <s:String x:Key="calendar_times">每日時間</s:String>
     <s:String x:Key="calendar_yahrzeits">逝世紀念日</s:String>
-    <s:String x:Key="calendar_candles_after_dark">點燃安息日蠟燭（入夜後）</s:String>
-    <s:String x:Key="calendar_havdalah">安息日結束（哈夫達拉）</s:String>
+    <s:String x:Key="calendar_candles_after_dark">點燃安息日蠟燭，入夜後</s:String>
+    <s:String x:Key="calendar_havdalah">哈夫達拉</s:String>
     <s:String x:Key="calendar_chanukah_candles">光明節蠟燭：{0} 支 + 引火燭</s:String>
     <s:String x:Key="calendar_likui_chama">利庫伊·哈馬</s:String>
     <s:String x:Key="calendar_likui_levana">利庫伊·萊瓦納</s:String>
@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_eclipse_at">食甚 {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">此地可見</s:String>
     <s:String x:Key="calendar_eclipse_hidden">此地不可見</s:String>
-    <s:String x:Key="calendar_moon_new">摩拉德·埃梅特（新月）</s:String>
-    <s:String x:Key="calendar_moon_full">米盧伊·哈萊瓦納（滿月）</s:String>
+    <s:String x:Key="calendar_moon_new">摩拉德·埃梅特</s:String>
+    <s:String x:Key="calendar_moon_full">米盧伊·哈萊瓦納</s:String>
     <s:String x:Key="calendar_prayer_mashiv">馬希夫·哈魯阿赫·烏莫里德·哈格舍姆</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">韋滕·塔爾·烏馬塔爾</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">韋滕·布拉哈</s:String>

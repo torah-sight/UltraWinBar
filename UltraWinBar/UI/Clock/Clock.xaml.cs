@@ -121,7 +121,7 @@ namespace UltraWinBar.Controls
         private void PrepareCalendar()
         {
             if (Settings.Instance.ShowHebrewDate)
-                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(CalendarWindow.Prepare));
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(() => CalendarWindow.Prepare(this)));
         }
 
         private void StartClock()

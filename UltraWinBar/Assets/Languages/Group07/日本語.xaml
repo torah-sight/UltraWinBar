@@ -264,8 +264,8 @@
     <s:String x:Key="calendar_now">現在</s:String>
     <s:String x:Key="calendar_times">一日の時刻</s:String>
     <s:String x:Key="calendar_yahrzeits">ヤールツァイト</s:String>
-    <s:String x:Key="calendar_candles_after_dark">燭火の点灯（日没後）</s:String>
-    <s:String x:Key="calendar_havdalah">安息日の終わり（ハヴダラー）</s:String>
+    <s:String x:Key="calendar_candles_after_dark">燭火の点灯、日没後</s:String>
+    <s:String x:Key="calendar_havdalah">ハヴダラー</s:String>
     <s:String x:Key="calendar_chanukah_candles">ハヌカのろうそく：{0}本 + シャマシュ</s:String>
     <s:String x:Key="calendar_likui_chama">リクイ・ハマ</s:String>
     <s:String x:Key="calendar_likui_levana">リクイ・レヴァナ</s:String>
@@ -279,8 +279,8 @@
     <s:String x:Key="calendar_eclipse_at">食の最大 {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">ここで見える</s:String>
     <s:String x:Key="calendar_eclipse_hidden">ここでは見えない</s:String>
-    <s:String x:Key="calendar_moon_new">モラド・エメト（新月）</s:String>
-    <s:String x:Key="calendar_moon_full">ミルイ・ハレヴァナ（満月）</s:String>
+    <s:String x:Key="calendar_moon_new">モラド・エメト</s:String>
+    <s:String x:Key="calendar_moon_full">ミルイ・ハレヴァナ</s:String>
     <s:String x:Key="calendar_prayer_mashiv">マシヴ・ハルアハ・ウモリド・ハゲシェム</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">ヴェテン・タル・ウマタル</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">ヴェテン・ブラハ</s:String>

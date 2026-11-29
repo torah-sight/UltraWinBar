@@ -254,8 +254,8 @@
     <s:String x:Key="calendar_now">Nu</s:String>
     <s:String x:Key="calendar_times">Dagens tider</s:String>
     <s:String x:Key="calendar_yahrzeits">Yahrzeit</s:String>
-    <s:String x:Key="calendar_candles_after_dark">Ljuständning (efter mörkrets inbrott)</s:String>
-    <s:String x:Key="calendar_havdalah">Vilodagens slut (havdalah)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">Ljuständning efter mörkrets inbrott</s:String>
+    <s:String x:Key="calendar_havdalah">Havdalah</s:String>
     <s:String x:Key="calendar_chanukah_candles">Chanukaljus: {0} + shamash</s:String>
     <s:String x:Key="calendar_likui_chama">Likui Chama</s:String>
     <s:String x:Key="calendar_likui_levana">Likui Levana</s:String>
@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_eclipse_at">maximum kl. {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">synlig här</s:String>
     <s:String x:Key="calendar_eclipse_hidden">inte synlig här</s:String>
-    <s:String x:Key="calendar_moon_new">Molad Emet (nymåne)</s:String>
-    <s:String x:Key="calendar_moon_full">Milui HaLevana (fullmåne)</s:String>
+    <s:String x:Key="calendar_moon_new">Molad Emet</s:String>
+    <s:String x:Key="calendar_moon_full">Milui HaLevana</s:String>
     <s:String x:Key="calendar_prayer_mashiv">Mashiv HaRuach UMorid HaGeshem</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">V'ten Tal U'Matar</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">V'ten Bracha</s:String>

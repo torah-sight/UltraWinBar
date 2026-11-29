@@ -89,7 +89,7 @@ namespace UltraWinBar.Utilities
         // Before FlatTheme.Apply: the panel's colors are read from the brushes put here.
         internal static void Apply()
         {
-            var resources = Application.Current.Resources;
+            var resources = ThemeBatch.Target;
             if (!IsActive)
             {
                 if (applied)
@@ -149,7 +149,7 @@ namespace UltraWinBar.Utilities
         internal static void ApplyPanel()
         {
             if (!IsActive) return;
-            var resources = Application.Current.Resources;
+            var resources = ThemeBatch.Target;
             Color light = AccentOf(Settings.Instance.AccentColor).Light;
             Put(resources, "FlatActiveBorder", WithAlpha(light, 0x99));
             Put(resources, "FlatActiveBar", light);
@@ -228,7 +228,7 @@ namespace UltraWinBar.Utilities
                 {
                     // DWM refused: from now on the windows paint themselves opaque.
                     ModernBackdrop.MarkFailed();
-                    Apply();
+                    DictionaryManager.ApplyDerivedBrushes();
                 }
             }
 

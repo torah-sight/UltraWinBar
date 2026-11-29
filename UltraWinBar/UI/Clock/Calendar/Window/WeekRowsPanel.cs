@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace UltraWinBar.Utilities
 {
@@ -28,7 +29,9 @@ namespace UltraWinBar.Utilities
 
         protected override Size MeasureOverride(Size available)
         {
-            double column = double.IsInfinity(available.Width) ? 150 : available.Width / 7;
+            // The width the days will be arranged in (whole pixels, see ArrangeOverride), so their text wraps as it will be shown.
+            double scaleX = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            double column = double.IsInfinity(available.Width) ? 150 : Math.Floor(available.Width * scaleX / 7 + Slack) / scaleX;
             rows = new double[(InternalChildren.Count + 6) / 7];
             for (int i = 0; i < InternalChildren.Count; i++)
             {
@@ -43,15 +46,28 @@ namespace UltraWinBar.Utilities
                 double.IsInfinity(available.Height) ? total : Math.Min(total, available.Height));
         }
 
+        // Slack for the floating point error of a size that is a whole number of pixels (99.99999999 is 100).
+        private const double Slack = 1e-6;
+
+        /// <summary>
+        /// The columns are all the same width and the weeks start and end on whole device pixels, so the gaps between the day cards
+        /// are the same everywhere: a column of 186.43 pixels, each card cut to the pixel by itself, made them 9 or 10 pixels by
+        /// turns, and a change of the width (the details beside the grid) moved the wider ones about. The pixels that are left
+        /// over go to the two sides (the columns) and to the bottom (the weeks).
+        /// </summary>
         protected override Size ArrangeOverride(Size final)
         {
             double[] heights = Fit(rows, final.Height);
-            double column = final.Width / 7, top = 0;
+            DpiScale dpi = VisualTreeHelper.GetDpi(this);
+            double columnPixels = Math.Floor(final.Width * dpi.DpiScaleX / 7 + Slack);
+            double column = columnPixels / dpi.DpiScaleX;
+            double left = Math.Floor((final.Width * dpi.DpiScaleX - columnPixels * 7) / 2) / dpi.DpiScaleX;
+            double top = 0;
             bool rightToLeft = GetRightToLeft(this);
             for (int i = 0; i < InternalChildren.Count; i++)
             {
-                if (i > 0 && i % 7 == 0) top += heights[i / 7 - 1];
-                InternalChildren[i].Arrange(new Rect(column * Column(i, rightToLeft, FlowDirection), top, column, heights[i / 7]));
+                if (i > 0 && i % 7 == 0) top += Math.Floor(heights[i / 7 - 1] * dpi.DpiScaleY + Slack) / dpi.DpiScaleY;
+                InternalChildren[i].Arrange(new Rect(left + column * Column(i, rightToLeft, FlowDirection), top, column, Math.Floor(heights[i / 7] * dpi.DpiScaleY + Slack) / dpi.DpiScaleY));
             }
             return final;
         }

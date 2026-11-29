@@ -6,7 +6,7 @@ using System.Linq;
 namespace UltraWinBar.Utilities
 {
     /// <summary>
-    /// A line of the times of a day: what it is and when ("Sunrise (Netz)", "06:02"). Rest marks the lighting of the candles or
+    /// A line of the times of a day: what it is and when ("Netz HaChama", "06:02"). Rest marks the lighting of the candles or
     /// the havdalah of a day of rest, Chanukah the lighting of the candles of Hanukkah, Moon the moment of an actual new moon (1)
     /// or full moon (2), Now the present moment (see <see cref="DayDetailsBuilder.WithNow"/>); At is the moment by the place's
     /// clocks, null when there is none (the sun does not reach the angle); Fast marks the beginning or the end of a fast.
@@ -25,12 +25,16 @@ namespace UltraWinBar.Utilities
     /// <summary>An eclipse of the day: its Hebrew name, what it is, and when it is greatest (and whether the place sees it).</summary>
     public sealed record EclipseLine(bool Solar, string Name, string Text);
 
+    /// <summary>The fill of a day's cell besides the common one: lighter for a Shabbat, rose for a festival, darker for a lesser fast.</summary>
+    public enum DayShade { None, Shabbat, YomTov, Fast }
+
     /// <summary>A day of the month grid: its numbers, the one thing worth showing in the cell, and what it says when pointed at.</summary>
     public sealed record DayCell(DateTime Date, string GregorianNumber, string HebrewNumber, string Marker, bool OutsideMonth,
         bool IsToday, bool IsRest, bool HasYahrzeit, string Tooltip, string HebrewLabel = "", string GregorianLabel = "",
         string Portion = null, IReadOnlyList<CellEvent> Events = null, bool EveningEnds = false, bool EveningBegins = false,
         int Omer = 0, string OmerText = null, int Chanukah = 0, bool SolarEclipse = false, bool LunarEclipse = false,
-        bool NewMoon = false, bool FullMoon = false, string Prayer = null, bool PrayerWinter = false, Mourning Mourning = Mourning.None)
+        bool NewMoon = false, bool FullMoon = false, string Prayer = null, bool PrayerWinter = false, Mourning Mourning = Mourning.None,
+        DayShade Shade = DayShade.None, bool MajorFast = false)
     {
         public bool HasPrayer => Prayer != null;
         public bool HasOmer => Omer > 0;
@@ -132,13 +136,14 @@ namespace UltraWinBar.Utilities
 
         // The names of the days that are not among JewishCalendar.Days: the Shabbat with a name of its own (HaGadol, Zachor...), the
         // Shabbat that blesses the coming month, the blessing of the sun.
-        private static List<string> NamedDays(DateTime date, bool israel, string language)
+        // Full, the Shabbat has the word Shabbat in its name (the details); not full, it has not (inside the cell of a Shabbat).
+        private static List<string> NamedDays(DateTime date, bool israel, string language, bool full)
         {
             var names = new List<string>();
             string key = JewishCalendar.SpecialShabbat(date, israel);
-            if (key != null) names.Add(JewishCalendar.SpecialShabbatName(key, language));
+            if (key != null) names.Add(JewishCalendar.SpecialShabbatName(key, language, full));
             JewishDay blessed = JewishCalendar.Mevarchim(date);
-            if (blessed != null) names.Add(JewishCalendar.MevarchimName(blessed, language));
+            if (blessed != null) names.Add(JewishCalendar.MevarchimName(blessed, language, full));
             if (JewishCalendar.BirkatHachama(date)) names.Add(JewishCalendar.BirkatHachamaName(language));
             return names;
         }
@@ -187,8 +192,12 @@ namespace UltraWinBar.Utilities
         // A phase as "New moon (astronomical)" and the time of it.
         private static string PhaseName(LunarPhase phase, Func<string, string> text) => text(phase.Full ? "calendar_moon_full" : "calendar_moon_new");
 
+        /// <summary>
+        /// The cell of a day. The names of its Shabbat (HaGadol, Mevarchim) are short, as inside the cell of a Shabbat; with
+        /// <paramref name="fullNames"/> they are whole, as in the details.
+        /// </summary>
         public static DayCell Cell(DateTime date, DateTime month, DateTime today, bool israel, string language, ICollection<string> hidden,
-            Func<string, string> text, HebrewPlace place = null)
+            Func<string, string> text, HebrewPlace place = null, bool fullNames = false)
         {
             var events = JewishCalendar.Days(date.Date, israel);
             var people = Yahrzeits.On(date, hidden);
@@ -197,7 +206,7 @@ namespace UltraWinBar.Utilities
                 : reading != null ? reading.Name(language) : "";
             var lines = events.Select(day => EventName(day, language, text)).ToList();
             // The days with a name of their own (a Shabbat like HaGadol or Zachor, Mevarchim, the blessing of the sun): after the portion, before the festivals.
-            var named = NamedDays(date, israel, language);
+            var named = NamedDays(date, israel, language, fullNames);
             lines.InsertRange(0, named);
             if (reading != null) lines.Insert(0, string.Format(text("calendar_portion"), reading.Name(language)));
             lines.AddRange(people.Select(person => person.Name(language)));
@@ -224,6 +233,11 @@ namespace UltraWinBar.Utilities
             blocks.InsertRange(0, named.Select(name => new CellEvent(name, DayKind.Minor)));
             // The cell shows the Hebrew date at its top right ("Kislev, 13") and the civil date at its bottom left ("23.11.2026").
             string civil = CivilDate(date);
+            // 10 Tevet, 17 Tammuz and Tisha B'Av (the fasts of the destruction) have a black frame; the other fasts a darker fill.
+            bool majorFast = events.Any(day => day.Key == "FastOfTevet" || day.Key == "FastOfTammuz" || day.Key == "TishaBeav");
+            DayShade shade = events.Any(day => day.Kind == DayKind.YomTov) ? DayShade.YomTov
+                : date.DayOfWeek == DayOfWeek.Saturday ? DayShade.Shabbat
+                : !majorFast && events.Any(day => day.Kind == DayKind.Fast) ? DayShade.Fast : DayShade.None;
             return new DayCell(date.Date, date.Day.ToString(CultureInfo.InvariantCulture), number, marker,
                 date.Month != month.Month, date.Date == today.Date, Zmanim.IsRestDay(date, israel), people.Count > 0, tooltip,
                 HebrewClockFormatter.FormatMonthDay(date, language), civil,
@@ -233,7 +247,7 @@ namespace UltraWinBar.Utilities
                 Omer: omer, OmerText: OmerLine(omer, language, text), Chanukah: ChanukahTonight(date),
                 SolarEclipse: eclipses.Any(eclipse => eclipse.Solar), LunarEclipse: eclipses.Any(eclipse => !eclipse.Solar),
                 NewMoon: phases.Any(phase => !phase.Full), FullMoon: phases.Any(phase => phase.Full),
-                Prayer: prayer?.Name, PrayerWinter: prayer?.Winter ?? false, Mourning: mourning);
+                Prayer: prayer?.Name, PrayerWinter: prayer?.Winter ?? false, Mourning: mourning, Shade: shade, MajorFast: majorFast);
         }
 
         // The time as the clocks of the place show it: in its zone, or the computer's when none was chosen.
@@ -274,7 +288,7 @@ namespace UltraWinBar.Utilities
             bool israel = IsLandOfIsrael(place);
             CultureInfo culture = CultureOf(language);
             var events = JewishCalendar.Days(date, israel).Select(day => EventName(day, language, text)).ToList();
-            events.InsertRange(0, NamedDays(date, israel, language));
+            events.InsertRange(0, NamedDays(date, israel, language, true));
 
             // The portion of the Shabbat of the week; on the Shabbat itself it may be a festival's reading instead.
             DateTime shabbat = date;

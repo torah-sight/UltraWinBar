@@ -255,8 +255,8 @@
     <s:String x:Key="calendar_now">Nawr</s:String>
     <s:String x:Key="calendar_times">Amseroedd y dydd</s:String>
     <s:String x:Key="calendar_yahrzeits">Yahrzeits</s:String>
-    <s:String x:Key="calendar_candles_after_dark">Cynnau canhwyllau (ar ôl iddi nosi)</s:String>
-    <s:String x:Key="calendar_havdalah">Diwedd y diwrnod o orffwys (havdalah)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">Cynnau canhwyllau ar ôl iddi nosi</s:String>
+    <s:String x:Key="calendar_havdalah">Havdalah</s:String>
     <s:String x:Key="calendar_chanukah_candles">Canhwyllau Hanukkah: {0} + shamash</s:String>
     <s:String x:Key="calendar_likui_chama">Likui Chama</s:String>
     <s:String x:Key="calendar_likui_levana">Likui Levana</s:String>
@@ -270,8 +270,8 @@
     <s:String x:Key="calendar_eclipse_at">ar ei anterth am {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">i'w weld yma</s:String>
     <s:String x:Key="calendar_eclipse_hidden">nid i'w weld yma</s:String>
-    <s:String x:Key="calendar_moon_new">Molad Emet (lleuad newydd)</s:String>
-    <s:String x:Key="calendar_moon_full">Milui HaLevana (lleuad lawn)</s:String>
+    <s:String x:Key="calendar_moon_new">Molad Emet</s:String>
+    <s:String x:Key="calendar_moon_full">Milui HaLevana</s:String>
     <s:String x:Key="calendar_prayer_mashiv">Mashiv HaRuach UMorid HaGeshem</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">V'ten Tal U'Matar</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">V'ten Bracha</s:String>

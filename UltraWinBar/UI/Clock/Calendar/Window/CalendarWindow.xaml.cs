@@ -59,32 +59,78 @@ namespace UltraWinBar
             return false;
         }
 
-        // A calendar made ahead (on a hover over the clock, and once when the program is idle after its start), so a click
-        // only has to show it: making one (its markup, the month's cells, the times of the day) is what took the time.
+        // A calendar made ahead, so a click only has to bring it onto the screen: on a hover over the clock (once when the program is
+        // idle after its start, and again as soon as one is closed) a window is made, laid out and shown far off the screen, where
+        // nobody sees it, with its first render done; the click moves it to its place. A window made on the click took about
+        // 200 ms in the log, one made ahead but not yet shown about 600 ms: neither is instant.
         private static CalendarWindow prepared;
+        private static bool preparing;
+        private static WeakReference<FrameworkElement> lastClock;
+        private const double OffScreen = -10000;
 
-        public static void Prepare()
-        {
-            if (shown != null || (prepared != null && prepared.madeOn == DateTime.Today)) return;
-            prepared?.Close();
-            try
-            {
-                prepared = new CalendarWindow();
-                // The months before and after it too, so neither the click nor the first arrow has to make them.
-                prepared.MakeAround();
-                prepared.MakeAround();
-                // The month's cells are laid out now too, not on the click (the height follows the content).
-                prepared.Measure(new Size(prepared.Width, double.PositiveInfinity));
-                prepared.Arrange(new Rect(0, 0, prepared.Width, prepared.DesiredSize.Height));
-            }
-            catch (Exception error)
-            {
-                ManagedShell.Common.Logging.ShellLogger.Debug($"CalendarWindow: not prepared: {error.Message}");
-                prepared = null;
-            }
-        }
+        // Made ahead and waiting off the screen: only the months next to the one in sight are made, until it is brought onto it.
+        private bool warm;
 
         private readonly DateTime madeOn = DateTime.Today;
+
+        /// <summary>
+        /// Makes the calendar ahead, in steps each of which is queued at the lowest priority: a click or a key that comes between
+        /// them is served at once, not after the whole of the work; a click that comes before the end takes what is made so far.
+        /// The clock is where the click will come from (the size of the calendar is the work area of its screen).
+        /// </summary>
+        public static void Prepare(FrameworkElement clock = null)
+        {
+            if (clock != null) lastClock = new WeakReference<FrameworkElement>(clock);
+            else lastClock?.TryGetTarget(out clock);
+            if (shown != null || preparing || (prepared != null && prepared.madeOn == DateTime.Today)) return;
+            prepared?.Close();
+            prepared = null;
+            preparing = true;
+            CalendarWindow window = null;
+            var steps = new Action[]
+            {
+                () => prepared = window = new CalendarWindow { warm = true, ShowActivated = false },
+                // The months before and after it too, so neither the click nor the first arrow has to make them.
+                () => window.MakeAround(),
+                () => window.MakeAround(),
+                // Its size as on the click (the work area: its width is not set before, and Measure refuses a NaN), its place far
+                // off the screen, its cells laid out.
+                () =>
+                {
+                    window.FillWorkArea(clock);
+                    window.Left = window.Top = OffScreen;
+                    window.Measure(new Size(window.Width, window.Height));
+                    window.Arrange(new Rect(0, 0, window.Width, window.Height));
+                },
+                // Shown there (its handle, the theme's title bar and blur, its first render), without taking the focus.
+                () => window.Show(),
+            };
+            int next = 0;
+            void Run()
+            {
+                // A click took the window, or it was closed, between the steps: the rest is not needed.
+                if (next > 0 && !ReferenceEquals(prepared, window))
+                {
+                    preparing = false;
+                    return;
+                }
+                try
+                {
+                    steps[next++]();
+                }
+                catch (Exception error)
+                {
+                    ManagedShell.Common.Logging.ShellLogger.Debug($"CalendarWindow: not prepared: {error.Message}");
+                    if (ReferenceEquals(prepared, window)) prepared = null;
+                    window?.Close();
+                    preparing = false;
+                    return;
+                }
+                if (next < steps.Length) Application.Current.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(Run));
+                else preparing = false;
+            }
+            Run();
+        }
 
         public static void ShowSingle(FrameworkElement clock = null, bool toggle = true)
         {
@@ -109,26 +155,49 @@ namespace UltraWinBar
             }
 
             bool created = shown == null;
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            bool madeAhead = false;
             if (created)
             {
-                if (prepared != null && prepared.madeOn != DateTime.Today)
+                if (prepared != null)
                 {
-                    prepared.Close();
-                    prepared = null;
+                    // One of another day, or on a desktop the user has left and cannot be brought from, is not used.
+                    IntPtr made = new WindowInteropHelper(prepared).Handle;
+                    var desktops = VirtualDesktopContext.Instance;
+                    bool elsewhere = made != IntPtr.Zero && desktops != null && !desktops.IsWindowOnCurrentDesktop(made) && desktops.BringWindowToCurrentDesktop(made) != true;
+                    if (prepared.madeOn != DateTime.Today || elsewhere)
+                    {
+                        prepared.Close();
+                        prepared = null;
+                    }
                 }
+                madeAhead = prepared != null;
                 shown = prepared ?? new CalendarWindow();
                 prepared = null;
-                shown.Closed += (_, _) => shown = null;
+                shown.Closed += (_, _) =>
+                {
+                    shown = null;
+                    // The next one is made ahead at once, not only when the pointer comes to the clock again.
+                    if (Settings.Instance.ShowHebrewDate) Application.Current?.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(() => Prepare()));
+                };
             }
             if (!created) shown.RebuildIfEveningChanged();
             else if (shown.eveningShown != HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace()).Civil) shown.Rebuild();
             shown.FillWorkArea(clock);
-            if (created) shown.Show();
+            if (created && shown.warm)
+            {
+                // It is on the screen now (the move is all that the click costs): the whole year around is made when idle.
+                shown.warm = false;
+                shown.ShowActivated = true;
+                shown.Dispatcher.BeginInvoke(new Action(shown.MakeAround), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }
+            if (created && !shown.IsVisible) shown.Show();
             if (shown.WindowState == WindowState.Minimized) shown.WindowState = WindowState.Normal;
             // Up over the other windows even when Windows refuses the activation (a click on the panel).
             shown.Topmost = true;
             shown.Topmost = false;
             shown.Activate();
+            if (created) ManagedShell.Common.Logging.ShellLogger.Info($"CalendarWindow: opened in {timer.ElapsedMilliseconds} ms ({(madeAhead ? "made ahead" : "made on the click")})");
         }
 
         // The calendar fills the work area of the clock's screen (the screen less the panels); it is neither resized
@@ -279,6 +348,9 @@ namespace UltraWinBar
             foreach (string name in WeekdayHeaders(Text("calendar_shabbat")))
                 WeekdayHeader.Children.Add(new TextBlock { Text = name, TextAlignment = TextAlignment.Center, FontSize = 14, FontWeight = FontWeights.Bold, Opacity = 0.85, Margin = new Thickness(0, 0, 0, 4) });
             GridSwitch.Content = Text(HebrewGrid ? "calendar_grid_civil" : "calendar_grid_hebrew");
+            // The arrows' tips say what they do (the left one goes on in a Hebrew month).
+            PreviousButton.SetResourceReference(ToolTipProperty, ArrowsSwapped ? "calendar_next_month" : "calendar_previous_month");
+            NextButton.SetResourceReference(ToolTipProperty, ArrowsSwapped ? "calendar_previous_month" : "calendar_next_month");
             HebrewDayNow now = HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace());
             eveningShown = now.Civil;
             // The list in sight keeps showing the month (the kind of grid may have changed what that is).
@@ -316,7 +388,7 @@ namespace UltraWinBar
         // A calendar not shown yet makes only the two next to it: hidden lists are laid out when it is shown.
         private IEnumerable<DateTime> MonthsNear()
         {
-            int reach = IsVisible ? MonthsAround : 1;
+            int reach = IsVisible && !warm ? MonthsAround : 1;
             DateTime next = month, previous = month;
             for (int i = 0; i < reach; i++)
             {
@@ -360,9 +432,13 @@ namespace UltraWinBar
             Present();
         }
 
-        private void Previous_Click(object sender, RoutedEventArgs e) => ShowOther(CalendarGrid.Previous(month, HebrewGrid));
+        // The days of a Hebrew month run to the left, so in a window that runs to the right its left arrow goes on (a right to left window
+        // has its arrows mirrored already).
+        private bool ArrowsSwapped => HebrewGrid && FlowDirection == FlowDirection.LeftToRight;
 
-        private void Next_Click(object sender, RoutedEventArgs e) => ShowOther(CalendarGrid.Next(month, HebrewGrid));
+        private void Previous_Click(object sender, RoutedEventArgs e) => ShowOther(ArrowsSwapped ? CalendarGrid.Next(month, HebrewGrid) : CalendarGrid.Previous(month, HebrewGrid));
+
+        private void Next_Click(object sender, RoutedEventArgs e) => ShowOther(ArrowsSwapped ? CalendarGrid.Previous(month, HebrewGrid) : CalendarGrid.Next(month, HebrewGrid));
 
         // Another month, on the chosen day's number there.
         private void ShowOther(DateTime start) => ShowMonth(start, CalendarGrid.SameDay(chosen, start, HebrewGrid));
@@ -420,6 +496,7 @@ namespace UltraWinBar
             HebrewPlace place = ClockZones.CalendarPlace();
             DayDetails details = DayDetailsBuilder.Describe(chosen, place, AppLanguage, Settings.Instance.HiddenYahrzeits, Text);
             Details.Children.Clear();
+            detailsBase = 0;
             // The chosen day's dates are in its cell (and its tooltip); its week's portion is above the month.
             // The chosen day over the month: its civil date at the left, its Hebrew date at the right, its week's portion between.
             MonthTitle.Text = DayDetailsBuilder.CivilDate(chosen);
@@ -427,7 +504,7 @@ namespace UltraWinBar
             PortionTitle.Text = details.Portion ?? "";
             // The details as cards: the day (its special days as colored blocks, the start and end of the rest), the
             // yahrzeits, the times of the day, the molad.
-            var day = DayDetailsBuilder.Cell(chosen, chosen, DateTime.Today, DayDetailsBuilder.IsLandOfIsrael(place), AppLanguage, Settings.Instance.HiddenYahrzeits, Text, place);
+            var day = DayDetailsBuilder.Cell(chosen, chosen, DateTime.Today, DayDetailsBuilder.IsLandOfIsrael(place), AppLanguage, Settings.Instance.HiddenYahrzeits, Text, place, fullNames: true);
             if (day.Events.Count > 0 || details.Rest != null || details.Prayer != null)
             {
                 Panel card = Card(null);
@@ -444,14 +521,15 @@ namespace UltraWinBar
             {
                 Panel card = Card(null);
                 if (details.Maftir != null) Line(card, details.Maftir, bold: true);
-                if (details.Haftarah != null) Line(card, details.Haftarah, bold: details.Maftir == null, top: details.Maftir != null ? 3 : 0);
+                if (details.Haftarah != null) Line(card, details.Haftarah, bold: details.Maftir == null, top: details.Maftir != null ? 1 : 0);
             }
             // The Hallel of the morning prayer and the Daf Yomi of the day, a card of their own.
             if (details.Hallel != null || details.DafYomi != null)
             {
                 Panel card = Card(null);
                 if (details.Hallel != null) Line(card, details.Hallel, bold: true);
-                if (details.DafYomi != null) Line(card, details.DafYomi, opacity: 0.85);
+                // The Daf Yomi has the same buttons as a name: copy the line, look it up.
+                if (details.DafYomi != null) card.Children.Add(ActionRow(new TextBlock { Text = details.DafYomi, TextWrapping = TextWrapping.Wrap, Opacity = 0.85 }, details.DafYomi));
             }
             // The counting of the Omer, a card of its own: the day, and from the seventh the weeks and days.
             int omer = JewishCalendar.OmerDay(chosen);
@@ -481,16 +559,18 @@ namespace UltraWinBar
                 // Each name after a memorial candle; the eldest first (the list comes in order of birth).
                 foreach (string name in details.Yahrzeits)
                 {
-                    var row = new DockPanel { Margin = new Thickness(0, 3, 0, 0) };
+                    var row = new DockPanel();
                     var candle = (FrameworkElement)FindResource("YahrzeitCandleIcon");
                     candle.LayoutTransform = new ScaleTransform(0.8, 0.8);
                     candle.Margin = new Thickness(0, 0, 6, 0);
                     candle.VerticalAlignment = VerticalAlignment.Center;
                     DockPanel.SetDock(candle, Dock.Left);
                     row.Children.Add(candle);
-                    row.Children.Add(NameActions(name, row));
                     row.Children.Add(new TextBlock { Text = name, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
-                    card.Children.Add(row);
+                    // The name takes the whole row; the buttons float over its end while the pointer is on the row.
+                    FrameworkElement line = ActionRow(row, name);
+                    line.Margin = new Thickness(0, 1, 0, 0);
+                    card.Children.Add(line);
                 }
             }
             {
@@ -498,12 +578,14 @@ namespace UltraWinBar
                 if (details.Place == null)
                 {
                     timesRows = null;
+                    detailsViewport = 0;
+                    DetailsColumn.Width = new GridLength(DefaultDetailsWidth);
                     Line(card, Text("calendar_no_place"), opacity: 0.8);
                 }
                 else
                 {
                     // The rows in a panel of their own, made again as the minute turns (see FillTimes).
-                    timesRows = new StackPanel();
+                    timesRows = new StackPanel { Margin = new Thickness(-RowsBleed, 0, -RowsBleed, 0) };
                     card.Children.Add(timesRows);
                     timesShown = details;
                     timesPlace = place;
@@ -552,6 +634,7 @@ namespace UltraWinBar
             if (!force && !now && !nowShown) return;
             nowShown = now;
             timesRows.Children.Clear();
+            var plain = new List<(FrameworkElement Row, TextBlock When)>();
             foreach (TimeLine time in lines)
             {
                 if (time.Now)
@@ -584,18 +667,70 @@ namespace UltraWinBar
                     row.Children.Add(moon);
                 }
                 row.Children.Add(new TextBlock { Text = time.Name, TextWrapping = TextWrapping.Wrap });
-                timesRows.Children.Add(new Border { Style = (Style)FindResource("DetailRow"), Child = row });
+                var plainRow = new Border { Style = (Style)FindResource("DetailRow"), Child = row };
+                timesRows.Children.Add(plainRow);
+                if (time.Moon == 0) plain.Add((plainRow, when));
             }
-            // The rows are no wider than the longest of them needs and a gap: the times stand near their names, not at the far
-            // edge of the card.
-            timesRows.HorizontalAlignment = HorizontalAlignment.Left;
-            timesRows.ClearValue(MaxWidthProperty);
-            timesRows.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            timesRows.MaxWidth = timesRows.DesiredSize.Width + TimesGap;
+            // The column is as wide as the longest of the plain rows needs, a gap and the frames: the times stand at the right
+            // edge of the card. The candles, the fasts and the moons are not counted, and a time is measured as the widest the
+            // culture writes (11:11 and 23:11), so the width does not change from day to day (the grid beside it would move); their
+            // names wrap.
+            var timeCulture = DayDetailsBuilder.CultureOf(AppLanguage);
+            string[] widest = { new DateTime(2000, 1, 1, 11, 11, 0).ToString("t", timeCulture), new DateTime(2000, 1, 1, 23, 11, 0).ToString("t", timeCulture) };
+            double need = 0;
+            foreach (var (item, when) in plain)
+            {
+                string actual = when.Text;
+                foreach (string sample in widest)
+                {
+                    when.Text = sample;
+                    item.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    need = Math.Max(need, item.DesiredSize.Width);
+                }
+                when.Text = actual;
+            }
+            if (need > 0) FitDetailsWidth(need);
         }
 
         // The space kept between the longest name among the times and the times.
         private const double TimesGap = 28;
+
+        // What the details column holds besides the rows: the block's margin (10) and frame (2), the margin of the view (12), the
+        // padding of a card (20).
+        private const double DetailsChrome = 44, CardPadding = 20;
+
+        // The rows of the times reach this far into the padding of their card on both sides: their names stand where the card's
+        // heading does, the times at the right edge of the card's content, and the lights of the rows come nearly to the card's edges.
+        private const double RowsBleed = 8;
+
+        // The inset of the text from the right edge of a row: the padding (8) and the frame (1) of a plain row; the colored rows
+        // have the same, so all the times end on one line.
+        private const double RowInset = 9;
+
+        private const double DefaultDetailsWidth = 390;
+
+        /// <summary>The width of the details column for rows that need <paramref name="rowsNeed"/>: the rows, a gap and the frames.</summary>
+        internal static double DetailsWidth(double rowsNeed) => Math.Ceiling(rowsNeed + TimesGap + DetailsChrome - 2 * RowsBleed);
+
+        // The width of the view that the rows need, and the width the column was last fitted to (0: to be fitted again).
+        private double detailsViewport, detailsBase;
+
+        private void FitDetailsWidth(double rowsNeed)
+        {
+            detailsViewport = rowsNeed + TimesGap + CardPadding - 2 * RowsBleed;
+            double width = DetailsWidth(rowsNeed);
+            if (Math.Abs(width - detailsBase) <= 0.5) return;
+            detailsBase = width;
+            DetailsColumn.Width = new GridLength(width);
+        }
+
+        // A scroll bar takes its width from the view: the column grows by it, so the rows keep their room.
+        private void DetailsScroll_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            double view = DetailsScroll.ViewportWidth;
+            if (detailsViewport <= 0 || view <= 0 || view >= detailsViewport - 0.5) return;
+            DetailsColumn.Width = new GridLength(DetailsColumn.Width.Value + detailsViewport - view);
+        }
 
         // The beginning or end of a fast: a line in the colors of the fasts' blocks, the time at the right in bold.
         private static FrameworkElement FastLine(string name, string time)
@@ -609,8 +744,8 @@ namespace UltraWinBar
             return new Border
             {
                 Child = row,
-                Margin = new Thickness(0, 2, 0, 2),
-                Padding = new Thickness(8, 2, 10, 2),
+                Margin = new Thickness(0, 1, 0, 1),
+                Padding = new Thickness(6, 1, RowInset, 1),
                 CornerRadius = new CornerRadius(6),
                 BorderThickness = new Thickness(3, 0, 0, 0),
                 Background = new SolidColorBrush(back),
@@ -630,7 +765,7 @@ namespace UltraWinBar
             DockPanel.SetDock(when, Dock.Right);
             row.Children.Add(when);
             row.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.Bold, TextTrimming = TextTrimming.CharacterEllipsis });
-            return new Border { Child = row, Margin = new Thickness(0, 2, 0, 2), Padding = new Thickness(8, 2, 10, 2), BorderThickness = new Thickness(0, 1, 0, 1), BorderBrush = accent };
+            return new Border { Child = row, Margin = new Thickness(0, 1, 0, 1), Padding = new Thickness(8, 1, RowInset, 1), BorderThickness = new Thickness(0, 1, 0, 1), BorderBrush = accent };
         }
 
         // The line of the present moment moves on when the minute changes: a timer to the next change of it, while the window is in sight.
@@ -691,8 +826,8 @@ namespace UltraWinBar
             return new Border
             {
                 Child = row,
-                Margin = new Thickness(0, 2, 0, 2),
-                Padding = new Thickness(8, 2, 10, 2),
+                Margin = new Thickness(0, 1, 0, 1),
+                Padding = new Thickness(6, 1, RowInset, 1),
                 CornerRadius = new CornerRadius(6),
                 BorderThickness = new Thickness(3, 0, 0, 0),
                 Background = (Brush)(TryFindResource("ModernAccentSoft") ?? Brushes.Transparent),
@@ -700,24 +835,23 @@ namespace UltraWinBar
             };
         }
 
-        // A card of the details: glass with a rounded border, an optional heading, and the panel its lines go into.
+        // A card of the details: a glass fill with rounded corners and no frame (the block around the cards has the frame),
+        // an optional heading, and the panel its lines go into.
         private Panel Card(FrameworkElement heading)
         {
             var body = new StackPanel();
             if (heading != null)
             {
-                heading.Margin = new Thickness(0, 0, 0, 6);
+                heading.Margin = new Thickness(0, 0, 0, 3);
                 body.Children.Add(heading);
             }
             Details.Children.Add(new Border
             {
                 Child = body,
-                Margin = new Thickness(0, 0, 0, 10),
-                Padding = new Thickness(12, 10, 12, 10),
+                Margin = new Thickness(0, 0, 0, 6),
+                Padding = new Thickness(10, 6, 10, 6),
                 CornerRadius = new CornerRadius(8),
-                BorderThickness = new Thickness(1),
                 Background = (Brush)(TryFindResource("ModernGlass") ?? Brushes.Transparent),
-                BorderBrush = (Brush)(TryFindResource("ModernGlassBorder") ?? SystemColors.ActiveBorderBrush),
             });
             return body;
         }
@@ -750,8 +884,8 @@ namespace UltraWinBar
         {
             return new Border
             {
-                Margin = new Thickness(0, 0, 0, 4),
-                Padding = new Thickness(8, 3, 8, 3),
+                Margin = new Thickness(0, 0, 0, 2),
+                Padding = new Thickness(8, 2, 8, 2),
                 CornerRadius = new CornerRadius(4),
                 BorderThickness = new Thickness(3, 0, 0, 0),
                 Background = new SolidColorBrush(back),
@@ -765,22 +899,46 @@ namespace UltraWinBar
             };
         }
 
-        // Two buttons at the right of a name, shown while the pointer is on its row: copy the name, and look it up with
-        // Google in the browser of the system.
-        private FrameworkElement NameActions(string name, Panel row)
+        // A line of the details with the buttons of NameActions floating over its end: the content takes the whole row.
+        private FrameworkElement ActionRow(FrameworkElement content, string name)
+        {
+            var row = new Grid();
+            row.Children.Add(content);
+            row.Children.Add(NameActions(name));
+            return row;
+        }
+
+        // The width of the square at the right end of a row where the pointer brings up the buttons.
+        private const double ActionsZone = 60;
+
+        // Two buttons at the right of a name, floating over the end of its row while the pointer is on the square at the right
+        // end of the row (not on the rest of it; they take no room when they are not shown): copy the name, and look it up with
+        // Google in the browser of the system. They stand on a raised chip, so the text under them does not show through.
+        private FrameworkElement NameActions(string name)
         {
             var copy = new Button { Style = (Style)FindResource("RowIconButton"), Content = new TextBlock { Text = "\uE8C8", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 13 }, ToolTip = Text("calendar_copy_name") };
             copy.Click += (_, _) => CopyName(name);
             var search = new Button { Style = (Style)FindResource("RowIconButton"), Content = FindResource("ChromeIcon"), ToolTip = Text("calendar_search_name") };
             search.Click += (_, _) => SearchName(name);
-            var actions = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(6, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center, Visibility = Visibility.Hidden };
-            actions.Children.Add(copy);
-            actions.Children.Add(search);
-            DockPanel.SetDock(actions, Dock.Right);
-            row.Background = Brushes.Transparent;
-            row.MouseEnter += (_, _) => actions.Visibility = Visibility.Visible;
-            row.MouseLeave += (_, _) => actions.Visibility = Visibility.Hidden;
-            return actions;
+            var buttons = new StackPanel { Orientation = Orientation.Horizontal };
+            buttons.Children.Add(copy);
+            buttons.Children.Add(search);
+            var actions = new Border
+            {
+                Child = buttons,
+                Padding = new Thickness(2),
+                CornerRadius = new CornerRadius(6),
+                Background = (Brush)(TryFindResource("ModernRaised") ?? SystemColors.ControlBrush),
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center,
+                // Taller than a line of text: the margin takes the excess away, so the row does not grow when the buttons come.
+                Margin = new Thickness(0, -6, 0, -6),
+                Visibility = Visibility.Collapsed,
+            };
+            var zone = new Border { Width = ActionsZone, HorizontalAlignment = HorizontalAlignment.Right, Background = Brushes.Transparent, Child = actions };
+            zone.MouseEnter += (_, _) => actions.Visibility = Visibility.Visible;
+            zone.MouseLeave += (_, _) => actions.Visibility = Visibility.Collapsed;
+            return zone;
         }
 
         // The name without what is in brackets ("Vilna Gaon (Gra)" is looked up as "Vilna Gaon").
@@ -845,6 +1003,7 @@ namespace UltraWinBar
                     Content = "\uE774",
                     FontFamily = new FontFamily("Segoe MDL2 Assets"),
                     Padding = new Thickness(6, 2, 6, 2),
+                    MinHeight = 24,
                     VerticalAlignment = VerticalAlignment.Center,
                 };
                 popup.PlacementTarget = globe;

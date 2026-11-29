@@ -25,22 +25,23 @@ namespace UltraWinBar.Utilities
     {
         private static readonly Dictionary<Zman, string[]> Names = new Dictionary<Zman, string[]>
         {
-            [Zman.Alot] = new[] { "Dawn (Alot HaShachar)", "Рассвет (алот а-шахар)", "עלות השחר" },
-            [Zman.Misheyakir] = new[] { "Earliest tallit and tefillin", "Время для талита и тфилин", "משיכיר" },
-            [Zman.Sunrise] = new[] { "Sunrise (Netz)", "Восход (нец)", "הנץ החמה" },
-            [Zman.ShemaMagenAvraham] = new[] { "Latest Shema (Magen Avraham)", "Конец времени Шма (Маген Авраам)", "סוף זמן קריאת שמע (מגן אברהם)" },
-            [Zman.ShemaGra] = new[] { "Latest Shema (Gra)", "Конец времени Шма (Гра)", "סוף זמן קריאת שמע (גר״א)" },
-            [Zman.TefillaMagenAvraham] = new[] { "Latest Shacharit (Magen Avraham)", "Конец времени молитвы (Маген Авраам)", "סוף זמן תפילה (מגן אברהם)" },
-            [Zman.TefillaGra] = new[] { "Latest Shacharit (Gra)", "Конец времени молитвы (Гра)", "סוף זמן תפילה (גר״א)" },
-            [Zman.Chatzot] = new[] { "Midday (Chatzot)", "Полдень (хацот)", "חצות היום" },
-            [Zman.MinchaGedola] = new[] { "Earliest Mincha (Mincha Gedola)", "Минха гдола", "מנחה גדולה" },
+            // The names are the Hebrew ones, as they are said: no explanations and no brackets.
+            [Zman.Alot] = new[] { "Alot HaShachar", "Алот а-шахар", "עלות השחר" },
+            [Zman.Misheyakir] = new[] { "Misheyakir", "Мешейакир", "משיכיר" },
+            [Zman.Sunrise] = new[] { "Netz HaChama", "Нец а-хама", "הנץ החמה" },
+            [Zman.ShemaMagenAvraham] = new[] { "Sof Zman Shema MGA", "Соф зман Шма МГА", "סוף זמן קריאת שמע מג״א" },
+            [Zman.ShemaGra] = new[] { "Sof Zman Shema GRA", "Соф зман Шма Гра", "סוף זמן קריאת שמע גר״א" },
+            [Zman.TefillaMagenAvraham] = new[] { "Sof Zman Tefila MGA", "Соф зман тфила МГА", "סוף זמן תפילה מג״א" },
+            [Zman.TefillaGra] = new[] { "Sof Zman Tefila GRA", "Соф зман тфила Гра", "סוף זמן תפילה גר״א" },
+            [Zman.Chatzot] = new[] { "Chatzot HaYom", "Хацот а-йом", "חצות היום" },
+            [Zman.MinchaGedola] = new[] { "Mincha Gedola", "Минха гдола", "מנחה גדולה" },
             [Zman.MinchaKetana] = new[] { "Mincha Ketana", "Минха кцана", "מנחה קטנה" },
             [Zman.PlagHaMincha] = new[] { "Plag HaMincha", "Плаг а-минха", "פלג המנחה" },
             [Zman.CandleLighting] = new[] { "Candle lighting", "Зажигание свечей", "הדלקת נרות" },
-            [Zman.Sunset] = new[] { "Sunset (Shkiah)", "Закат (шкия)", "שקיעה" },
-            [Zman.Tzeit] = new[] { "Nightfall (Tzeit HaKochavim)", "Выход звёзд (цет а-кохавим)", "צאת הכוכבים" },
-            [Zman.RabbeinuTam] = new[] { "Nightfall (Rabbeinu Tam)", "Выход звёзд (рабейну Там)", "צאת רבינו תם" },
-            [Zman.ChatzotHaLayla] = new[] { "Midnight (Chatzot HaLayla)", "Полночь (хацот а-лайла)", "חצות הלילה" },
+            [Zman.Sunset] = new[] { "Shkiah", "Шкия", "שקיעה" },
+            [Zman.Tzeit] = new[] { "Tzeit HaKochavim", "Цет а-кохавим", "צאת הכוכבים" },
+            [Zman.RabbeinuTam] = new[] { "Tzeit Rabbeinu Tam", "Цет рабейну Там", "צאת רבינו תם" },
+            [Zman.ChatzotHaLayla] = new[] { "Chatzot HaLayla", "Хацот а-лайла", "חצות הלילה" },
         };
 
         public static string NameOf(Zman zman, string language) => Names[zman][language == "עברית" ? 2 : language == "русский" ? 1 : 0];

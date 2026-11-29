@@ -19,7 +19,7 @@ namespace UltraWinBar.Utilities
 
         internal static void Apply()
         {
-            var resources = Application.Current.Resources;
+            var resources = ThemeBatch.Target;
             Color panel = ColorFor("TaskbarBackgroundTall", ColorFor("TaskbarBackground", ColorFor("ButtonFace", Colors.DimGray)));
             panel = Composite(panel, SystemColors.ControlColor);
             Color task = ColorFor("TaskButtonBackground", ColorFor("ButtonFace", panel));
@@ -44,7 +44,7 @@ namespace UltraWinBar.Utilities
         }
 
         private static Color ColorFor(string key, Color fallback) =>
-            Application.Current.TryFindResource(key) is SolidColorBrush brush ? brush.Color : fallback;
+            ThemeBatch.Find(key) is SolidColorBrush brush ? brush.Color : fallback;
 
         private static Color Mix(Color from, Color to, double amount) => Color.FromRgb(
             (byte)(from.R + (to.R - from.R) * amount),
@@ -59,7 +59,7 @@ namespace UltraWinBar.Utilities
         {
             var brush = new SolidColorBrush(color);
             brush.Freeze();
-            Application.Current.Resources[key] = brush;
+            ThemeBatch.Target[key] = brush;
         }
     }
 }

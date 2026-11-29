@@ -254,8 +254,8 @@
     <s:String x:Key="calendar_now">Цяпер</s:String>
     <s:String x:Key="calendar_times">Часы дня</s:String>
     <s:String x:Key="calendar_yahrzeits">Ёрцайты</s:String>
-    <s:String x:Key="calendar_candles_after_dark">Запальванне свечак (пасля выхаду зорак)</s:String>
-    <s:String x:Key="calendar_havdalah">Канец дня спакою (аўдала)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">Запальванне свечак пасля выхаду зорак</s:String>
+    <s:String x:Key="calendar_havdalah">Аўдала</s:String>
     <s:String x:Key="calendar_chanukah_candles">Ханукальныя свечкі: {0} + шамаш</s:String>
     <s:String x:Key="calendar_likui_chama">Лікуй хама</s:String>
     <s:String x:Key="calendar_likui_levana">Лікуй левана</s:String>
@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_eclipse_at">максімум у {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">бачна тут</s:String>
     <s:String x:Key="calendar_eclipse_hidden">тут не бачна</s:String>
-    <s:String x:Key="calendar_moon_new">Молад эмет (маладзік)</s:String>
-    <s:String x:Key="calendar_moon_full">Мілуй ха-левана (поўня)</s:String>
+    <s:String x:Key="calendar_moon_new">Молад эмет</s:String>
+    <s:String x:Key="calendar_moon_full">Мілуй ха-левана</s:String>
     <s:String x:Key="calendar_prayer_mashiv">Машыў ха-руах у-морыд ха-гешэм</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">Ве-тэн таль у-матар</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">Ве-тэн браха</s:String>

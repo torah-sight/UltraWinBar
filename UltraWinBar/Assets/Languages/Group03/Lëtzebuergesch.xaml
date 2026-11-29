@@ -269,8 +269,8 @@
     <s:String x:Key="calendar_now">Elo</s:String>
     <s:String x:Key="calendar_times">Zäite vum Dag</s:String>
     <s:String x:Key="calendar_yahrzeits">Yahrzeits</s:String>
-    <s:String x:Key="calendar_candles_after_dark">Käerzen uschalten (nom Antriede vun der Nuecht)</s:String>
-    <s:String x:Key="calendar_havdalah">Enn vum Roudag (Havdalah)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">Käerzen uschalten nom Antriede vun der Nuecht</s:String>
+    <s:String x:Key="calendar_havdalah">Havdalah</s:String>
     <s:String x:Key="calendar_chanukah_candles">Chanukka-Liichter: {0} + Schamasch</s:String>
     <s:String x:Key="calendar_likui_chama">Likui Chama</s:String>
     <s:String x:Key="calendar_likui_levana">Likui Levana</s:String>
@@ -284,8 +284,8 @@
     <s:String x:Key="calendar_eclipse_at">Maximum um {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">hei ze gesinn</s:String>
     <s:String x:Key="calendar_eclipse_hidden">hei net ze gesinn</s:String>
-    <s:String x:Key="calendar_moon_new">Molad Emet (Neimound)</s:String>
-    <s:String x:Key="calendar_moon_full">Milui HaLevana (Vollmound)</s:String>
+    <s:String x:Key="calendar_moon_new">Molad Emet</s:String>
+    <s:String x:Key="calendar_moon_full">Milui HaLevana</s:String>
     <s:String x:Key="calendar_prayer_mashiv">Mashiv HaRuach UMorid HaGeshem</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">V'ten Tal U'Matar</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">V'ten Bracha</s:String>

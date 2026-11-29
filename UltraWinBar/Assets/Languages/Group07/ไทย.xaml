@@ -263,8 +263,8 @@
     <s:String x:Key="calendar_now">ตอนนี้</s:String>
     <s:String x:Key="calendar_times">เวลาประจำวัน</s:String>
     <s:String x:Key="calendar_yahrzeits">วันยาห์รไซต์</s:String>
-    <s:String x:Key="calendar_candles_after_dark">จุดเทียน (หลังพลบค่ำ)</s:String>
-    <s:String x:Key="calendar_havdalah">สิ้นสุดวันพักผ่อน (ฮาฟดาลาห์)</s:String>
+    <s:String x:Key="calendar_candles_after_dark">จุดเทียน หลังพลบค่ำ</s:String>
+    <s:String x:Key="calendar_havdalah">ฮาฟดาลาห์</s:String>
     <s:String x:Key="calendar_chanukah_candles">เทียนฮานุกกะห์: {0} + ชามาช</s:String>
     <s:String x:Key="calendar_likui_chama">ลิกุย ฮามา</s:String>
     <s:String x:Key="calendar_likui_levana">ลิกุย เลวานา</s:String>
@@ -278,8 +278,8 @@
     <s:String x:Key="calendar_eclipse_at">มากที่สุดเวลา {0}</s:String>
     <s:String x:Key="calendar_eclipse_visible">มองเห็นได้ที่นี่</s:String>
     <s:String x:Key="calendar_eclipse_hidden">มองไม่เห็นที่นี่</s:String>
-    <s:String x:Key="calendar_moon_new">โมลาด เอเมต (จันทร์ดับ)</s:String>
-    <s:String x:Key="calendar_moon_full">มิลุย ฮาเลวานา (จันทร์เพ็ญ)</s:String>
+    <s:String x:Key="calendar_moon_new">โมลาด เอเมต</s:String>
+    <s:String x:Key="calendar_moon_full">มิลุย ฮาเลวานา</s:String>
     <s:String x:Key="calendar_prayer_mashiv">มาชีฟ ฮารูอัค อุโมริด ฮาเกเชม</s:String>
     <s:String x:Key="calendar_prayer_veten_tal">เวเทน ทัล อุมาทาร์</s:String>
     <s:String x:Key="calendar_prayer_veten_bracha">เวเทน บราคา</s:String>

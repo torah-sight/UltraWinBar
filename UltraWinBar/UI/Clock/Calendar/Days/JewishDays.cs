@@ -107,8 +107,17 @@ namespace UltraWinBar.Utilities
 
         public static IReadOnlyCollection<string> SpecialShabbatKeys => SpecialShabbatNames.Keys;
 
-        public static string SpecialShabbatName(string key, string language) =>
-            SpecialShabbatNames[key][language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+        /// <summary>
+        /// The name of a special Shabbat ("Shabbat HaGadol"); with <paramref name="full"/> false, without the word Shabbat, as it
+        /// is written inside the cell of a Shabbat ("HaGadol", "А-Гадоль").
+        /// </summary>
+        public static string SpecialShabbatName(string key, string language, bool full = true)
+        {
+            string name = SpecialShabbatNames[key][language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+            if (full) return name;
+            name = name.Substring(name.IndexOf(' ') + 1);
+            return char.ToUpper(name[0]) + name.Substring(1);
+        }
 
         private static DateTime SaturdayOnOrBefore(DateTime day)
         {
@@ -280,12 +289,17 @@ namespace UltraWinBar.Utilities
             return null;
         }
 
-        private static readonly string[] MevarchimNames =
-            { "Shabbat Mevarchim HaChodesh", "Шаббат Мевархим а-ходеш", "שבת מברכים החודש" };
+        private static readonly string[] MevarchimNames = { "Shabbat Mevarchim HaChodesh", "Шаббат Мевархим а-ходеш", "שבת מברכים החודש" };
 
-        /// <summary>"Shabbat Mevarchim HaChodesh — Tevet": the Shabbat's name and the month that is blessed.</summary>
-        public static string MevarchimName(JewishDay month, string language) =>
-            MevarchimNames[language == "עברית" ? 2 : language == "русский" ? 1 : 0] + " — " + HebrewClockFormatter.MonthName(month.Month, month.LeapYear, language);
+        // In the cell of a Shabbat: two words in one line of the block.
+        private static readonly string[] MevarchimShortNames = { "Mevarchim", "Мевархим", "מברכים" };
+
+        /// <summary>
+        /// "Shabbat Mevarchim HaChodesh — Tevet": the Shabbat's name and the month that is blessed; with <paramref name="full"/> false
+        /// "Mevarchim — Tevet", as it is written inside the cell of a Shabbat.
+        /// </summary>
+        public static string MevarchimName(JewishDay month, string language, bool full = true) =>
+            (full ? MevarchimNames : MevarchimShortNames)[language == "עברית" ? 2 : language == "русский" ? 1 : 0] + " — " + HebrewClockFormatter.MonthName(month.Month, month.LeapYear, language);
 
         /// <summary>
         /// The candles of Hanukkah besides the shamash: 1 on 25 Kislev to 8 on 2 or 3 Tevet; 0 outside it or outside the
