@@ -4,38 +4,23 @@
 
 ### Added
 
-- Bein HaMetzarim in the calendar grid: the days from 17 Tammuz to Tisha B'Av have a black frame, the Nine Days from
-  1 Av (and 10 Av when the fast is moved off the Shabbat) a darker and thicker one; the tooltip of the day names the
-  time. Today keeps its accent frame.
-- Daf Yomi (the Babylonian Talmud, from 11 September 1923: cycles of 2702 days, since 24 June 1975 of 2711, the
-  fourteenth from 5 January 2020) in the details of every day and in its tooltip; checked against Hebcal for 5845 days
-  between 1924 and 2200. The tractates are named in English, Russian and Hebrew (the page in letters).
-- The Hallel of the morning prayer in the details and tooltip of a day: the whole one on Sukkot, Shemini Atzeret, Simchat
-  Torah, Hanukkah, the first day of Pesach (the second too outside Israel) and Shavuot; the half on Rosh Chodesh and on
-  the middle and last days of Pesach; none on Rosh Hashana, Yom Kippur, Purim and the fasts.
-- The beginning and the end of a fast as rows of the times, in the colors of the fasts: dawn to nightfall for most of
-  them, Tisha B'Av from the sunset of its eve, Yom Kippur from the candles of its eve, the fast of the firstborn
-  begins only (a feast ends it).
-- Birkat HaChama, the blessing of the sun every 28 years, as a block of the day (8 April 2037, 2065, 2093; 9 April from
-  2121), and the Shabbat that blesses the coming month (Shabbat Mevarchim HaChodesh, with the month) beside the other
-  Shabbatot with names; the names of these are in English, Russian and Hebrew.
-
-- The maftir and the haftarah of every Shabbat and festival, in the details of the day and in its tooltip: the Ashkenazi
-  haftarah with the Sephardi one beside it where it differs, in Israel and in the diaspora. They follow the special
-  Shabbatot (Shekalim, Zachor, Parah, HaChodesh, HaGadol, Shuva), Hanukkah, Rosh Chodesh and the Shabbat before it, the
-  three of rebuke and the seven of consolation, Tisha B'Av, and the festivals' own readings (the middle days included).
-  The books are named in English, Russian and Hebrew (chapters and verses in letters). Checked against Hebcal's
-  leyning for 4514 Shabbatot of 2000 to 2045 and every festival of them, in both places, with no difference.
+- Bein HaMetzarim in the grid: a black frame from 17 Tammuz to Tisha B'Av, a darker and thicker one for the Nine Days.
+- Daf Yomi (Bavli, from 1923: cycles of 2702 days, since 1975 of 2711) in the details and tooltip of every day, checked
+  against Hebcal for 5845 days; the tractates are named in English, Russian and Hebrew.
+- The Hallel of the morning prayer (whole, half, none) in the details and tooltip of a day; the beginning and the end of
+  each fast as rows of the times; Birkat HaChama (every 28 years) and Shabbat Mevarchim HaChodesh as blocks of the day.
+- The maftir and the haftarah of every Shabbat and festival, in the details and tooltip: the Ashkenazi haftarah with the
+  Sephardi one beside it where it differs, in Israel and in the diaspora, by the rules of the special Shabbatot,
+  Hanukkah, Rosh Chodesh, the three of rebuke and the seven of consolation and the festivals' own readings. The books
+  are named in English, Russian and Hebrew (chapters and verses in letters). Checked against Hebcal's leyning for 4514
+  Shabbatot of 2000 to 2045 and every festival of them, in both places, with no difference.
 
 ### Changed
 
-- The column of the day's details is 390 pixels wide instead of 500 (the grid has the rest), the names of the times wrap
-  instead of being cut, and the molad is written in two lines: what it is of, and when.
-- The rows of the times of the day are no wider than the longest of them needs (and a small gap), so a time stands near
-  its name and not at the far edge of the card.
-- In the Hebrew month grid the days run from the right edge to the left (1 at the right, Shabbat at the left), with the
-  numbers over them and the left and right arrow keys; the civil grid keeps its direction (a right to left language
-  mirrors it as before).
+- The column of the day's details is 390 pixels wide instead of 500, the rows of the times are no wider than the longest
+  needs (the names wrap, not cut), and the molad is written in two lines.
+- In the Hebrew month grid the days run from the right edge to the left, with the numbers over them and the arrow keys;
+  the civil grid keeps its direction.
 
 ## 2.5.2-alpha (2026-11-28)
 

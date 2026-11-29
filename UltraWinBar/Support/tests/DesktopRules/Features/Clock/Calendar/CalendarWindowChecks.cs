@@ -629,12 +629,30 @@ internal static class CalendarWindowChecks
         // A Hebrew month's days run from the right edge to the left; a window that is right to left mirrors the columns itself.
         static double DayLeft(bool rightToLeft, int day, System.Windows.FlowDirection flow)
         {
-            var week = new WeekRowsPanel { FlowDirection = flow };
-            for (int i = 0; i < 7; i++) week.Children.Add(new System.Windows.Controls.Border { MinHeight = 10 });
-            WeekRowsPanel.SetRightToLeft(week, rightToLeft);
-            week.Measure(new System.Windows.Size(700, 100));
-            week.Arrange(new System.Windows.Rect(0, 0, 700, 100));
-            return System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot((System.Windows.FrameworkElement)week.Children[day]).X;
+            // WPF elements are made on a thread of their own, a single-threaded apartment.
+            double left = 0;
+            Exception failure = null;
+            var thread = new System.Threading.Thread(() =>
+            {
+                try
+                {
+                    var week = new WeekRowsPanel { FlowDirection = flow };
+                    for (int i = 0; i < 7; i++) week.Children.Add(new System.Windows.Controls.Border { MinHeight = 10 });
+                    WeekRowsPanel.SetRightToLeft(week, rightToLeft);
+                    week.Measure(new System.Windows.Size(700, 100));
+                    week.Arrange(new System.Windows.Rect(0, 0, 700, 100));
+                    left = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot((System.Windows.FrameworkElement)week.Children[day]).X;
+                }
+                catch (Exception error)
+                {
+                    failure = error;
+                }
+            });
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+            if (failure != null) throw new Exception("The week panel could not be laid out: " + failure.Message, failure);
+            return left;
         }
         Check(DayLeft(false, 0, System.Windows.FlowDirection.LeftToRight) == 0 && DayLeft(false, 6, System.Windows.FlowDirection.LeftToRight) == 600 &&
               DayLeft(true, 0, System.Windows.FlowDirection.LeftToRight) == 600 && DayLeft(true, 6, System.Windows.FlowDirection.LeftToRight) == 0 &&

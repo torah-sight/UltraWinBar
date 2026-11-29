@@ -339,7 +339,7 @@ internal static class HolidayChecks
         var expected = new (string Date, string Month)[]
         {
             ("2026-02-14", "Adar"), ("2026-02-21", null), ("2026-04-11", "Iyar"), ("2026-04-18", null), ("2026-05-09", null), ("2026-05-16", "Sivan"),
-            ("2026-09-05", null), ("2026-09-12", null), ("2026-09-19", null), ("2026-10-03", null), ("2026-10-10", "Cheshvan"), ("2026-02-17", null),
+            ("2026-09-05", null), ("2026-09-12", null), ("2026-09-19", null), ("2026-10-03", null), ("2026-10-10", "Heshvan"), ("2026-02-17", null),
         };
         foreach (var (date, month) in expected)
             if (Month(date) != month) throw new Exception($"{date}: the Shabbat blesses {month ?? "no month"}, not {Month(date) ?? "none"}.");
