@@ -1,0 +1,39 @@
+/* Palette: raw colors, outside @theme so Tailwind makes no utilities of them. Slate, cyan and the accents follow Tailwind CSS (MIT). */
+:root {
+  --palette-white: #ffffff;
+  --palette-white-a72: rgb(255 255 255 / 0.72);
+  --palette-slate-100: #f1f5f9;
+  --palette-slate-200: #e2e8f0;
+  --palette-slate-300: #cbd5e1;
+  --palette-slate-400: #94a3b8;
+  --palette-slate-600: #475569;
+  --palette-slate-700: #334155;
+  --palette-slate-800: #1e293b;
+  --palette-slate-900: #0f172a;
+  --palette-slate-900-a64: rgb(15 23 42 / 0.64);
+  --palette-slate-950: #020617;
+  --palette-cyan-100: #cffafe;
+  --palette-cyan-200: #a5f3fc;
+  --palette-cyan-300: #67e8f9;
+  --palette-cyan-400: #22d3ee;
+  --palette-cyan-500: #06b6d4;
+  --palette-cyan-600: #0891b2;
+  --palette-cyan-700: #0e7490;
+  --palette-cyan-800: #155e75;
+  --palette-cyan-900: #164e63;
+  --palette-violet-600: #7c3aed;
+  --palette-violet-700: #6d28d9;
+  --palette-violet-800: #5b21b6;
+  --palette-fuchsia-600: #c026d3;
+  --palette-fuchsia-700: #a21caf;
+  --palette-fuchsia-800: #86198f;
+  --palette-emerald-600: #059669;
+  --palette-emerald-700: #047857;
+  --palette-emerald-800: #065f46;
+  --palette-amber-600: #d97706;
+  --palette-amber-700: #b45309;
+  --palette-amber-800: #92400e;
+  --palette-rose-600: #e11d48;
+  --palette-rose-700: #be123c;
+  --palette-rose-800: #9f1239;
+}

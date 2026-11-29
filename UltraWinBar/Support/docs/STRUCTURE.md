@@ -13,6 +13,7 @@ The source code keeps at most seven entries in each directory and at most 1000 p
 - `Assets/Languages` uses seven numbered groups of at most seven translations. The group number is a source-tree partition, not a locale setting.
 - `Assets/Themes` groups the built-in themes (Modern Glass Light and Modern Glass); `Assets/Resources` groups images, calendar data, and compiled effects.
 - `Support` contains developer scripts, release packaging, tests, and docs.
+- `site` is the website of the program (React, TypeScript, Tailwind, Rsbuild) in English, Hebrew and Russian, published to GitHub Pages at https://torah-sight.github.io/UltraWinBar/. It has its own `package.json`, linters (oxlint, carburetor-lint, tsgo), tests and workflow (`.github/workflows/site.yml`); the limits of seven entries and 1000 lines apply to its code too, and `package-lock.json` is outside the line limit.
 - `Support/vendor/ManagedShell` is the vendored ManagedShell source (upstream commit `b4521b2`, release 0.0.358) built as project references; its `README.md` lists every local fix. Vendored code keeps the upstream layout and is exempt from the seven-entry and 1000-line limits so it stays diffable against upstream.
 
 ## Native callbacks and tasks

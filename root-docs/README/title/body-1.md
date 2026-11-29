@@ -13,6 +13,8 @@ UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the ups
 
 [Modern Glass theme](UltraWinBar/Support/docs/modern-theme.md)
 
+[Website](https://torah-sight.github.io/UltraWinBar/en/)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 UltraWinBar replaces the Windows taskbar with panels that you can put on any side of the screen, in the Modern Glass look: slate surfaces tinted with an accent color, translucent glass layers, and the desktop blurred behind the panels and the windows. The clock carries a Jewish calendar: the Hebrew date, a month grid, and for every day the times of the day (zmanim), the readings, the Daf Yomi and the yahrzeits.
@@ -34,6 +36,8 @@ UltraWinBar הוא פיצול (fork) של [RetroBar](https://github.com/dremin/R
 
 [ערכת הנושא Modern Glass](UltraWinBar/Support/docs/modern-theme.he.md)
 
+[אתר האינטרנט](https://torah-sight.github.io/UltraWinBar/he/)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 UltraWinBar מחליף את שורת המשימות של Windows בשורות משימות שאפשר להציב בכל צד של המסך, במראה Modern Glass: משטחי צפחה (slate) בגוון צבע ההדגשה, שכבות זכוכית שקופות, ושולחן העבודה מטושטש מאחורי השורות והחלונות. השעון נושא לוח שנה יהודי: התאריך העברי, רשת החודש, ולכל יום - זמני היום (זמנים), הקריאות, הדף היומי והיארצייטים.
@@ -54,6 +58,8 @@ UltraWinBar - ответвление (fork) [RetroBar](https://github.com/dremin
 [Еврейский календарь: что он умеет, как устроен и откуда данные](UltraWinBar/Support/docs/clock-calendar.ru.md)
 
 [Тема Modern Glass](UltraWinBar/Support/docs/modern-theme.ru.md)
+
+[Сайт](https://torah-sight.github.io/UltraWinBar/ru/)
 
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 

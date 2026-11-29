@@ -1,0 +1,122 @@
+{
+  "rules": {
+    "carburetor/max-line-length": "error",
+    "carburetor/max-render-depth": "error",
+    "carburetor/max-render-lines": "error",
+    "carburetor/no-async-effect": "error",
+    "carburetor/no-async-transaction": "error",
+    "carburetor/no-blank-line-after-tsdoc": "error",
+    "carburetor/no-capturing-hook-selector": "error",
+    "carburetor/no-closure-in-update": "error",
+    "carburetor/no-computed-get-in-computed": "error",
+    "carburetor/no-computed-get-in-render": "error",
+    "carburetor/no-conflicting-classes": "error",
+    "carburetor/no-direct-data-write": "error",
+    "carburetor/no-duplicate-class": "error",
+    "carburetor/no-duplicate-effect-name": "error",
+    "carburetor/no-escaping-tracked-data": "error",
+    "carburetor/no-external-data-mutation": "error",
+    "carburetor/no-function-in-render": "error",
+    "carburetor/no-get-data-in-render": "error",
+    "carburetor/no-handler-created-in-render": "error",
+    "carburetor/no-inline-store-effect": "error",
+    "carburetor/no-lifecycle-class-property": "error",
+    "carburetor/no-memo-over-store-read": "error",
+    "carburetor/no-module-level-store": "error",
+    "carburetor/no-parent-import": [
+      "error",
+      {
+        "roots": [
+          {
+            "path": "src",
+            "prefix": "#src/"
+          }
+        ]
+      }
+    ],
+    "carburetor/no-react-hooks-in-components": "error",
+    "carburetor/no-store-read-in-effect-deps": "error",
+    "carburetor/no-store-write-in-render": "error",
+    "carburetor/no-tracked-data-mutation": "error",
+    "carburetor/no-unknown-class-reference": "error",
+    "carburetor/no-unrecognized-base": "error",
+    "carburetor/no-untrackable-draft-mutation": "error",
+    "carburetor/no-untrackable-store-data": "error",
+    "carburetor/no-unused-class": "error",
+    "carburetor/no-use-carburetor-outside-render": "error",
+    "carburetor/one-export-per-file": "error",
+    "carburetor/prefer-readonly-array-param": "error",
+    "carburetor/prefer-store-effect": "error",
+    "carburetor/require-bind-for-passed-method": "error",
+    "carburetor/require-effect-deps": "error",
+    "carburetor/require-emit-after-draft-write": "error",
+    "carburetor/require-function-class": "error",
+    "carburetor/require-hoisted-constant": "error",
+    "carburetor/require-method-for-closure": "error",
+    "carburetor/require-module-function": "error",
+    "carburetor/require-subscription-disposal": "error",
+    "carburetor/require-super-in-lifecycle": "error",
+    "carburetor/require-tsdoc": "error",
+    "carburetor/tsdoc-blank-line-before-tags": "error",
+    "carburetor/valid-color-role": "error",
+    "carburetor/valid-function-class": "error",
+    "carburetor/valid-palette-token": "error",
+    "carburetor/valid-pattern-class": "error",
+    "carburetor/valid-tone-class": "error",
+    "carburetor/valid-trait-class": "error"
+  },
+  "classes": {
+    "css": [
+      "src/shell/classes/**/*.css"
+    ],
+    "themeSelectors": [
+      ":root",
+      "[data-theme]",
+      "[data-accent]"
+    ],
+    "families": [
+      "neutral",
+      "accent"
+    ],
+    "slots": [
+      "fill",
+      "on-fill",
+      "wash",
+      "ink",
+      "ink-subtle",
+      "edge"
+    ],
+    "states": [
+      "hover",
+      "active"
+    ],
+    "deliveries": {
+      "solid": [
+        "fill",
+        "on-fill"
+      ],
+      "soft": [
+        "wash",
+        "ink"
+      ],
+      "outline": [
+        "edge",
+        "ink"
+      ],
+      "plain": [
+        "ink"
+      ],
+      "subtle": [
+        "ink-subtle"
+      ],
+      "inherit": [
+        "ink"
+      ]
+    },
+    "surfaceLevels": [
+      "page",
+      "raised",
+      "sunken"
+    ]
+  }
+}

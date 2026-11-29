@@ -1,0 +1,105 @@
+name: Site
+
+# The website of the program (site/): React, TypeScript, Tailwind and Rsbuild, in English, Hebrew and Russian.
+# It is checked on every change of the site and published to GitHub Pages from master:
+# https://torah-sight.github.io/UltraWinBar/
+on:
+  push:
+    branches: [ master ]
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+  pull_request:
+    branches: [ master ]
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      # The Carburetor oxlint plugin spawns carburetor-lint from inside oxlint, whose large reserved
+      # address space makes fork() fail with ENOMEM under the default overcommit heuristic.
+      - name: Allow overcommit for spawning carburetor-lint
+        run: sudo sysctl -w vm.overcommit_memory=1
+
+      - name: Lint (oxlint and carburetor-lint)
+        run: npm run lint
+
+      - name: oxlint details (GitHub annotations drop plugin messages)
+        if: failure()
+        run: npx oxlint --deny-warnings --format stylish | head -100
+
+      - name: Typecheck (tsgo)
+        run: npm run typecheck
+
+      - name: Unit tests (rstest)
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the pages of the languages
+        run: |
+          for locale in en he ru; do
+            test -f "dist/$locale/index.html"
+            grep -q "<html lang=\"$locale\"" "dist/$locale/index.html"
+            grep -q "hreflang=\"$locale\"" "dist/$locale/index.html"
+          done
+          grep -q '<html lang="he" dir="rtl">' dist/he/index.html
+          grep -q '<html lang="en" dir="ltr">' dist/en/index.html
+          grep -q '<html lang="ru" dir="ltr">' dist/ru/index.html
+          grep -q '/UltraWinBar/static/' dist/index.html
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && !github.event.repository.private
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  # Pages on the free plan works only for public repositories.
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

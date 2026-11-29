@@ -1,0 +1,187 @@
+/* Traits: one kind of property each, no colour. shape: size, spacing, radius, border width. */
+@utility shape-page {
+  @apply min-h-screen;
+}
+@utility shape-container {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility shape-fill {
+  @apply h-full;
+}
+@utility shape-bar-header {
+  @apply h-16 border-b;
+}
+@utility shape-section {
+  @apply py-14 sm:py-20;
+}
+@utility shape-hero {
+  @apply pt-12 pb-16 sm:pt-20 sm:pb-24;
+}
+@utility shape-foot {
+  @apply py-10;
+}
+@utility shape-card {
+  @apply rounded-2xl border p-5;
+}
+@utility shape-panel {
+  @apply rounded-2xl border p-4 sm:p-6;
+}
+@utility shape-button {
+  @apply h-11 rounded-full px-6;
+}
+@utility shape-control {
+  @apply h-8 rounded-full px-3;
+}
+@utility shape-chip {
+  @apply rounded-full px-3 py-1;
+}
+@utility shape-link {
+  @apply rounded-full px-3 py-1.5;
+}
+@utility shape-outline {
+  @apply border;
+}
+@utility shape-mark {
+  @apply size-8;
+}
+@utility shape-tile {
+  @apply size-9 rounded-lg;
+}
+@utility shape-bar-mock {
+  @apply rounded-2xl border px-3 py-2.5;
+}
+@utility shape-cell {
+  @apply min-h-14 rounded-lg border p-1.5 sm:min-h-16;
+}
+@utility shape-swatch {
+  @apply size-7 rounded-full;
+}
+@utility shape-push {
+  @apply ms-auto;
+}
+@utility shape-lead {
+  @apply mt-4 max-w-3xl;
+}
+@utility shape-stack-end {
+  @apply mt-6;
+}
+@utility shape-stack-wide {
+  @apply mt-10;
+}
+@utility shape-mock-wide {
+  @apply mx-auto w-full max-w-xl;
+}
+
+/* type: font, size, spacing and alignment of text. */
+@utility type-display {
+  @apply text-4xl font-bold tracking-tight text-balance sm:text-6xl;
+}
+@utility type-heading {
+  @apply text-2xl font-semibold tracking-tight sm:text-4xl;
+}
+@utility type-title {
+  @apply text-lg font-semibold;
+}
+@utility type-lead {
+  @apply text-lg leading-relaxed text-pretty sm:text-xl;
+}
+@utility type-body {
+  @apply text-base leading-relaxed text-pretty;
+}
+@utility type-label {
+  @apply text-sm font-medium;
+}
+@utility type-eyebrow {
+  @apply text-xs font-semibold tracking-widest uppercase;
+}
+@utility type-number {
+  @apply text-sm font-semibold tabular-nums;
+}
+@utility type-small {
+  @apply text-xs;
+}
+@utility type-center {
+  @apply text-center;
+}
+@utility type-brand {
+  @apply text-lg font-bold tracking-tight;
+}
+
+/* layout: display, flex, grid, gap, alignment, position. */
+@utility layout-row {
+  @apply flex items-center gap-3;
+}
+@utility layout-wrap {
+  @apply flex flex-wrap items-center gap-2;
+}
+@utility layout-stack {
+  @apply flex flex-col gap-2;
+}
+@utility layout-copy {
+  @apply flex flex-col items-start gap-5;
+}
+@utility layout-tray {
+  @apply flex flex-col items-end;
+}
+@utility layout-between {
+  @apply flex items-center justify-between gap-4;
+}
+@utility layout-cards {
+  @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+@utility layout-cards-four {
+  @apply grid gap-4 sm:grid-cols-2 xl:grid-cols-4;
+}
+@utility layout-split {
+  @apply grid items-center gap-10 lg:grid-cols-2;
+}
+@utility layout-days {
+  @apply grid grid-cols-7 gap-1.5;
+}
+@utility layout-nav {
+  @apply hidden items-center gap-1 lg:flex;
+}
+@utility layout-sticky {
+  @apply sticky top-0 z-20;
+}
+@utility layout-cell {
+  @apply flex flex-col justify-between;
+}
+@utility layout-page-column {
+  @apply flex flex-col;
+}
+@utility layout-fixed {
+  @apply shrink-0;
+}
+
+/* motion: transitions and transforms. */
+@utility motion-press {
+  @apply transition duration-150 active:scale-95;
+}
+@utility motion-fade {
+  @apply transition-colors duration-150;
+}
+
+/* focus: outline and ring. */
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+
+/* effect: shadows, filters and opacity. */
+@utility effect-glass {
+  @apply shadow-lg backdrop-blur-md;
+}
+@utility effect-raised {
+  @apply shadow-sm backdrop-blur-sm;
+}
+@utility effect-header {
+  @apply backdrop-blur-md;
+}
+
+/* behavior: cursor, selection, pointer events. */
+@utility behavior-clickable {
+  @apply cursor-pointer select-none;
+}
+@utility behavior-anchor {
+  @apply scroll-mt-16;
+}

@@ -1,0 +1,47 @@
+/* Tones: the colour of a component, one family and delivery each. */
+@utility tone-neutral-plain {
+  @apply text-neutral-ink focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-subtle {
+  @apply text-neutral-ink-subtle focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-inherit {
+  @apply text-inherit;
+}
+@utility tone-neutral-soft {
+  @apply
+    bg-neutral-wash
+    hover:bg-neutral-wash-hover
+    active:bg-neutral-wash-active
+    text-neutral-ink
+    focus-visible:outline-neutral-edge;
+}
+@utility tone-neutral-outline {
+  @apply border-neutral-edge text-neutral-ink focus-visible:outline-neutral-edge;
+}
+@utility tone-accent-solid {
+  @apply
+    bg-accent-fill
+    hover:bg-accent-fill-hover
+    active:bg-accent-fill-active
+    text-accent-on-fill
+    focus-visible:outline-accent-edge;
+}
+@utility tone-accent-soft {
+  @apply bg-accent-wash text-accent-ink focus-visible:outline-accent-edge;
+}
+@utility tone-accent-plain {
+  @apply text-accent-ink focus-visible:outline-accent-edge;
+}
+@utility tone-accent-outline {
+  @apply border-accent-edge text-accent-ink focus-visible:outline-accent-edge;
+}
+@utility tone-surface-page {
+  @apply bg-surface-page text-neutral-ink border-neutral-edge;
+}
+@utility tone-surface-raised {
+  @apply bg-surface-raised text-neutral-ink border-neutral-edge;
+}
+@utility tone-surface-sunken {
+  @apply bg-surface-sunken text-neutral-ink border-neutral-edge;
+}

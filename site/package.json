@@ -1,0 +1,57 @@
+{
+  "name": "ultrawinbar-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The website of UltraWinBar in English, Hebrew and Russian.",
+  "keywords": [
+    "ultrawinbar",
+    "taskbar",
+    "windows",
+    "jewish-calendar",
+    "react",
+    "i18n"
+  ],
+  "homepage": "https://torah-sight.github.io/UltraWinBar/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/torah-sight/UltraWinBar.git",
+    "directory": "site"
+  },
+  "bugs": {
+    "url": "https://github.com/torah-sight/UltraWinBar/issues"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview",
+    "typecheck": "tsgo --noEmit",
+    "lint": "oxlint --deny-warnings && carburetor-lint --deny-warnings src",
+    "test": "rstest run"
+  },
+  "dependencies": {
+    "@react-carburetor/core": "0.3.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@react-carburetor/lint": "0.3.0",
+    "@rsbuild/core": "^2.3.2",
+    "@rsbuild/plugin-react": "^2.0.0",
+    "@rstest/core": "^0.12.6",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@typescript/native-preview": "7.0.0-dev.20260707.2",
+    "oxlint": "^1.93.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "imports": {
+    "#src/*": "./src/*"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

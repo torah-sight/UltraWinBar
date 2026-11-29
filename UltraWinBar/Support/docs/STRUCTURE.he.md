@@ -13,6 +13,7 @@
 - `Assets/Languages` משתמשת בשבע קבוצות ממוספרות של עד שבעה תרגומים. מספר הקבוצה הוא חלוקה של עץ המקורות, לא הגדרת שפה.
 - `Assets/Themes` מקבצת את ערכות הנושא המובנות (Modern Glass Light ו-Modern Glass); `Assets/Resources` מקבצת תמונות, נתוני לוח ואפקטים מהודרים.
 - `Support` מכילה סקריפטים למפתחים, אריזת גרסאות, בדיקות ומסמכים.
+- `site` הוא אתר האינטרנט של התוכנה (React, TypeScript, Tailwind, Rsbuild) באנגלית, בעברית וברוסית, המפורסם ב-GitHub Pages בכתובת https://torah-sight.github.io/UltraWinBar/. יש לו `package.json` משלו, בודקי קוד (oxlint, carburetor-lint, tsgo), בדיקות ותהליך (`.github/workflows/site.yml`); מגבלות שבעת הפריטים ו-1000 השורות חלות גם על הקוד שלו, ו-`package-lock.json` אינו נכלל במגבלת השורות.
 - `Support/vendor/ManagedShell` הוא מקור ManagedShell המשולב (קומיט upstream ‏`b4521b2`, גרסה 0.0.358) הנבנה כהפניות פרויקט; ה-`README.md` שלו מונה כל תיקון מקומי. קוד משולב שומר על מבנה ה-upstream ופטור ממגבלת שבעת הפריטים ו-1000 השורות כדי שיישאר ניתן להשוואה מול ה-upstream.
 
 ## קריאות חוזרות מקוריות ומשימות

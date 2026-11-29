@@ -80,7 +80,7 @@ internal static class StructureChecks
 
         // "vendor": third-party sources keep upstream layout so they stay diffable against upstream.
         // The limits are for code: documents (*.md, written in three languages) and their sources (root-docs) are outside them.
-        var generatedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".git", ".gitattributes", ".gitignore", ".rush", ".vs", ".claude", "bin", "obj", "artifacts", "worktrees", "checkpoints", "vendor", "root-docs", "node_modules" };
+        var generatedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".git", ".gitattributes", ".gitignore", ".rush", ".vs", ".claude", "bin", "obj", "artifacts", "worktrees", "checkpoints", "vendor", "root-docs", "node_modules", "dist" };
         var sourceExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             { ".cs", ".xaml", ".json", ".iss", ".ps1", ".bat", ".pubxml", ".hlsl", ".props", ".csproj", ".sln", ".yml" };
         void CheckDirectory(System.IO.DirectoryInfo folder)
@@ -93,6 +93,7 @@ internal static class StructureChecks
             {
                 if (entry is System.IO.DirectoryInfo child) CheckDirectory(child);
                 else if (entry is System.IO.FileInfo file && sourceExtensions.Contains(file.Extension) &&
+                         !file.Name.Equals("package-lock.json", StringComparison.OrdinalIgnoreCase) &&
                          System.IO.File.ReadLines(file.FullName).Take(1001).Count() > 1000)
                     throw new Exception($"Source file exceeds 1000 lines: {file.FullName}");
             }

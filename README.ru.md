@@ -12,6 +12,8 @@ UltraWinBar - ответвление (fork) [RetroBar](https://github.com/dremin
 
 [Тема Modern Glass](UltraWinBar/Support/docs/modern-theme.ru.md)
 
+[Сайт](https://torah-sight.github.io/UltraWinBar/ru/)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 UltraWinBar заменяет панель задач Windows панелями, которые можно поставить у любой стороны экрана, в оформлении Modern Glass: сланцевые поверхности с оттенком цвета акцента, полупрозрачные стеклянные слои и размытый рабочий стол за панелями и окнами. В часах - еврейский календарь: еврейская дата, сетка месяца и для каждого дня времена дня (зманим), чтения, Даф Йоми и йорцайты.

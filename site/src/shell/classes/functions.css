@@ -1,0 +1,238 @@
+/* Functions: what the markup carries. One per element, named for what the element does. */
+@layer components {
+  /* The page and the top bar. */
+  .page-shell {
+    @apply shape-page layout-page-column tone-neutral-plain;
+  }
+  .page-main {
+    @apply layout-page-column tone-neutral-plain;
+  }
+  .site-header {
+    @apply shape-bar-header layout-sticky effect-header tone-surface-raised;
+  }
+  .header-inner {
+    @apply shape-container shape-fill layout-between tone-neutral-plain;
+  }
+  .brand-link {
+    @apply layout-row focus-ring tone-neutral-plain;
+  }
+  .brand-mark {
+    @apply shape-mark layout-fixed tone-accent-plain;
+  }
+  .brand-name {
+    @apply type-brand tone-neutral-plain;
+  }
+  .header-nav {
+    @apply layout-nav tone-neutral-plain;
+  }
+  .nav-link {
+    @apply shape-link type-label focus-ring motion-fade behavior-clickable tone-neutral-subtle;
+  }
+  .header-tools {
+    @apply layout-row tone-neutral-plain;
+  }
+  .switch-group {
+    @apply layout-wrap tone-neutral-plain;
+  }
+  .toggle-button {
+    @apply pattern-control tone-neutral-soft;
+
+    &[aria-pressed="true"] {
+      @apply tone-accent-solid;
+    }
+  }
+
+  /* The first screen. */
+  .hero-block {
+    @apply shape-container shape-hero layout-split tone-neutral-plain;
+  }
+  .hero-copy {
+    @apply layout-copy tone-neutral-plain;
+  }
+  .hero-eyebrow {
+    @apply pattern-chip type-eyebrow tone-accent-soft;
+  }
+  .hero-title {
+    @apply type-display tone-neutral-plain;
+  }
+  .hero-lead {
+    @apply type-lead tone-neutral-subtle;
+  }
+  .hero-actions {
+    @apply layout-wrap shape-stack-end tone-neutral-plain;
+  }
+  .primary-link {
+    @apply pattern-button tone-accent-solid;
+  }
+  .secondary-link {
+    @apply pattern-button shape-outline tone-neutral-outline;
+  }
+
+  /* The drawing of a panel. */
+  .panel-mock {
+    @apply shape-bar-mock layout-row effect-glass tone-surface-raised;
+  }
+  .mock-start {
+    @apply pattern-tile tone-accent-solid;
+  }
+  .mock-task {
+    @apply pattern-tile tone-neutral-soft;
+
+    &[data-active="true"] {
+      @apply tone-accent-soft;
+    }
+  }
+  .mock-tray {
+    @apply shape-push layout-tray tone-neutral-plain;
+  }
+  .mock-clock {
+    @apply type-number tone-neutral-plain;
+  }
+  .mock-date {
+    @apply type-small tone-neutral-subtle;
+  }
+
+  /* The sections. */
+  .section-block {
+    @apply shape-section behavior-anchor tone-neutral-plain;
+  }
+  .section-inner {
+    @apply shape-container tone-neutral-plain;
+  }
+  .section-title {
+    @apply type-heading tone-neutral-plain;
+  }
+  .section-lead {
+    @apply shape-lead type-lead tone-neutral-subtle;
+  }
+  .item-grid {
+    @apply layout-cards shape-stack-wide tone-neutral-plain;
+  }
+  .item-grid-four {
+    @apply layout-cards-four shape-stack-wide tone-neutral-plain;
+  }
+  .item-card {
+    @apply pattern-card tone-surface-raised;
+  }
+  .item-title {
+    @apply type-title tone-neutral-plain;
+  }
+  .item-text {
+    @apply type-body tone-neutral-subtle;
+  }
+
+  /* The sample month. */
+  .calendar-mock {
+    @apply pattern-panel shape-mock-wide layout-stack tone-surface-raised;
+  }
+  .calendar-month {
+    @apply type-title tone-neutral-plain;
+  }
+  .calendar-weekdays {
+    @apply layout-days tone-neutral-plain;
+  }
+  .weekday-cell {
+    @apply type-small type-center tone-neutral-subtle;
+  }
+  .calendar-grid {
+    @apply layout-days tone-neutral-plain;
+  }
+  .day-cell {
+    @apply shape-cell layout-cell tone-surface-sunken;
+
+    &[data-kind="shabbat"] {
+      @apply tone-accent-soft;
+    }
+
+    &[data-kind="minor"] {
+      @apply tone-accent-outline;
+    }
+
+    &[data-kind="chodesh"] {
+      @apply tone-neutral-outline;
+    }
+
+    &[data-kind="today"] {
+      @apply tone-accent-solid;
+    }
+  }
+  .day-hebrew {
+    @apply type-number tone-neutral-inherit;
+  }
+  .day-civil {
+    @apply type-small tone-neutral-inherit;
+  }
+  .calendar-legend {
+    @apply layout-wrap shape-stack-end tone-neutral-plain;
+  }
+  .legend-chip {
+    @apply pattern-chip shape-outline type-small tone-neutral-outline;
+
+    &[data-kind="shabbat"] {
+      @apply tone-accent-soft;
+    }
+
+    &[data-kind="minor"] {
+      @apply tone-accent-outline;
+    }
+
+    &[data-kind="today"] {
+      @apply tone-accent-solid;
+    }
+  }
+
+  /* The theme. */
+  .preview-grid {
+    @apply layout-split shape-stack-wide tone-neutral-plain;
+  }
+  .theme-preview {
+    @apply pattern-panel layout-stack tone-surface-page;
+  }
+  .preview-caption {
+    @apply type-label type-center tone-neutral-subtle;
+  }
+  .accent-title {
+    @apply type-title shape-stack-wide tone-neutral-plain;
+  }
+  .accent-list {
+    @apply layout-wrap shape-stack-end tone-neutral-plain;
+  }
+  .accent-item {
+    @apply pattern-chip type-label layout-row tone-neutral-soft;
+  }
+  .accent-swatch {
+    @apply shape-swatch layout-fixed tone-accent-solid;
+  }
+
+  /* The languages, the requirements, the links, the foot. */
+  .language-cloud {
+    @apply layout-wrap shape-stack-wide tone-neutral-plain;
+  }
+  .language-chip {
+    @apply pattern-chip type-label tone-neutral-soft;
+  }
+  .requirement-list {
+    @apply layout-stack shape-stack-wide tone-neutral-plain;
+  }
+  .requirement-item {
+    @apply shape-card type-body tone-surface-raised;
+  }
+  .install-actions {
+    @apply layout-wrap shape-stack-end tone-neutral-plain;
+  }
+  .link-grid {
+    @apply layout-cards shape-stack-wide tone-neutral-plain;
+  }
+  .doc-link {
+    @apply shape-card type-label focus-ring motion-fade behavior-clickable tone-surface-raised;
+  }
+  .footer-bar {
+    @apply shape-container shape-foot layout-stack type-center tone-neutral-subtle;
+  }
+  .footer-text {
+    @apply type-small tone-neutral-subtle;
+  }
+  .footer-link {
+    @apply type-small focus-ring tone-accent-plain;
+  }
+}

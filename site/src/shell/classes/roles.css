@@ -1,0 +1,96 @@
+/* Roles: what a colour is for. The light theme is the base; the dark theme and the accents override Roles only. */
+@theme {
+  --color-*: initial;
+  --color-neutral-wash: var(--palette-slate-200);
+  --color-neutral-wash-hover: var(--palette-slate-300);
+  --color-neutral-wash-active: var(--palette-slate-400);
+  --color-neutral-ink: var(--palette-slate-900);
+  --color-neutral-ink-subtle: var(--palette-slate-600);
+  --color-neutral-edge: var(--palette-slate-300);
+  --color-accent-fill: var(--palette-cyan-600);
+  --color-accent-fill-hover: var(--palette-cyan-700);
+  --color-accent-fill-active: var(--palette-cyan-800);
+  --color-accent-on-fill: var(--palette-white);
+  --color-accent-wash: var(--palette-cyan-100);
+  --color-accent-ink: var(--palette-cyan-800);
+  --color-accent-edge: var(--palette-cyan-300);
+  --color-surface-page: var(--palette-slate-100);
+  --color-surface-raised: var(--palette-white-a72);
+  --color-surface-sunken: var(--palette-slate-200);
+}
+
+/* The same light Roles, for a part of a dark page that shows the light theme. */
+[data-theme="light"] {
+  --color-neutral-wash: var(--palette-slate-200);
+  --color-neutral-wash-hover: var(--palette-slate-300);
+  --color-neutral-wash-active: var(--palette-slate-400);
+  --color-neutral-ink: var(--palette-slate-900);
+  --color-neutral-ink-subtle: var(--palette-slate-600);
+  --color-neutral-edge: var(--palette-slate-300);
+  --color-accent-fill: var(--palette-cyan-600);
+  --color-accent-fill-hover: var(--palette-cyan-700);
+  --color-accent-fill-active: var(--palette-cyan-800);
+  --color-accent-on-fill: var(--palette-white);
+  --color-accent-wash: var(--palette-cyan-100);
+  --color-accent-ink: var(--palette-cyan-800);
+  --color-accent-edge: var(--palette-cyan-300);
+  --color-surface-page: var(--palette-slate-100);
+  --color-surface-raised: var(--palette-white-a72);
+  --color-surface-sunken: var(--palette-slate-200);
+}
+
+[data-theme="dark"] {
+  --color-neutral-wash: var(--palette-slate-800);
+  --color-neutral-wash-hover: var(--palette-slate-700);
+  --color-neutral-wash-active: var(--palette-slate-600);
+  --color-neutral-ink: var(--palette-slate-100);
+  --color-neutral-ink-subtle: var(--palette-slate-400);
+  --color-neutral-edge: var(--palette-slate-700);
+  --color-accent-fill: var(--palette-cyan-500);
+  --color-accent-fill-hover: var(--palette-cyan-400);
+  --color-accent-fill-active: var(--palette-cyan-300);
+  --color-accent-on-fill: var(--palette-slate-950);
+  --color-accent-wash: var(--palette-cyan-900);
+  --color-accent-ink: var(--palette-cyan-200);
+  --color-accent-edge: var(--palette-cyan-700);
+  --color-surface-page: var(--palette-slate-950);
+  --color-surface-raised: var(--palette-slate-900-a64);
+  --color-surface-sunken: var(--palette-slate-800);
+}
+
+/* An accent on one element: the six accents of the program, shown as swatches. */
+[data-accent="cyan"] {
+  --color-accent-fill: var(--palette-cyan-600);
+  --color-accent-fill-hover: var(--palette-cyan-700);
+  --color-accent-fill-active: var(--palette-cyan-800);
+}
+
+[data-accent="violet"] {
+  --color-accent-fill: var(--palette-violet-600);
+  --color-accent-fill-hover: var(--palette-violet-700);
+  --color-accent-fill-active: var(--palette-violet-800);
+}
+
+[data-accent="fuchsia"] {
+  --color-accent-fill: var(--palette-fuchsia-600);
+  --color-accent-fill-hover: var(--palette-fuchsia-700);
+  --color-accent-fill-active: var(--palette-fuchsia-800);
+}
+
+[data-accent="emerald"] {
+  --color-accent-fill: var(--palette-emerald-600);
+  --color-accent-fill-hover: var(--palette-emerald-700);
+  --color-accent-fill-active: var(--palette-emerald-800);
+}
+
+[data-accent="amber"] {
+  --color-accent-fill: var(--palette-amber-600);
+  --color-accent-fill-hover: var(--palette-amber-700);
+  --color-accent-fill-active: var(--palette-amber-800);
+}
+
+[data-accent="rose"] {
+  --color-accent-fill: var(--palette-rose-600);
+  --color-accent-fill-hover: var(--palette-rose-700);
+  --color-accent-fill-active: var(--palette-rose-800);
+}

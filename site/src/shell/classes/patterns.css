@@ -1,0 +1,19 @@
+/* Patterns: the colourless skeleton of an element, made of Traits. */
+@utility pattern-button {
+  @apply shape-button type-label layout-row focus-ring motion-press behavior-clickable;
+}
+@utility pattern-control {
+  @apply shape-control type-label layout-row focus-ring motion-fade behavior-clickable;
+}
+@utility pattern-chip {
+  @apply shape-chip motion-fade;
+}
+@utility pattern-card {
+  @apply shape-card layout-stack effect-raised;
+}
+@utility pattern-panel {
+  @apply shape-panel effect-glass;
+}
+@utility pattern-tile {
+  @apply shape-tile layout-fixed motion-fade;
+}

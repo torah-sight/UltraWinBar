@@ -1,0 +1,57 @@
+/*
+ * The entry of Tailwind. The floors of the functional classes live in src/shell/classes (carburetor-lint checks them);
+ * here is only what is not a floor: the base of the page and its backdrop.
+ */
+@import "tailwindcss";
+@import "./classes/index.css";
+
+@source "../";
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", "Roboto", "Arial", system-ui, sans-serif;
+}
+
+/* The glow behind the page: decoration, not Roles. */
+:root {
+  --glow-a: rgb(34 211 238 / 0.16);
+  --glow-b: rgb(124 58 237 / 0.12);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --glow-a: rgb(34 211 238 / 0.2);
+  --glow-b: rgb(124 58 237 / 0.22);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    background: var(--color-surface-page);
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-neutral-ink);
+  }
+
+  /* A fixed layer of its own, so scrolling never repaints the glow. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 30rem at 15% -5%, var(--glow-a), transparent 70%),
+      radial-gradient(50rem 30rem at 90% 10%, var(--glow-b), transparent 70%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

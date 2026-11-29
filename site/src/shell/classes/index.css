@@ -1,0 +1,7 @@
+/* The floors in order: Palette, Roles, Tones, Traits, Patterns, Functions. */
+@import "./palette.css";
+@import "./roles.css";
+@import "./tones.css";
+@import "./traits.css";
+@import "./patterns.css";
+@import "./functions.css";

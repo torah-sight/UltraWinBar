@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="<%= logoUri %>" />
+    <meta name="description" content="" />
+    <title><%= htmlPlugin.options.title %></title>
+    <script>
+      // The theme before the first paint: no flash of a light page for a visitor of the dark one.
+      try {
+        var prefs = JSON.parse(localStorage.getItem('ultrawinbar-site/prefs') || '{}');
+        var dark = prefs.theme ? prefs.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript></noscript>
+  </body>
+</html>
