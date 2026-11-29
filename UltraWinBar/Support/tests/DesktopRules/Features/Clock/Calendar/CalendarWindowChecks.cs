@@ -224,8 +224,7 @@ internal static class CalendarWindowChecks
               DayDetailsBuilder.Cell(Day("2026-03-28"), month, Day("2026-04-02"), false, "עברית", null, text, null, fullNames: true).Events.Single().Name == "שבת הגדול" &&
               DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text, null, fullNames: true).Events.Any(day => day.Name == "Shabbat Mevarchim HaChodesh — Iyar") &&
               JewishCalendar.SpecialShabbatKeys.All(key => new[] { "English", "русский", "עברית" }.All(language => JewishCalendar.SpecialShabbatName(key, language).Length > JewishCalendar.SpecialShabbatName(key, language, false).Length &&
-                  !JewishCalendar.SpecialShabbatName(key, language, false).Contains(' '))) &&
-              calendarCode.Contains("Settings.Instance.HiddenYahrzeits, Text, place, fullNames: true);"),
+                  !JewishCalendar.SpecialShabbatName(key, language, false).Contains(' '))),
             "The details name a special Shabbat whole, with the word Shabbat; only the cell leaves it out.");
         // The fill of a cell: lighter for a Shabbat, rose for a festival (also one on a Shabbat), darker for a lesser fast; the fasts of the
         // destruction (10 Tevet, 17 Tammuz, Tisha B'Av) have the black frame of the Nine Days instead, and no fill of their own.
@@ -839,6 +838,9 @@ internal static class CalendarWindowChecks
               calendarCode.Contains("!near.Contains(pair.Key)") && calendarCode.Contains("spare.Count > 0 ? spare.Pop() : NewMonthList()") &&
               calendarCode.Contains("DispatcherPriority.ApplicationIdle") && calendarCode.Contains("() => window.MakeAround(),") && calendarCode.Contains("settingsVersion++;"),
             "A year of months around the one shown is ready before an arrow is clicked.");
+        // The details ask the cell for the whole names of a Shabbat.
+        Check(calendarCode.Contains("Settings.Instance.HiddenYahrzeits, Text, place, fullNames: true);"),
+            "The window of the details asks for the whole names of the special Shabbatot.");
         // It is made in steps queued at the lowest priority (a click between them is served at once and takes what is made), laid out
         // at the size of the work area (its width is NaN before: Measure refuses it), shown at a place far off the screen without
         // the focus, and made only for its two next months until it is brought on; a click moves it, and the log tells how long that took.
