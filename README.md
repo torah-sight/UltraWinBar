@@ -1,63 +1,61 @@
 UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the upstream project.
 
-![UltraWinBar screenshot](UltraWinBar/Assets/Resources/Brand/ultrawinbar-preview.png)
-
 # UltraWinBar
 
 [Changelog](UltraWinBar/Support/docs/CHANGELOG.md)
 
 [Source tree and build instructions](UltraWinBar/Support/docs/STRUCTURE.md)
 
+[Jewish calendar: how it works and where the data comes from](UltraWinBar/Support/docs/clock-calendar.md)
+
+[Modern Glass theme](UltraWinBar/Support/docs/modern-theme.md)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
-Pining for simpler times? UltraWinBar teleports you back in time by replacing your modern Windows taskbar with the classic Windows 95, 98, Me, 2000, XP, or Vista style.
+UltraWinBar replaces the Windows taskbar with panels that you can put on any side of the screen, in the Modern Glass look: slate surfaces tinted with an accent color, translucent glass layers, and the desktop blurred behind the panels and the windows. The clock carries a Jewish calendar: the Hebrew date, a month grid, and for every day the times of the day (zmanim), the readings, the Daf Yomi and the yahrzeits.
 
 UltraWinBar is based on the [ManagedShell](https://github.com/cairoshell/ManagedShell) library for great compatibility and performance.
 
 ## Requirements
 - Windows 7 SP1, Windows 8.1, Windows 10, or Windows 11
   - Fresh installs of Windows 7 may require additional Windows updates.
+  - The blur behind the panels and the windows is drawn by Windows; it can be turned off in the settings, and where it is not available the surfaces are opaque.
 - Microsoft .NET Desktop Runtime - When using the UltraWinBar installer, this is automatically downloaded and installed if necessary. If you're using the portable version, you will be prompted to download on first launch.
 
 ## Features
-- Replaces default Windows taskbar with classic layout
-- Native notification area with balloon notification support
+- Replaces the default Windows taskbar with one or several panels, on any side of the screen (even on Windows 11)
+- Native notification area with balloon notification support, collapsible, with drag reordering
 - Native task list with UWP app support and drag reordering
 - Quick launch toolbar
 - Start button opens modern start menu
-- Ability to show or hide the clock
-- Ability to auto-hide the taskbar
-- Locked and unlocked taskbar appearances
-- Display taskbar on any side of the screen (even on Windows 11)
-- Resizable taskbar with support for multiple rows
-- Option to display the taskbar, notification area, and clock on multiple monitors
-- Ability to show Vista-style window thumbnails
-- Customizable XP-style collapsible notification area with drag reordering
+- Resizable panels with support for multiple rows; locked and unlocked appearances
+- Ability to auto-hide the panels
+- Option to display the panels, notification area, and clock on multiple monitors
+- Window thumbnails
 - Input language and keyboard layout switcher
-- Custom theme support
+- A clock with up to three time zones, each with a name of its own, and an optional Hebrew date
+- The Jewish calendar, opened from the Hebrew date (see below)
+- Pinned applications per panel and per virtual desktop (see below)
+- Modern Glass themes with a choice of accent color, and custom theme support
+- 46 languages
 
-## Included themes
-- System (Classic, XP, and Vista)
-- Watercolor
-- Windows 95-98
-- Windows Me
-- Windows 2000
-- Windows XP:
-  - Classic
-  - Blue
-  - Olive Green
-  - Silver
-  - Royale
-  - Royale Noir
-  - Embedded Style
-  - Zune Style
-- Windows Longhorn Aero
-- Windows Vista:
-  - Aero
-  - Basic
-  - Classic
+## Themes
+- Modern Glass Light - the default: slate surfaces with the blur, dark text
+- Modern Glass - the dark variant
 
-Additional themes can be installed through Properties > Advanced.
+The accent is one of six colors (cyan, violet, fuchsia, emerald, amber, rose), chosen in Properties under the theme and applied at once; it colors the whole look. The blur behind the panels and the windows can be turned off in Properties. The look is made for speed: plain brushes only, with no effects, gradients or animations. The classic themes of earlier versions (Windows 9x, 2000, Me, XP, Vista and the rest) are gone.
+
+Additional themes can be installed as custom themes (see below).
+
+## Jewish calendar
+Turn on the Hebrew date next to the clock in Properties (Notification area), and choose its place (a city of the world, or coordinates) and time zone. A click on the Hebrew date opens the calendar; it opens at once, and a second click closes it.
+
+- **The month**: a grid of civil months or of Hebrew ones (the days then run from right to left), with the festivals, fasts, Rosh Chodesh, the Shabbatot with names of their own, the weekly portions, the Omer, Hanukkah, the new and full moons and the eclipses, and the yahrzeits marked in each day's cell. Bein HaMetzarim and the fasts of the destruction have frames of their own.
+- **The chosen day**: the times of the day at the place (from Alot HaShachar to Chatzot HaLayla, with the candles, the havdalah and the beginning and end of the fasts, and a "Now" line for today), the maftir and the haftarah, the Hallel, the Daf Yomi, the counting of the Omer, the changes between the summer and the winter prayers, the molad and the yahrzeits of 365 figures, chosen in the calendar's settings. The names of a yahrzeit and the Daf Yomi line can be copied or looked up with one button.
+- **Places and time zones**: the clock has the computer's time zone and two more, and the calendar goes by the one it is told to, with that zone's own place; the Hebrew day turns at the sunset of the place. Festivals and readings follow the Land of Israel or the diaspora by the place's country.
+- **Languages**: every label of the calendar is in all 46 languages; the names of the Shabbatot, the fasts, the books of the haftarot and the tractates are in English, Russian and Hebrew.
+
+The times are computed by the program from the sun's coordinates, by the commonly kept opinions. More in [the calendar's notes](UltraWinBar/Support/docs/clock-calendar.md).
 
 ## Supported languages
 - Arabic (العربية)
@@ -108,11 +106,11 @@ Additional themes can be installed through Properties > Advanced.
 - Welsh (Cymraeg)
 
 ## Custom languages and themes
-UltraWinBar supports custom languages and themes. You may install community-made theme files that you have downloaded in UltraWinBar Properties > Advanced.
+UltraWinBar supports custom languages and themes.
 
-You may manually install custom languages or themes by creating a `Languages` or a `Themes` directory in `%localappdata%\UltraWinBar`, and placing valid `.xaml` language or theme files there.
+You may install custom languages or themes by creating a `Languages` or a `Themes` directory in `%localappdata%\UltraWinBar`, and placing valid `.xaml` language or theme files there. In Properties, the Advanced tab has a link that opens the custom themes folder.
 
-Themes use the XAML `ResourceDictionary` format. When creating a new theme, [view the included example themes](https://github.com/torah-sight/UltraWinBar/tree/master/UltraWinBar/Assets/Themes) to get started.
+Themes use the XAML `ResourceDictionary` format. When creating a new theme, [view the included Modern Glass themes](https://github.com/torah-sight/UltraWinBar/tree/master/UltraWinBar/Assets/Themes) to get started, and [the notes on the Modern Glass theme](UltraWinBar/Support/docs/modern-theme.md).
 
 ## Per-panel pinned applications and virtual desktops
 
