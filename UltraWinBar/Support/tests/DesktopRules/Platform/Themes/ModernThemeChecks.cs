@@ -179,13 +179,13 @@ internal static class ModernThemeChecks
         }
 
         var settings = new Settings();
-        if (settings.Theme != ModernTheme.LightThemeName || settings.AccentColor != "cyan")
-            throw new Exception("A new installation does not start with Modern Glass Light in cyan.");
+        if (settings.Theme != ModernTheme.LightThemeName || settings.AccentColor != "rose")
+            throw new Exception("A new installation does not start with Modern Glass Light in rose.");
         settings.AccentColor = "not-a-color";
-        if (settings.AccentColor != "cyan") throw new Exception("An unknown accent in the settings file is not turned into cyan.");
-        settings.AccentColor = "rose";
-        if (settings.AccentColor != "rose") throw new Exception("A known accent was not kept.");
-        Console.WriteLine("PASS: the six accents are the Tailwind colors, readable under dark text; Modern Glass Light in cyan is the default and a wrong accent falls back to cyan.");
+        if (settings.AccentColor != "rose") throw new Exception("An unknown accent in the settings file is not turned into rose.");
+        settings.AccentColor = "cyan";
+        if (settings.AccentColor != "cyan") throw new Exception("A known accent was not kept.");
+        Console.WriteLine("PASS: the six accents are the Tailwind colors, readable under dark text; Modern Glass Light in rose is the default and a wrong accent falls back to rose.");
     }
 
     // Inside the application of ThemeChecks, with the Modern Glass dictionary loaded.

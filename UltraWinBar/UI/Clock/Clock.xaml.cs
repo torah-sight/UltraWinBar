@@ -379,6 +379,9 @@ namespace UltraWinBar.Controls
         // On a vertical panel the zone's name goes under the time: one long line would shrink the whole clock.
         private string NameSeparator => ClockZones.NameSeparator(Window.GetWindow(this) is Taskbar { Orientation: Orientation.Vertical });
 
+        // A word of the language of the program (its numbered day, its Shabbat); null before the language is read.
+        private static string Words(string key) => System.Windows.Application.Current?.TryFindResource(key) as string;
+
         private void UpdateClockText()
         {
             DateTime utc = _utcNow == default ? DateTime.UtcNow : _utcNow;
@@ -393,7 +396,7 @@ namespace UltraWinBar.Controls
                 // With a place chosen the Hebrew day turns at its sunset: until midnight the day is the next one,
                 // with the day that is still on in brackets.
                 HebrewDayNow hebrewDay = HebrewDayClock.Now(utc, ClockZones.CalendarPlace());
-                string weekday = HebrewClockFormatter.DayName(hebrewDay.Day.DayOfWeek, hebrewDay.Civil?.DayOfWeek);
+                string weekday = HebrewClockFormatter.LocalizedDayName(hebrewDay.Day.DayOfWeek, hebrewDay.Civil?.DayOfWeek, Words("calendar_weekday"), Words("calendar_shabbat"));
                 if (WeekdayText != weekday) WeekdayText = weekday;
                 string hebrewDateText = HebrewClockFormatter.FormatDate(hebrewDay.Day, Settings.Instance.Language, null, hebrewDay.Civil);
                 if (HebrewDateText != hebrewDateText) HebrewDateText = hebrewDateText;
@@ -413,7 +416,7 @@ namespace UltraWinBar.Controls
             }
             else
             {
-                string weekdayText = HebrewClockFormatter.DayName(value.DayOfWeek);
+                string weekdayText = HebrewClockFormatter.LocalizedDayName(value.DayOfWeek, null, Words("calendar_weekday"), Words("calendar_shabbat"));
                 if (WeekdayText != weekdayText) WeekdayText = weekdayText;
             }
         }

@@ -22,8 +22,7 @@ namespace UltraWinBar.Utilities
         }
         public static IReadOnlyList<string> SupportedLanguages => locales.Select(locale => locale.Language).ToArray();
 
-        public static string DayName(DayOfWeek day) => day == DayOfWeek.Saturday
-            ? "Shabbat" : "Day-" + ((int)day + 1).ToString(CultureInfo.InvariantCulture);
+        public static string DayName(DayOfWeek day) => LocalizedDayName(day, null, "Day {0}", "Shabbat");
 
         private static CalendarLocale Resolve(string language, CultureInfo systemCulture)
         {
@@ -54,11 +53,21 @@ namespace UltraWinBar.Utilities
         /// The weekday label of the Hebrew day that begins at sunset: the new day and, in brackets, the weekday of the
         /// civil day that is still on until midnight ("Day-2[1]", "Shabbat[6]", "Day-1[Shabbat]").
         /// </summary>
-        public static string DayName(DayOfWeek day, DayOfWeek? civilDay)
+        public static string DayName(DayOfWeek day, DayOfWeek? civilDay) => LocalizedDayName(day, civilDay, "Day {0}", "Shabbat");
+
+        /// <summary>
+        /// The same in the language of the program: dayPattern is its words for a numbered day ("День {0}"), whose spaces become
+        /// hyphens ("День-2[1]"), and shabbat is its name for the Shabbat ("Шаббат"). A pattern without {0} is not used.
+        /// </summary>
+        public static string LocalizedDayName(DayOfWeek day, DayOfWeek? civilDay, string dayPattern, string shabbat)
         {
-            if (civilDay == null) return DayName(day);
-            string civil = civilDay.Value == DayOfWeek.Saturday ? "Shabbat" : ((int)civilDay.Value + 1).ToString(CultureInfo.InvariantCulture);
-            return DayName(day) + "[" + civil + "]";
+            if (string.IsNullOrWhiteSpace(dayPattern) || !dayPattern.Contains("{0}")) dayPattern = "Day {0}";
+            if (string.IsNullOrWhiteSpace(shabbat)) shabbat = "Shabbat";
+            string Name(DayOfWeek value) => value == DayOfWeek.Saturday
+                ? shabbat : string.Format(CultureInfo.InvariantCulture, dayPattern, (int)value + 1).Replace(' ', '-');
+            if (civilDay == null) return Name(day);
+            string civil = civilDay.Value == DayOfWeek.Saturday ? shabbat : ((int)civilDay.Value + 1).ToString(CultureInfo.InvariantCulture);
+            return Name(day) + "[" + civil + "]";
         }
 
         /// <summary>The month and the day of the Hebrew date for a cell of the calendar: "Kislev, 13".</summary>

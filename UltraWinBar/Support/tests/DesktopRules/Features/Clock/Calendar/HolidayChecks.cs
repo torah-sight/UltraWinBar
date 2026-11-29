@@ -485,7 +485,7 @@ internal static class HolidayChecks
         if (missing.Length != 0) throw new Exception("Never comes up in ten years: " + string.Join(", ", missing));
 
         if (new JewishDay("RoshChodesh", DayKind.RoshChodesh, 1, 1, 3, false).Name("English") != "Rosh Chodesh Kislev" ||
-            new JewishDay("RoshChodesh", DayKind.RoshChodesh, 1, 1, 3, false).Name("русский") != "Рош ходеш кислев" ||
+            new JewishDay("RoshChodesh", DayKind.RoshChodesh, 1, 1, 3, false).Name("русский") != "Рош ходеш Кислев" ||
             new JewishDay("RoshChodesh", DayKind.RoshChodesh, 1, 2, 7, true).Name("עברית") != "ראש חודש אדר ב׳" ||
             new JewishDay("RoshChodesh", DayKind.RoshChodesh, 1, 2, 7, false).Name("English") != "Rosh Chodesh Adar" ||
             new JewishDay("Purim", DayKind.Minor, 1, 1).Name("русский") != "Пурим")
@@ -603,7 +603,7 @@ internal static class HolidayChecks
         }
         var tevet = Molads.Next(new DateTime(2026, 11, 22));
         if (tevet.MonthName("English") != "Tevet" || Molads.Next(new DateTime(2027, 2, 20)).MonthName("English") != "Adar II" || Molads.Next(new DateTime(2027, 2, 20)).MonthName("עברית") != "אדר ב׳" ||
-            Molads.Next(new DateTime(2026, 3, 5)).MonthName("русский") != "нисан")
+            Molads.Next(new DateTime(2026, 3, 5)).MonthName("русский") != "Нисан")
             throw new Exception("The month of the molad is named wrong.");
         Console.WriteLine("PASS: the molad of the next month is found from any date, across the turn of the year and in a leap year.");
 

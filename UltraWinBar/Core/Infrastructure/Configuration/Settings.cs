@@ -113,11 +113,11 @@ namespace UltraWinBar.Utilities
         }
 
         // The neon accent of the Modern Glass theme: one of ModernTheme.Accents.
-        private string _accentColor = "cyan";
+        private string _accentColor = "rose";
         public string AccentColor
         {
             get => _accentColor;
-            set => Set(ref _accentColor, ModernTheme.IsAccent(value) ? value : "cyan");
+            set => Set(ref _accentColor, ModernTheme.IsAccent(value) ? value : "rose");
         }
 
         private bool _showInputLanguage = true;

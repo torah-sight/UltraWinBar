@@ -36,6 +36,7 @@ Step("LayoutChecks", () => LayoutChecks.Run(args, repositoryRoot));
 Step("EnvironmentChecks", () => EnvironmentChecks.Run(args, repositoryRoot));
 Step("AssignmentChecks", () => AssignmentChecks.Run(args, repositoryRoot));
 Step("ClockChecks", () => ClockChecks.Run(args, repositoryRoot));
+Step("ClockLanguageChecks", () => ClockLanguageChecks.Run(args, repositoryRoot));
 Step("CoordinateChecks", () => CoordinateChecks.Run(args, repositoryRoot));
 Step("PlaceChecks", () => PlaceChecks.Run(args, repositoryRoot));
 Step("CalendarChecks", () => CalendarChecks.Run(args, repositoryRoot));

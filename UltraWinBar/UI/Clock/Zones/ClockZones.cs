@@ -24,11 +24,12 @@ namespace UltraWinBar.Utilities
             : zone == Second ? Settings.Instance.ShowSecondZoneName : Settings.Instance.ShowThirdZoneName;
 
         /// <summary>
-        /// The name shown for the zone: the one given to it in the settings ("Heart"), else the place it is named after
-        /// ("Jerusalem"); the computer's own zone as Windows names it.
+        /// The name shown for the zone: the one given to it in the settings ("Heart"), else the place it is named after in the
+        /// language of the program ("Иерусалим", else "Jerusalem"); the computer's own zone as Windows names it.
         /// </summary>
         public static string NameOf(int zone) => DisplayName(LabelOf(zone),
-            zone == Main && IdOf(Main) == "" ? ZoneClock.LocalName() : ZoneClock.ShortName(IdOf(zone)));
+            zone == Main && IdOf(Main) == "" ? ZoneClock.LocalName()
+                : ZoneNames.Of(IdOf(zone), Settings.Instance.Language) ?? ZoneClock.ShortName(IdOf(zone)));
 
         /// <summary>The name given to the zone in the settings; empty for none.</summary>
         public static string LabelOf(int zone) => zone == Second ? Settings.Instance.SecondZoneLabel

@@ -360,7 +360,7 @@ internal static class ZmanimChecks
         var calendar = new System.Globalization.HebrewCalendar();
         string previous = calendar.GetDayOfMonth(new DateTime(2016, 11, 30)).ToString("00");
         if (HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "English", null, new DateTime(2016, 11, 30)) != $"01[{previous}] Kislev 5777" ||
-            HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "русский", null, new DateTime(2016, 11, 30)) != $"01[{previous}] кислев 5777" ||
+            HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "русский", null, new DateTime(2016, 11, 30)) != $"01[{previous}] Кислев 5777" ||
             HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 2), "English", null, new DateTime(2016, 12, 1)) != "02[01] Kislev 5777" ||
             HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 2), "English") != "02 Kislev 5777" ||
             HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 2), "English", null, null) != "02 Kislev 5777")

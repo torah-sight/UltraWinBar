@@ -30,7 +30,7 @@ Speed comes first, so the theme is made of plain brushes:
 
 ## The accent colors
 
-`Settings.AccentColor` is one of `cyan` (default), `violet`, `fuchsia`, `emerald`, `amber`, `rose`: the 400 and 500 shades of those Tailwind colors. The theme's dictionary holds the cyan brushes as defaults; `ModernTheme.Apply` (run when the theme is read and when the accent or the blur setting changes, before the flat panel brushes of `FlatTheme.Apply`, which derive from the surfaces it sets; `ModernTheme.ApplyPanel` after them) puts the chosen accent and the tinted surfaces over them at the application level, and takes them away when another theme is chosen. The row to choose it is in the settings under the theme, shown only for this theme. No restart is needed.
+`Settings.AccentColor` is one of `cyan`, `violet`, `fuchsia`, `emerald`, `amber`, `rose` (default): the 400 and 500 shades of those Tailwind colors. The theme's dictionary holds the cyan brushes as defaults; `ModernTheme.Apply` (run when the theme is read and when the accent or the blur setting changes, before the flat panel brushes of `FlatTheme.Apply`, which derive from the surfaces it sets; `ModernTheme.ApplyPanel` after them) puts the chosen accent and the tinted surfaces over them at the application level, and takes them away when another theme is chosen. The row to choose it is in the settings under the theme, shown only for this theme. No restart is needed.
 
 ## Where it lives
 

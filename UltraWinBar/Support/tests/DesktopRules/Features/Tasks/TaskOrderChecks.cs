@@ -111,7 +111,7 @@ internal static class TaskOrderChecks
         if (HebrewClockFormatter.FormatDate(DateTime.MinValue) != "" || defaults["ShowHebrewDate"].GetValue<bool>())
             throw new Exception("Hebrew clock boundary/default mismatch.");
         Console.WriteLine("PASS: Hebrew dates, ordinary/leap Adar, new year, weekday labels, and disabled default.");
-        if (HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "русский") != "01 кислев 5777" ||
+        if (HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "русский") != "01 Кислев 5777" ||
             HebrewClockFormatter.FormatDate(new DateTime(2016, 12, 1), "עברית") != "01 כסלו 5777")
             throw new Exception("Localized Hebrew month mismatch.");
         var hebrewCalendar = new System.Globalization.HebrewCalendar();

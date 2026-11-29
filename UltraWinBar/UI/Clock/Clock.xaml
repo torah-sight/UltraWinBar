@@ -16,15 +16,15 @@
         <!-- The clock's own time and, under it, the times in the second and the third time zone (those chosen). -->
         <ControlTemplate x:Key="TwoZoneClockTemplate" TargetType="UserControl">
             <StackPanel Orientation="Vertical">
-                <Border Style="{DynamicResource ClockZoneFrame}">
+                <ContentControl Style="{DynamicResource ClockZoneFrame}">
                     <TextBlock Style="{DynamicResource Clock}" Text="{Binding TimeText}" />
-                </Border>
-                <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
+                </ContentControl>
+                <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
                     <TextBlock Style="{DynamicResource Clock}" Text="{Binding SecondTimeText}" />
-                </Border>
-                <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
+                </ContentControl>
+                <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
                     <TextBlock Style="{DynamicResource Clock}" Text="{Binding ThirdTimeText}" />
-                </Border>
+                </ContentControl>
             </StackPanel>
         </ControlTemplate>
         <ControlTemplate x:Key="HebrewClockTemplate" TargetType="UserControl">
@@ -36,19 +36,19 @@
                         <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0">
-                        <Border Style="{DynamicResource ClockZoneFrame}">
+                        <ContentControl Style="{DynamicResource ClockZoneFrame}">
                             <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
                                    Text="{Binding TimeText}" />
-                        </Border>
+                        </ContentControl>
                         <!-- The times in the second and the third time zone, when chosen. -->
-                        <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
+                        <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
                             <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
                                    Text="{Binding SecondTimeText}" />
-                        </Border>
-                        <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
+                        </ContentControl>
+                        <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
                             <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
                                    Text="{Binding ThirdTimeText}" />
-                        </Border>
+                        </ContentControl>
                     </StackPanel>
                     <!-- The weekday, after a candle when the Hebrew day has a yahrzeit, during the Omer the tree of the sefirot with its day, during Hanukkah a hanukkiah with the candles of the evening. -->
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="1" Margin="4,0">
@@ -96,19 +96,19 @@
         <ControlTemplate x:Key="HebrewClockVerticalTemplate" TargetType="UserControl">
             <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
                 <StackPanel>
-                    <Border Style="{DynamicResource ClockZoneFrame}">
+                    <ContentControl Style="{DynamicResource ClockZoneFrame}">
                         <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding TimeText}" />
-                    </Border>
-                    <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
+                    </ContentControl>
+                    <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
                         <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding SecondTimeText}" />
-                    </Border>
-                    <Border Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
+                    </ContentControl>
+                    <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
                         <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding ThirdTimeText}" />
-                    </Border>
+                    </ContentControl>
                     <!-- The whole Hebrew block (weekday and date, with its frame) opens the calendar: the hand and the
                          running lights cover all of it. -->
                     <Grid x:Name="HebrewDateHost" Background="Transparent" Cursor="Hand">
-                        <Border Style="{DynamicResource ClockZoneFrame}">
+                        <ContentControl Style="{DynamicResource ClockZoneFrame}">
                             <StackPanel>
                                 <!-- The weekday, after a candle when the Hebrew day has a yahrzeit, during the Omer the tree of the sefirot with its day, during Hanukkah a hanukkiah with the candles of the evening. -->
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="4,0">
@@ -132,13 +132,13 @@
                                 <TextBlock x:Name="HebrewDate" Style="{DynamicResource Clock}" Margin="4,0"
                                            FlowDirection="LeftToRight" Text="{Binding HebrewDateText}" />
                             </StackPanel>
-                        </Border>
+                        </ContentControl>
                         <local:MarqueeFrame x:Name="HebrewDateLights" IsHitTestVisible="False"
                                             Foreground="{Binding Foreground, ElementName=HebrewDate}" />
                     </Grid>
-                    <Border Style="{DynamicResource ClockZoneFrame}">
+                    <ContentControl Style="{DynamicResource ClockZoneFrame}">
                         <TextBlock x:Name="OrdinaryDate" Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding OrdinaryDateText}" />
-                    </Border>
+                    </ContentControl>
                 </StackPanel>
             </Viewbox>
             <ControlTemplate.Triggers>
