@@ -1,4 +1,4 @@
-/* Palette: raw colors, outside @theme so Tailwind makes no utilities of them. Slate, cyan and the accents follow Tailwind CSS (MIT). */
+/* Palette: raw colors, outside @theme so Tailwind makes no utilities of them. Slate, zinc and the accents follow Tailwind CSS (MIT). */
 :root {
   --palette-white: #ffffff;
   --palette-white-a72: rgb(255 255 255 / 0.72);
@@ -27,6 +27,32 @@
   --palette-amber-600: #d97706;
   --palette-amber-700: #b45309;
   --palette-amber-800: #92400e;
+  --palette-sky-600: #0284c7;
+  --palette-sky-700: #0369a1;
+  --palette-sky-800: #075985;
+  --palette-blue-600: #2563eb;
+  --palette-blue-700: #1d4ed8;
+  --palette-blue-800: #1e40af;
+  --palette-purple-600: #9333ea;
+  --palette-purple-700: #7e22ce;
+  --palette-purple-800: #6b21a8;
+  --palette-red-600: #dc2626;
+  --palette-red-700: #b91c1c;
+  --palette-red-800: #991b1b;
+  --palette-orange-600: #ea580c;
+  --palette-orange-700: #c2410c;
+  --palette-orange-800: #9a3412;
+  --palette-yellow-600: #ca8a04;
+  --palette-yellow-700: #a16207;
+  --palette-yellow-800: #854d0e;
+  --palette-lime-600: #65a30d;
+  --palette-lime-700: #4d7c0f;
+  --palette-lime-800: #3f6212;
+  --palette-zinc-300: #d4d4d8;
+  --palette-zinc-400: #a1a1aa;
+  --palette-zinc-500: #71717a;
+  --palette-zinc-600: #52525b;
+  --palette-zinc-700: #3f3f46;
   --palette-rose-100: #ffe4e6;
   --palette-rose-200: #fecdd3;
   --palette-rose-300: #fda4af;

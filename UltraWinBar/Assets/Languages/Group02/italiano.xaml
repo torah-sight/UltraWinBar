@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Il colore neon del tema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Ciano</s:String>
+        <s:String>Celeste</s:String>
+        <s:String>Blu</s:String>
         <s:String>Violetto</s:String>
+        <s:String>Porpora</s:String>
         <s:String>Fucsia</s:String>
-        <s:String>Smeraldo</s:String>
-        <s:String>Ambra</s:String>
         <s:String>Rosa</s:String>
+        <s:String>Rosso</s:String>
+        <s:String>Arancione</s:String>
+        <s:String>Ambra</s:String>
+        <s:String>Giallo</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Smeraldo</s:String>
+        <s:String>Argento scuro</s:String>
+        <s:String>Argento</s:String>
+        <s:String>Argento chiaro</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Posizione:</s:String>
     <s:String x:Key="location_tip">Modifica la posizione della barra delle applicazioni.</s:String>

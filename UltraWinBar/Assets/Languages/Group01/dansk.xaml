@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Accentfarven i Modern Glass-temaet.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Himmelblå</s:String>
+        <s:String>Blå</s:String>
         <s:String>Violet</s:String>
+        <s:String>Lilla</s:String>
         <s:String>Fuchsia</s:String>
-        <s:String>Smaragd</s:String>
-        <s:String>Rav</s:String>
         <s:String>Rose</s:String>
+        <s:String>Rød</s:String>
+        <s:String>Orange</s:String>
+        <s:String>Rav</s:String>
+        <s:String>Gul</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Smaragd</s:String>
+        <s:String>Mørkt sølv</s:String>
+        <s:String>Sølv</s:String>
+        <s:String>Lyst sølv</s:String>
     </x:Array>
     <s:String x:Key="location_text">Placering:</s:String>
     <s:String x:Key="location_tip">Ændre placeringen af proceslinjen på skærmen.</s:String>

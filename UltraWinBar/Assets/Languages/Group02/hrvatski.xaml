@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Neonska boja teme Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cijan</s:String>
+        <s:String>Nebesko plava</s:String>
+        <s:String>Plava</s:String>
         <s:String>Ljubičasta</s:String>
+        <s:String>Purpurna</s:String>
         <s:String>Fuksija</s:String>
-        <s:String>Smaragdna</s:String>
-        <s:String>Jantarna</s:String>
         <s:String>Ružičasta</s:String>
+        <s:String>Crvena</s:String>
+        <s:String>Narančasta</s:String>
+        <s:String>Jantarna</s:String>
+        <s:String>Žuta</s:String>
+        <s:String>Limeta</s:String>
+        <s:String>Smaragdna</s:String>
+        <s:String>Tamna srebrna</s:String>
+        <s:String>Srebrna</s:String>
+        <s:String>Svijetla srebrna</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Položaj:</s:String>
     <s:String x:Key="location_tip">Promijenite položaj programske trake.</s:String>

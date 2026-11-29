@@ -17,12 +17,22 @@
     <s:String x:Key="accent_tip">Culoarea neon a temei Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
             <s:String>Turcoaz</s:String>
+            <s:String>Azuriu</s:String>
+            <s:String>Albastru</s:String>
             <s:String>Violet</s:String>
+            <s:String>Purpuriu</s:String>
             <s:String>Fucsia</s:String>
-            <s:String>Smarald</s:String>
-            <s:String>Chihlimbar</s:String>
             <s:String>Trandafiriu</s:String>
-        </x:Array>
+            <s:String>Roșu</s:String>
+            <s:String>Portocaliu</s:String>
+            <s:String>Chihlimbar</s:String>
+            <s:String>Galben</s:String>
+            <s:String>Verde lime</s:String>
+            <s:String>Smarald</s:String>
+            <s:String>Argintiu închis</s:String>
+            <s:String>Argintiu</s:String>
+            <s:String>Argintiu deschis</s:String>
+    </x:Array>
     <s:String x:Key="location_text">_Poziție:</s:String>
     <s:String x:Key="location_tip">Schimbați poziția barei de activități de pe ecran.</s:String>
     <x:Array x:Key="location_values" Type="s:String">

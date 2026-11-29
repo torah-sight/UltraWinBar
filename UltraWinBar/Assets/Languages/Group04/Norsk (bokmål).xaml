@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Neonfargen i Modern Glass-temaet.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Turkis</s:String>
+        <s:String>Himmelblå</s:String>
+        <s:String>Blå</s:String>
         <s:String>Fiolett</s:String>
+        <s:String>Lilla</s:String>
         <s:String>Fuksia</s:String>
-        <s:String>Smaragd</s:String>
-        <s:String>Rav</s:String>
         <s:String>Rose</s:String>
+        <s:String>Rød</s:String>
+        <s:String>Oransje</s:String>
+        <s:String>Rav</s:String>
+        <s:String>Gul</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Smaragd</s:String>
+        <s:String>Mørk sølv</s:String>
+        <s:String>Sølv</s:String>
+        <s:String>Lys sølv</s:String>
     </x:Array>
     <s:String x:Key="location_text">Plass_ering:</s:String>
     <s:String x:Key="location_tip">Endre plasseringen av oppgavelinjen på skjermen.</s:String>

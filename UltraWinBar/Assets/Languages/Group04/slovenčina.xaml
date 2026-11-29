@@ -18,12 +18,22 @@
     <s:String x:Key="accent_tip">Neónová farba motívu Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
             <s:String>Azúrová</s:String>
+            <s:String>Nebeská</s:String>
+            <s:String>Modrá</s:String>
             <s:String>Fialová</s:String>
+            <s:String>Purpurová</s:String>
             <s:String>Fuksiová</s:String>
-            <s:String>Smaragdová</s:String>
-            <s:String>Jantárová</s:String>
             <s:String>Ružová</s:String>
-        </x:Array>
+            <s:String>Červená</s:String>
+            <s:String>Oranžová</s:String>
+            <s:String>Jantárová</s:String>
+            <s:String>Žltá</s:String>
+            <s:String>Limetková</s:String>
+            <s:String>Smaragdová</s:String>
+            <s:String>Tmavostrieborná</s:String>
+            <s:String>Strieborná</s:String>
+            <s:String>Svetlostrieborná</s:String>
+    </x:Array>
     <s:String x:Key="location_text">_Umiestnenie:</s:String>
     <s:String x:Key="location_tip">Zmeniť umiestnenie panelu úloh na obrazovke.</s:String>
     <x:Array x:Key="location_values" Type="s:String">

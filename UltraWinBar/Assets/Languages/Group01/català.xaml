@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">El color neó del tema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cian</s:String>
+        <s:String>Blau cel</s:String>
+        <s:String>Blau</s:String>
         <s:String>Violeta</s:String>
+        <s:String>Porpra</s:String>
         <s:String>Fúcsia</s:String>
-        <s:String>Maragda</s:String>
-        <s:String>Ambre</s:String>
         <s:String>Rosa</s:String>
+        <s:String>Vermell</s:String>
+        <s:String>Taronja</s:String>
+        <s:String>Ambre</s:String>
+        <s:String>Groc</s:String>
+        <s:String>Llima</s:String>
+        <s:String>Maragda</s:String>
+        <s:String>Plata fosca</s:String>
+        <s:String>Plata</s:String>
+        <s:String>Plata brillant</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Ubicació:</s:String>
     <s:String x:Key="location_tip">Canvieu la ubicació de la barra de tasques a la pantalla.</s:String>

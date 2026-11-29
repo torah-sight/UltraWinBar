@@ -19,11 +19,21 @@
 <s:String x:Key="accent_tip">Il-kulur neon tat-tema Modern Glass.</s:String>
 <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Ċjan</s:String>
+        <s:String>Blu tas-sema</s:String>
+        <s:String>Blu</s:String>
         <s:String>Vjola</s:String>
+        <s:String>Porpora</s:String>
         <s:String>Fuksja</s:String>
-        <s:String>Żmerald</s:String>
-        <s:String>Ambra</s:String>
         <s:String>Roża</s:String>
+        <s:String>Aħmar</s:String>
+        <s:String>Oranġjo</s:String>
+        <s:String>Ambra</s:String>
+        <s:String>Isfar</s:String>
+        <s:String>Aħdar lajm</s:String>
+        <s:String>Żmerald</s:String>
+        <s:String>Fidda skura</s:String>
+        <s:String>Fidda</s:String>
+        <s:String>Fidda ċara</s:String>
     </x:Array>
     <s:String x:Key="location_text">Post:</s:String>
     <s:String x:Key="location_tip">Biddel il-pożizzjoni tal-bar tal-kompiti fuq l-iskrin.</s:String>

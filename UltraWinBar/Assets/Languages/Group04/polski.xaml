@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Neonowy kolor motywu Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyjan</s:String>
+        <s:String>Błękitny</s:String>
+        <s:String>Niebieski</s:String>
         <s:String>Fioletowy</s:String>
+        <s:String>Purpurowy</s:String>
         <s:String>Fuksja</s:String>
-        <s:String>Szmaragdowy</s:String>
-        <s:String>Bursztynowy</s:String>
         <s:String>Różany</s:String>
+        <s:String>Czerwony</s:String>
+        <s:String>Pomarańczowy</s:String>
+        <s:String>Bursztynowy</s:String>
+        <s:String>Żółty</s:String>
+        <s:String>Limonkowy</s:String>
+        <s:String>Szmaragdowy</s:String>
+        <s:String>Ciemnosrebrny</s:String>
+        <s:String>Srebrny</s:String>
+        <s:String>Jasnosrebrny</s:String>
     </x:Array>
     <s:String x:Key="location_text">Lokalizacja:</s:String>
     <s:String x:Key="location_tip">Zmień umiejscowienie paska zadań na ekranie.</s:String>

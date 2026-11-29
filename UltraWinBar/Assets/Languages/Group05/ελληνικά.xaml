@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Το νέον χρώμα του θέματος Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Κυανό</s:String>
+        <s:String>Ουρανί</s:String>
+        <s:String>Μπλε</s:String>
         <s:String>Ιώδες</s:String>
+        <s:String>Πορφυρό</s:String>
         <s:String>Φούξια</s:String>
-        <s:String>Σμαραγδί</s:String>
-        <s:String>Κεχριμπαρί</s:String>
         <s:String>Ροζ</s:String>
+        <s:String>Κόκκινο</s:String>
+        <s:String>Πορτοκαλί</s:String>
+        <s:String>Κεχριμπαρί</s:String>
+        <s:String>Κίτρινο</s:String>
+        <s:String>Λάιμ</s:String>
+        <s:String>Σμαραγδί</s:String>
+        <s:String>Σκούρο ασημί</s:String>
+        <s:String>Ασημί</s:String>
+        <s:String>Ανοιχτό ασημί</s:String>
     </x:Array>
     <s:String x:Key="location_text">Τοποθ_εσία:</s:String>
     <s:String x:Key="location_tip">Αλλάξτε την τοποθεσία της γραμμής εργασιών στην οθόνη.</s:String>

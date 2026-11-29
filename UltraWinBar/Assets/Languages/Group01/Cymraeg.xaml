@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Lliw neon y thema Gwydr Modern.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Glas awyr</s:String>
+        <s:String>Glas</s:String>
         <s:String>Fioled</s:String>
+        <s:String>Porffor</s:String>
         <s:String>Ffiwsia</s:String>
-        <s:String>Emrallt</s:String>
-        <s:String>Ambr</s:String>
         <s:String>Rhosyn</s:String>
+        <s:String>Coch</s:String>
+        <s:String>Oren</s:String>
+        <s:String>Ambr</s:String>
+        <s:String>Melyn</s:String>
+        <s:String>Leim</s:String>
+        <s:String>Emrallt</s:String>
+        <s:String>Arian tywyll</s:String>
+        <s:String>Arian</s:String>
+        <s:String>Arian llachar</s:String>
     </x:Array>
     <s:String x:Key="location_text">Lleoliad:</s:String>
     <s:String x:Key="location_tip">Newid lleoliad y bar tasgau ar y sgrîn.</s:String>

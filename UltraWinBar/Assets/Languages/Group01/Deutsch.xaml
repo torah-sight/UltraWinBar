@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Die Neonfarbe des Modern Glass-Themas.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Himmelblau</s:String>
+        <s:String>Blau</s:String>
         <s:String>Violett</s:String>
+        <s:String>Lila</s:String>
         <s:String>Fuchsie</s:String>
-        <s:String>Smaragd</s:String>
-        <s:String>Bernstein</s:String>
         <s:String>Rose</s:String>
+        <s:String>Rot</s:String>
+        <s:String>Orange</s:String>
+        <s:String>Bernstein</s:String>
+        <s:String>Gelb</s:String>
+        <s:String>Limette</s:String>
+        <s:String>Smaragd</s:String>
+        <s:String>Dunkles Silber</s:String>
+        <s:String>Silber</s:String>
+        <s:String>Helles Silber</s:String>
     </x:Array>
     <s:String x:Key="location_text">Posit_ion:</s:String>
     <s:String x:Key="location_tip">Ändert die Position der Taskleiste auf dem Bildschirm.</s:String>

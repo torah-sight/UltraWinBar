@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">“Modern Glass”主题的霓虹色。</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>青色</s:String>
+        <s:String>天蓝色</s:String>
+        <s:String>蓝色</s:String>
         <s:String>紫罗兰色</s:String>
+        <s:String>紫色</s:String>
         <s:String>品红色</s:String>
-        <s:String>翠绿色</s:String>
-        <s:String>琥珀色</s:String>
         <s:String>玫瑰色</s:String>
+        <s:String>红色</s:String>
+        <s:String>橙色</s:String>
+        <s:String>琥珀色</s:String>
+        <s:String>黄色</s:String>
+        <s:String>青柠色</s:String>
+        <s:String>翠绿色</s:String>
+        <s:String>深银色</s:String>
+        <s:String>银色</s:String>
+        <s:String>亮银色</s:String>
     </x:Array>
     <s:String x:Key="location_text">位置(_I): </s:String>
     <s:String x:Key="location_tip">更改任务栏在屏幕上的位置。</s:String>

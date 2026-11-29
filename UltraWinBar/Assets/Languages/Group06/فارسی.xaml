@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">رنگ نئونی تم Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>فیروزه‌ای</s:String>
+        <s:String>آبی آسمانی</s:String>
+        <s:String>آبی</s:String>
         <s:String>بنفش</s:String>
+        <s:String>ارغوانی</s:String>
         <s:String>سرخابی</s:String>
-        <s:String>زمردی</s:String>
-        <s:String>کهربایی</s:String>
         <s:String>رزگلی</s:String>
+        <s:String>قرمز</s:String>
+        <s:String>نارنجی</s:String>
+        <s:String>کهربایی</s:String>
+        <s:String>زرد</s:String>
+        <s:String>سبز لیمویی</s:String>
+        <s:String>زمردی</s:String>
+        <s:String>نقره‌ای تیره</s:String>
+        <s:String>نقره‌ای</s:String>
+        <s:String>نقره‌ای روشن</s:String>
     </x:Array>
     <s:String x:Key="location_text">مکان:</s:String>
     <s:String x:Key="location_tip">مکان نوار وظیفه</s:String>

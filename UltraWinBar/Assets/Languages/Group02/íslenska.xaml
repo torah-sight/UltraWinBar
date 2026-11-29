@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Neonlitur Modern Glass-þemans.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Blágrænn</s:String>
+        <s:String>Himinblár</s:String>
+        <s:String>Blár</s:String>
         <s:String>Fjólublár</s:String>
+        <s:String>Purpuralitur</s:String>
         <s:String>Fúsía</s:String>
-        <s:String>Smaragðsgrænn</s:String>
-        <s:String>Rafgulur</s:String>
         <s:String>Rósrauður</s:String>
+        <s:String>Rauður</s:String>
+        <s:String>Appelsínugulur</s:String>
+        <s:String>Rafgulur</s:String>
+        <s:String>Gulur</s:String>
+        <s:String>Límónugrænn</s:String>
+        <s:String>Smaragðsgrænn</s:String>
+        <s:String>Dökkt silfur</s:String>
+        <s:String>Silfur</s:String>
+        <s:String>Bjart silfur</s:String>
     </x:Array>
     <s:String x:Key="location_text">Staðse_tning:</s:String>
     <s:String x:Key="location_tip">Breyta staðsetningu verkstikunnar á skjánum.</s:String>

@@ -16,7 +16,9 @@
     <s:String x:Key="theme_tip">Themes 폴더에 테마를 설치합니다.</s:String>
     <s:String x:Key="accent_text">강조 색(_C):</s:String>
     <s:String x:Key="accent_tip">Modern Glass 테마의 네온 색상입니다.</s:String>
-    <x:Array x:Key="accent_values" Type="s:String"><s:String>청록</s:String><s:String>보라</s:String><s:String>자홍</s:String><s:String>에메랄드</s:String><s:String>호박색</s:String><s:String>장미색</s:String></x:Array>
+    <x:Array x:Key="accent_values" Type="s:String">
+        <s:String>청록</s:String><s:String>하늘색</s:String><s:String>파란색</s:String><s:String>보라</s:String><s:String>퍼플</s:String><s:String>자홍</s:String><s:String>장미색</s:String><s:String>빨간색</s:String><s:String>주황색</s:String><s:String>호박색</s:String><s:String>노란색</s:String><s:String>라임색</s:String><s:String>에메랄드</s:String><s:String>어두운 은색</s:String><s:String>은색</s:String><s:String>밝은 은색</s:String>
+    </x:Array>
     <s:String x:Key="location_text">위치(_L):</s:String>
     <s:String x:Key="location_tip">화면의 작업 표시줄 위치를 변경합니다.</s:String>
     <x:Array x:Key="location_values" Type="s:String">

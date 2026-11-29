@@ -17,7 +17,7 @@
     <s:String x:Key="accent_text">_Color de énfasis:</s:String>
     <s:String x:Key="accent_tip">El color neón del tema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
-        <s:String>Cian</s:String><s:String>Violeta</s:String><s:String>Fucsia</s:String><s:String>Esmeralda</s:String><s:String>Ámbar</s:String><s:String>Rosa</s:String>
+        <s:String>Cian</s:String><s:String>Celeste</s:String><s:String>Azul</s:String><s:String>Violeta</s:String><s:String>Púrpura</s:String><s:String>Fucsia</s:String><s:String>Rosa</s:String><s:String>Rojo</s:String><s:String>Naranja</s:String><s:String>Ámbar</s:String><s:String>Amarillo</s:String><s:String>Lima</s:String><s:String>Esmeralda</s:String><s:String>Plata oscura</s:String><s:String>Plata</s:String><s:String>Plata brillante</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Ubicación:</s:String>
     <s:String x:Key="location_tip">Cambie la ubicación de la barra de tareas en pantalla.</s:String>

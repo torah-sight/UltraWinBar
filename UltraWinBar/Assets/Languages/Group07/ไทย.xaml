@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">สีเรืองแสงของชุดรูปแบบ Modern Glass</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>ฟ้าอมเขียว</s:String>
+        <s:String>ฟ้า</s:String>
+        <s:String>น้ำเงิน</s:String>
         <s:String>ม่วง</s:String>
+        <s:String>ม่วงเข้ม</s:String>
         <s:String>บานเย็น</s:String>
-        <s:String>เขียวมรกต</s:String>
-        <s:String>อำพัน</s:String>
         <s:String>กุหลาบ</s:String>
+        <s:String>แดง</s:String>
+        <s:String>ส้ม</s:String>
+        <s:String>อำพัน</s:String>
+        <s:String>เหลือง</s:String>
+        <s:String>เขียวมะนาว</s:String>
+        <s:String>เขียวมรกต</s:String>
+        <s:String>เงินเข้ม</s:String>
+        <s:String>เงิน</s:String>
+        <s:String>เงินสว่าง</s:String>
     </x:Array>
     <s:String x:Key="location_text">_ตำแหน่ง:</s:String>
     <s:String x:Key="location_tip">เปลี่ยนตำแหน่งของแถบงานบนหน้าจอ</s:String>

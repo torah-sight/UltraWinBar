@@ -10,7 +10,7 @@ const renderAccent = ([accent, name]: readonly [string, string]): ReactNode => (
     <AccentChip key={accent} accent={accent} name={name} />
 );
 
-/** The theme: the two variants drawn side by side and the six accents. */
+/** The theme: the two variants drawn side by side and the accents. */
 export class ThemesSection extends ScopedAntiHookComponent {
     /** The section. */
     public render(): ReactNode {

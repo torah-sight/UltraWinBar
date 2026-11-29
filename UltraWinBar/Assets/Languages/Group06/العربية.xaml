@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">لون النيون في سمة Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>سماوي</s:String>
+        <s:String>أزرق فاتح</s:String>
+        <s:String>أزرق</s:String>
         <s:String>بنفسجي</s:String>
+        <s:String>أرجواني</s:String>
         <s:String>فوشيا</s:String>
-        <s:String>زمردي</s:String>
-        <s:String>كهرماني</s:String>
         <s:String>وردي</s:String>
+        <s:String>أحمر</s:String>
+        <s:String>برتقالي</s:String>
+        <s:String>كهرماني</s:String>
+        <s:String>أصفر</s:String>
+        <s:String>ليموني</s:String>
+        <s:String>زمردي</s:String>
+        <s:String>فضي داكن</s:String>
+        <s:String>فضي</s:String>
+        <s:String>فضي لامع</s:String>
     </x:Array>
     <s:String x:Key="location_text">الم_وضع:</s:String>
     <s:String x:Key="location_tip">غيّر موضع شريط المهام على الشاشة.</s:String>

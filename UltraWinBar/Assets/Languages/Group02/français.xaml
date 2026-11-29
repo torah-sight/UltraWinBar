@@ -17,11 +17,21 @@
     <s:String x:Key="accent_tip">Couleur néon du thème Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Bleu ciel</s:String>
+        <s:String>Bleu</s:String>
         <s:String>Violet</s:String>
+        <s:String>Pourpre</s:String>
         <s:String>Fuchsia</s:String>
-        <s:String>Émeraude</s:String>
-        <s:String>Ambre</s:String>
         <s:String>Rose</s:String>
+        <s:String>Rouge</s:String>
+        <s:String>Orange</s:String>
+        <s:String>Ambre</s:String>
+        <s:String>Jaune</s:String>
+        <s:String>Citron vert</s:String>
+        <s:String>Émeraude</s:String>
+        <s:String>Argent foncé</s:String>
+        <s:String>Argent</s:String>
+        <s:String>Argent clair</s:String>
     </x:Array>
     <s:String x:Key="location_text">Posit_ion:</s:String>
     <s:String x:Key="location_tip">Modifiez l'emplacement de la barre des tâches à l'écran.</s:String>

@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Неоновият цвят на темата Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Циан</s:String>
+        <s:String>Небесносин</s:String>
+        <s:String>Син</s:String>
         <s:String>Виолетов</s:String>
+        <s:String>Пурпурен</s:String>
         <s:String>Фуксия</s:String>
-        <s:String>Изумруден</s:String>
-        <s:String>Кехлибарен</s:String>
         <s:String>Розов</s:String>
+        <s:String>Червен</s:String>
+        <s:String>Оранжев</s:String>
+        <s:String>Кехлибарен</s:String>
+        <s:String>Жълт</s:String>
+        <s:String>Лайм</s:String>
+        <s:String>Изумруден</s:String>
+        <s:String>Тъмносребрист</s:String>
+        <s:String>Сребрист</s:String>
+        <s:String>Светлосребрист</s:String>
     </x:Array>
     <s:String x:Key="location_text">Местополо_жение:</s:String>
     <s:String x:Key="location_tip">Промени местоположението на лентата на задачите върху екрана.</s:String>

@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">The neon color of the Modern Glass theme.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Sky</s:String>
+        <s:String>Blue</s:String>
         <s:String>Violet</s:String>
+        <s:String>Purple</s:String>
         <s:String>Fuchsia</s:String>
-        <s:String>Emerald</s:String>
-        <s:String>Amber</s:String>
         <s:String>Rose</s:String>
+        <s:String>Red</s:String>
+        <s:String>Orange</s:String>
+        <s:String>Amber</s:String>
+        <s:String>Yellow</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Emerald</s:String>
+        <s:String>Dark silver</s:String>
+        <s:String>Silver</s:String>
+        <s:String>Bright silver</s:String>
     </x:Array>
     <s:String x:Key="location_text">Locat_ion:</s:String>
     <s:String x:Key="location_tip">Change the taskbar location on screen.</s:String>

@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">A Modern Glass téma neon színe.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cián</s:String>
+        <s:String>Égszínkék</s:String>
+        <s:String>Kék</s:String>
         <s:String>Ibolya</s:String>
+        <s:String>Bíbor</s:String>
         <s:String>Fukszia</s:String>
-        <s:String>Smaragdzöld</s:String>
-        <s:String>Borostyán</s:String>
         <s:String>Rózsaszín</s:String>
+        <s:String>Piros</s:String>
+        <s:String>Narancs</s:String>
+        <s:String>Borostyán</s:String>
+        <s:String>Sárga</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Smaragdzöld</s:String>
+        <s:String>Sötét ezüst</s:String>
+        <s:String>Ezüst</s:String>
+        <s:String>Világos ezüst</s:String>
     </x:Array>
     <s:String x:Key="location_text">H_ely:</s:String>
     <s:String x:Key="location_tip">Tálca elhelyezkedésének megváltoztatása a képernyőn.</s:String>

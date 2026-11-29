@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Warna neon pada tema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Sian</s:String>
+        <s:String>Biru langit</s:String>
+        <s:String>Biru</s:String>
         <s:String>Violet</s:String>
+        <s:String>Ungu</s:String>
         <s:String>Fuksia</s:String>
-        <s:String>Zamrud</s:String>
-        <s:String>Ambar</s:String>
         <s:String>Merah muda</s:String>
+        <s:String>Merah</s:String>
+        <s:String>Oranye</s:String>
+        <s:String>Ambar</s:String>
+        <s:String>Kuning</s:String>
+        <s:String>Hijau limau</s:String>
+        <s:String>Zamrud</s:String>
+        <s:String>Perak gelap</s:String>
+        <s:String>Perak</s:String>
+        <s:String>Perak terang</s:String>
     </x:Array>
     <s:String x:Key="location_text">Lokasi:</s:String>
     <s:String x:Key="location_tip">Ubah lokasi bilah tugas di layar.</s:String>

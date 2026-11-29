@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Неоновий колір теми Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Бірюзовий</s:String>
+        <s:String>Небесний</s:String>
+        <s:String>Синій</s:String>
         <s:String>Фіолетовий</s:String>
+        <s:String>Пурпуровий</s:String>
         <s:String>Фуксія</s:String>
-        <s:String>Смарагдовий</s:String>
-        <s:String>Бурштиновий</s:String>
         <s:String>Рожевий</s:String>
+        <s:String>Червоний</s:String>
+        <s:String>Помаранчевий</s:String>
+        <s:String>Бурштиновий</s:String>
+        <s:String>Жовтий</s:String>
+        <s:String>Лаймовий</s:String>
+        <s:String>Смарагдовий</s:String>
+        <s:String>Темно-срібний</s:String>
+        <s:String>Срібний</s:String>
+        <s:String>Світло-срібний</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Розташування:</s:String>
     <s:String x:Key="location_tip">Змінити розташування панелі завдань на екрані.</s:String>

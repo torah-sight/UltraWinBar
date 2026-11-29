@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Neonová barva motivu Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Azurová</s:String>
+        <s:String>Nebeská</s:String>
+        <s:String>Modrá</s:String>
         <s:String>Fialová</s:String>
+        <s:String>Purpurová</s:String>
         <s:String>Fuchsiová</s:String>
-        <s:String>Smaragdová</s:String>
-        <s:String>Jantarová</s:String>
         <s:String>Růžová</s:String>
+        <s:String>Červená</s:String>
+        <s:String>Oranžová</s:String>
+        <s:String>Jantarová</s:String>
+        <s:String>Žlutá</s:String>
+        <s:String>Limetková</s:String>
+        <s:String>Smaragdová</s:String>
+        <s:String>Tmavě stříbrná</s:String>
+        <s:String>Stříbrná</s:String>
+        <s:String>Světle stříbrná</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Umístění:</s:String>
     <s:String x:Key="location_tip">Změnit umístění lišty na obrazovce.</s:String>

@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Modern Glass gaiaren neon kolorea.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Zian</s:String>
+        <s:String>Zeru-urdina</s:String>
+        <s:String>Urdina</s:String>
         <s:String>Morea</s:String>
+        <s:String>Purpura</s:String>
         <s:String>Fuksia</s:String>
-        <s:String>Esmeralda</s:String>
-        <s:String>Anbarra</s:String>
         <s:String>Arrosa</s:String>
+        <s:String>Gorria</s:String>
+        <s:String>Laranja</s:String>
+        <s:String>Anbarra</s:String>
+        <s:String>Horia</s:String>
+        <s:String>Lima</s:String>
+        <s:String>Esmeralda</s:String>
+        <s:String>Zilar iluna</s:String>
+        <s:String>Zilarra</s:String>
+        <s:String>Zilar distiratsua</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Kokalekua:</s:String>
     <s:String x:Key="location_tip">Aldatu ataza barraren kokalekua pantailan.</s:String>

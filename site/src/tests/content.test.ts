@@ -13,6 +13,12 @@ describe('the languages of the program', () => {
 });
 
 describe('the accents', () => {
+    it('are the spectrum and then three silvers, the dimmest first', () => {
+        expect(ACCENTS).toHaveLength(16);
+        expect(new Set(ACCENTS).size).toBe(ACCENTS.length);
+        expect(ACCENTS.slice(-3)).toEqual(['silver-dark', 'silver', 'silver-bright']);
+    });
+
     it('are named in every language', () => {
         for (const locale of LOCALES) {
             expect(Object.keys(MESSAGES[locale].themes.accentNames)).toEqual([...ACCENTS]);

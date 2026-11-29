@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Modern Glass テーマのネオンカラーです。</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>シアン</s:String>
+        <s:String>スカイブルー</s:String>
+        <s:String>ブルー</s:String>
         <s:String>バイオレット</s:String>
+        <s:String>パープル</s:String>
         <s:String>フューシャ</s:String>
-        <s:String>エメラルド</s:String>
-        <s:String>アンバー</s:String>
         <s:String>ローズ</s:String>
+        <s:String>レッド</s:String>
+        <s:String>オレンジ</s:String>
+        <s:String>アンバー</s:String>
+        <s:String>イエロー</s:String>
+        <s:String>ライム</s:String>
+        <s:String>エメラルド</s:String>
+        <s:String>ダークシルバー</s:String>
+        <s:String>シルバー</s:String>
+        <s:String>ブライトシルバー</s:String>
     </x:Array>
     <s:String x:Key="location_text">位置(_I)：</s:String>
     <s:String x:Key="location_tip">画面上のタスクバーの位置を変更します。</s:String>

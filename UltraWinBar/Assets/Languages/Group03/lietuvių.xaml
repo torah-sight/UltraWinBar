@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">Modern Glass temos neoninė spalva.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Žydra</s:String>
+        <s:String>Dangaus mėlyna</s:String>
+        <s:String>Mėlyna</s:String>
         <s:String>Violetinė</s:String>
+        <s:String>Purpurinė</s:String>
         <s:String>Fuksija</s:String>
-        <s:String>Smaragdinė</s:String>
-        <s:String>Gintarinė</s:String>
         <s:String>Rožinė</s:String>
+        <s:String>Raudona</s:String>
+        <s:String>Oranžinė</s:String>
+        <s:String>Gintarinė</s:String>
+        <s:String>Geltona</s:String>
+        <s:String>Laimo</s:String>
+        <s:String>Smaragdinė</s:String>
+        <s:String>Tamsiai sidabrinė</s:String>
+        <s:String>Sidabrinė</s:String>
+        <s:String>Šviesiai sidabrinė</s:String>
     </x:Array>
     <s:String x:Key="location_text">Vie_ta:</s:String>
     <s:String x:Key="location_tip">Pakeiskite užduočių juostos vietą ekrane.</s:String>

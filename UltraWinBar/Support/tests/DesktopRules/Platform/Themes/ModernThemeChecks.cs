@@ -13,12 +13,19 @@ using UltraWinBar.Utilities;
 // and that its controls draw. The part that needs WPF resources runs inside ThemeChecks' application.
 internal static class ModernThemeChecks
 {
-    // Tailwind CSS colors (MIT), typed in again here: the 400 and the 500 shade of each accent.
+    // Tailwind CSS colors (MIT), typed in again here: the 400 and the 500 shade of each accent, in the order of the spectrum,
+    // then the zinc steps (400/500, 300/400, 100/200) of the three silvers.
     private static readonly (string Name, string Light, string Strong)[] Tailwind =
     {
-        ("cyan", "22D3EE", "06B6D4"), ("violet", "A78BFA", "8B5CF6"), ("fuchsia", "E879F9", "D946EF"),
-        ("emerald", "34D399", "10B981"), ("amber", "FBBF24", "F59E0B"), ("rose", "FB7185", "F43F5E"),
+        ("cyan", "22D3EE", "06B6D4"), ("sky", "38BDF8", "0EA5E9"), ("blue", "60A5FA", "3B82F6"), ("violet", "A78BFA", "8B5CF6"),
+        ("purple", "C084FC", "A855F7"), ("fuchsia", "E879F9", "D946EF"), ("rose", "FB7185", "F43F5E"), ("red", "F87171", "EF4444"),
+        ("orange", "FB923C", "F97316"), ("amber", "FBBF24", "F59E0B"), ("yellow", "FACC15", "EAB308"), ("lime", "A3E635", "84CC16"),
+        ("emerald", "34D399", "10B981"),
+        ("silver-dark", "A1A1AA", "71717A"), ("silver", "D4D4D8", "A1A1AA"), ("silver-bright", "F4F4F5", "E4E4E7"),
     };
+
+    // The silvers, from the dimmest to the brightest.
+    private static readonly string[] Silvers = { "silver-dark", "silver", "silver-bright" };
 
     // The task label takes the panel's weight from the theme (inheritance from the button does not reach it).
     private static bool TaskLabelHasPanelWeight(string system)
@@ -140,7 +147,7 @@ internal static class ModernThemeChecks
         Console.WriteLine("PASS: Modern Glass is plain brushes: no effects, animations, gradients or animated popups; the only layered window is the panel's.");
 
         if (!ModernTheme.Accents.SequenceEqual(Tailwind.Select(color => color.Name)))
-            throw new Exception("The accents are not the six Tailwind colors in order.");
+            throw new Exception("The accents are not the Tailwind colors and the three silvers, in order.");
         foreach (var (name, light, strong) in Tailwind)
         {
             var (actualLight, actualStrong) = ModernTheme.ColorsOf(name);
@@ -150,7 +157,12 @@ internal static class ModernThemeChecks
             if (Contrast(actualLight, Color.FromRgb(0x02, 0x06, 0x17)) < 4.5 || Contrast(actualStrong, Color.FromRgb(0x02, 0x06, 0x17)) < 4.0)
                 throw new Exception($"Dark text on the {name} accent is too faint.");
         }
+        // The silvers differ in brightness, each brighter than the one before by a clear step.
+        for (int i = 1; i < Silvers.Length; i++)
+            if (Contrast(ModernTheme.ColorsOf(Silvers[i]).Light, Colors.Black) < Contrast(ModernTheme.ColorsOf(Silvers[i - 1]).Light, Colors.Black) + 3)
+                throw new Exception($"{Silvers[i]} is not clearly brighter than {Silvers[i - 1]}.");
         if (ModernTheme.IsAccent("pink") || ModernTheme.IsAccent("") || ModernTheme.IsAccent(null)) throw new Exception("An unknown accent is accepted.");
+        CheckAccentNames(project);
         string theme = File.ReadAllText(files[0]);
         if (!theme.Contains("x:Key=\"ModernAccent\" Color=\"#22D3EE\"")) throw new Exception("The theme's default accent is not cyan-400.");
         if (!theme.Contains("x:Key=\"ListRowHover\" Color=\"#2622D3EE\"") || !theme.Contains("x:Key=\"ListRowHoverEdge\" Color=\"#6622D3EE\""))
@@ -185,7 +197,24 @@ internal static class ModernThemeChecks
         if (settings.AccentColor != "rose") throw new Exception("An unknown accent in the settings file is not turned into rose.");
         settings.AccentColor = "cyan";
         if (settings.AccentColor != "cyan") throw new Exception("A known accent was not kept.");
-        Console.WriteLine("PASS: the six accents are the Tailwind colors, readable under dark text; Modern Glass Light in rose is the default and a wrong accent falls back to rose.");
+        Console.WriteLine($"PASS: the {ModernTheme.Accents.Length} accents are the Tailwind colors and three silvers, readable under dark text, each named in every language; Modern Glass Light in rose is the default and a wrong accent falls back to rose.");
+    }
+
+    // Each language names every accent, in the order of the list, no two alike.
+    private static void CheckAccentNames(string project)
+    {
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        int named = 0;
+        foreach (string file in Directory.GetFiles(Path.Combine(project, "Assets", "Languages"), "*.xaml", SearchOption.AllDirectories))
+        {
+            var list = XDocument.Load(file).Descendants().FirstOrDefault(element => (string)element.Attribute(x + "Key") == "accent_values");
+            if (list == null) continue;
+            var names = list.Elements().Select(element => element.Value.Trim()).ToArray();
+            if (names.Length != ModernTheme.Accents.Length || names.Any(string.IsNullOrEmpty) || names.Distinct().Count() != names.Length)
+                throw new Exception($"{Path.GetFileName(file)} does not name each of the {ModernTheme.Accents.Length} accents once ({names.Length} names).");
+            named++;
+        }
+        if (named < 46) throw new Exception($"Only {named} languages name the accents.");
     }
 
     // Inside the application of ThemeChecks, with the Modern Glass dictionary loaded.
@@ -229,6 +258,23 @@ internal static class ModernThemeChecks
                     Math.Abs(pixel.B - Convert.ToInt32(light.Substring(4, 2), 16)) > 3)
                     throw new Exception($"A checked box is {pixel.R:X2}{pixel.G:X2}{pixel.B:X2} under the {name} accent, expected {light}.");
             }
+            // On the light glass the silvers keep their order of brightness and still show against it (slate-200).
+            settings.Theme = ModernTheme.LightThemeName;
+            double dimmer = 0;
+            foreach (string silver in Silvers)
+            {
+                settings.AccentColor = silver;
+                ModernTheme.Apply();
+                if (app.Resources["ModernAccent"] is not SolidColorBrush painted) throw new Exception("The light glass has no accent brush.");
+                double brightness = Contrast(painted.Color, Colors.Black);
+                if (brightness <= dimmer) throw new Exception($"On the light glass {silver} is not brighter than the silver before it.");
+                dimmer = brightness;
+                if (Contrast(painted.Color, Color.FromRgb(0xE2, 0xE8, 0xF0)) < 3.0)
+                    throw new Exception($"On the light glass {silver} does not show against slate-200.");
+            }
+            settings.Theme = ModernTheme.ThemeName;
+            settings.AccentColor = "cyan";
+            ModernTheme.Apply();
             // A batch collects the derived brushes in a dictionary of its own (the application's resources are not written key by key,
             // each of which makes every window refresh what refers to it), and the theme merges that dictionary once, the previous one going.
             var collected = new ResourceDictionary();

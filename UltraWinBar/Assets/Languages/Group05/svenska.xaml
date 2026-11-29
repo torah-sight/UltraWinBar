@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Neonfärgen i temat Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyan</s:String>
+        <s:String>Himmelsblå</s:String>
+        <s:String>Blå</s:String>
         <s:String>Violett</s:String>
+        <s:String>Lila</s:String>
         <s:String>Fuchsia</s:String>
-        <s:String>Smaragd</s:String>
-        <s:String>Bärnsten</s:String>
         <s:String>Ros</s:String>
+        <s:String>Röd</s:String>
+        <s:String>Orange</s:String>
+        <s:String>Bärnsten</s:String>
+        <s:String>Gul</s:String>
+        <s:String>Lime</s:String>
+        <s:String>Smaragd</s:String>
+        <s:String>Mörkt silver</s:String>
+        <s:String>Silver</s:String>
+        <s:String>Ljust silver</s:String>
     </x:Array>
     <s:String x:Key="location_text">Pl_ats:</s:String>
     <s:String x:Key="location_tip">Ändra platsen för aktivitetsfältet på skärmen.</s:String>

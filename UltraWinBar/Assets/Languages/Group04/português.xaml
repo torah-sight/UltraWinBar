@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">A cor neon do tema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Ciano</s:String>
+        <s:String>Azul-celeste</s:String>
+        <s:String>Azul</s:String>
         <s:String>Violeta</s:String>
+        <s:String>Púrpura</s:String>
         <s:String>Fúcsia</s:String>
-        <s:String>Esmeralda</s:String>
-        <s:String>Âmbar</s:String>
         <s:String>Rosa</s:String>
+        <s:String>Vermelho</s:String>
+        <s:String>Laranja</s:String>
+        <s:String>Âmbar</s:String>
+        <s:String>Amarelo</s:String>
+        <s:String>Lima</s:String>
+        <s:String>Esmeralda</s:String>
+        <s:String>Prata escura</s:String>
+        <s:String>Prata</s:String>
+        <s:String>Prata clara</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Local:</s:String>
     <s:String x:Key="location_tip">Muda o local da barra de tarefas na tela.</s:String>

@@ -17,7 +17,7 @@
     <s:String x:Key="accent_text">_צבע הדגשה:</s:String>
     <s:String x:Key="accent_tip">צבע הניאון של ערכת הנושא Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
-        <s:String>טורקיז</s:String><s:String>סגול</s:String><s:String>ורוד פוקסיה</s:String><s:String>ירוק אזמרגד</s:String><s:String>ענבר</s:String><s:String>ורוד</s:String>
+        <s:String>טורקיז</s:String><s:String>תכלת</s:String><s:String>כחול</s:String><s:String>סגול</s:String><s:String>ארגמן</s:String><s:String>ורוד פוקסיה</s:String><s:String>ורוד</s:String><s:String>אדום</s:String><s:String>כתום</s:String><s:String>ענבר</s:String><s:String>צהוב</s:String><s:String>ליים</s:String><s:String>ירוק אזמרגד</s:String><s:String>כסף כהה</s:String><s:String>כסף</s:String><s:String>כסף בהיר</s:String>
     </x:Array>
     <s:String x:Key="location_text">מי_קום:</s:String>
     <s:String x:Key="location_tip">שנה את מיקום שורת המשימות.</s:String>

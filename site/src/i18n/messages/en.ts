@@ -107,8 +107,12 @@ export const EN: IMessages = {
         lead: 'The only theme family, in two variants. The accent colors the whole look and applies at once; the blur behind the panels can be turned off. Custom themes are plain XAML dictionaries.',
         light: 'Modern Glass Light, the default',
         dark: 'Modern Glass, the dark variant',
-        accents: 'Six accents',
-        accentNames: {cyan: 'Cyan', violet: 'Violet', fuchsia: 'Fuchsia', emerald: 'Emerald', amber: 'Amber', rose: 'Rose'}
+        accents: 'Sixteen accents',
+        accentNames: {
+            cyan: 'Cyan', sky: 'Sky', blue: 'Blue', violet: 'Violet', purple: 'Purple', fuchsia: 'Fuchsia',
+            rose: 'Rose', red: 'Red', orange: 'Orange', amber: 'Amber', yellow: 'Yellow', lime: 'Lime', emerald: 'Emerald',
+            'silver-dark': 'Dark silver', silver: 'Silver', 'silver-bright': 'Bright silver'
+        }
     },
     languages: {
         title: '47 languages',

@@ -19,8 +19,13 @@ namespace UltraWinBar.Utilities
         // The same theme made light (slate-200, not white): the theme of a new install.
         internal const string LightThemeName = "Modern Glass Light";
 
-        // The accents: Tailwind CSS colors (MIT), the 400 shade and the 500 shade of each.
-        internal static readonly string[] Accents = { "cyan", "violet", "fuchsia", "emerald", "amber", "rose" };
+        // The accents: Tailwind CSS colors (MIT), the 400 shade and the 500 shade of each, in the order of the spectrum;
+        // then three silvers of different brightness (the zinc of Tailwind).
+        internal static readonly string[] Accents =
+        {
+            "cyan", "sky", "blue", "violet", "purple", "fuchsia", "rose", "red", "orange", "amber", "yellow", "lime", "emerald",
+            "silver-dark", "silver", "silver-bright",
+        };
 
         // The slate under the accent: Tailwind slate-900, 950 and 800, and and the grays that the system controls without a template of their own use.
         private static readonly Color Slate900 = Color.FromRgb(0x0F, 0x17, 0x2A);
@@ -60,27 +65,58 @@ namespace UltraWinBar.Utilities
 
         internal static bool IsLight => Settings.Instance.Theme == LightThemeName;
 
-        // The accent as the theme paints it: on the light glass one shade deeper (the 500 shade, and darker for its strong one).
+        // The accent as the theme paints it: on the light glass one shade deeper (the 500 shade, and darker for its strong one);
+        // a silver keeps its order of brightness there, on a deeper step of zinc that shows on the light glass.
         private static (Color Light, Color Strong) AccentOf(string name)
         {
+            if (IsLight && OnLightGlass(name) is Color deep) return (deep, Darker(deep, 0.18));
             var (light, strong) = ColorsOf(name);
             return IsLight ? (strong, Darker(strong, 0.18)) : (light, strong);
         }
 
         internal static (Color Light, Color Strong) ColorsOf(string name) => name switch
         {
+            "sky" => (Color.FromRgb(0x38, 0xBD, 0xF8), Color.FromRgb(0x0E, 0xA5, 0xE9)),
+            "blue" => (Color.FromRgb(0x60, 0xA5, 0xFA), Color.FromRgb(0x3B, 0x82, 0xF6)),
             "violet" => (Color.FromRgb(0xA7, 0x8B, 0xFA), Color.FromRgb(0x8B, 0x5C, 0xF6)),
+            "purple" => (Color.FromRgb(0xC0, 0x84, 0xFC), Color.FromRgb(0xA8, 0x55, 0xF7)),
             "fuchsia" => (Color.FromRgb(0xE8, 0x79, 0xF9), Color.FromRgb(0xD9, 0x46, 0xEF)),
-            "emerald" => (Color.FromRgb(0x34, 0xD3, 0x99), Color.FromRgb(0x10, 0xB9, 0x81)),
-            "amber" => (Color.FromRgb(0xFB, 0xBF, 0x24), Color.FromRgb(0xF5, 0x9E, 0x0B)),
             "rose" => (Color.FromRgb(0xFB, 0x71, 0x85), Color.FromRgb(0xF4, 0x3F, 0x5E)),
+            "red" => (Color.FromRgb(0xF8, 0x71, 0x71), Color.FromRgb(0xEF, 0x44, 0x44)),
+            "orange" => (Color.FromRgb(0xFB, 0x92, 0x3C), Color.FromRgb(0xF9, 0x73, 0x16)),
+            "amber" => (Color.FromRgb(0xFB, 0xBF, 0x24), Color.FromRgb(0xF5, 0x9E, 0x0B)),
+            "yellow" => (Color.FromRgb(0xFA, 0xCC, 0x15), Color.FromRgb(0xEA, 0xB3, 0x08)),
+            "lime" => (Color.FromRgb(0xA3, 0xE6, 0x35), Color.FromRgb(0x84, 0xCC, 0x16)),
+            "emerald" => (Color.FromRgb(0x34, 0xD3, 0x99), Color.FromRgb(0x10, 0xB9, 0x81)),
+            "silver-dark" => (Color.FromRgb(0xA1, 0xA1, 0xAA), Color.FromRgb(0x71, 0x71, 0x7A)),
+            "silver" => (Color.FromRgb(0xD4, 0xD4, 0xD8), Color.FromRgb(0xA1, 0xA1, 0xAA)),
+            "silver-bright" => (Color.FromRgb(0xF4, 0xF4, 0xF5), Color.FromRgb(0xE4, 0xE4, 0xE7)),
             _ => (Color.FromRgb(0x22, 0xD3, 0xEE), Color.FromRgb(0x06, 0xB6, 0xD4)),
+        };
+
+        // The zinc steps a silver takes on the light glass (500, 600 and 700), the brightest silver on the lightest.
+        private static Color? OnLightGlass(string name) => name switch
+        {
+            "silver-dark" => Color.FromRgb(0x3F, 0x3F, 0x46),
+            "silver" => Color.FromRgb(0x52, 0x52, 0x5B),
+            "silver-bright" => Color.FromRgb(0x71, 0x71, 0x7A),
+            _ => null,
+        };
+
+        // What tints the surfaces: the accent itself, but a silver is nearly white and would wash the surfaces out
+        // under the text, so each takes a darker step of zinc for them.
+        private static Color TintOf(string name) => name switch
+        {
+            "silver-dark" => Color.FromRgb(0x52, 0x52, 0x5B),
+            "silver" => Color.FromRgb(0x71, 0x71, 0x7A),
+            "silver-bright" => Color.FromRgb(0xA1, 0xA1, 0xAA),
+            _ => ColorsOf(name).Light,
         };
 
         // The window, the deep field of inputs, the raised layer of menus and tool tips, and the panel.
         internal static (Color Base, Color Deep, Color Raised, Color Panel) SurfacesOf(string accent)
         {
-            Color light = ColorsOf(accent).Light;
+            Color light = TintOf(accent);
             if (IsLight)
                 return (Mix(Slate200, light, 0.08), Mix(Slate300, light, 0.08), Mix(Slate100, light, 0.06), Mix(Slate200, light, 0.14));
             return (Mix(Slate900, light, 0.14), Mix(Slate950, light, 0.10), Mix(Slate800, light, 0.20), Mix(Slate900, light, 0.18));

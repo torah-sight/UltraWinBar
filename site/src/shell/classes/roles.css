@@ -58,11 +58,23 @@
   --color-surface-sunken: var(--palette-slate-800);
 }
 
-/* An accent on one element: the six accents of the program, shown as swatches. */
+/* An accent on one element: the accents of the program in its order, shown as swatches; the silvers are zinc, dimmest first. */
 [data-accent="cyan"] {
   --color-accent-fill: var(--palette-cyan-600);
   --color-accent-fill-hover: var(--palette-cyan-700);
   --color-accent-fill-active: var(--palette-cyan-800);
+}
+
+[data-accent="sky"] {
+  --color-accent-fill: var(--palette-sky-600);
+  --color-accent-fill-hover: var(--palette-sky-700);
+  --color-accent-fill-active: var(--palette-sky-800);
+}
+
+[data-accent="blue"] {
+  --color-accent-fill: var(--palette-blue-600);
+  --color-accent-fill-hover: var(--palette-blue-700);
+  --color-accent-fill-active: var(--palette-blue-800);
 }
 
 [data-accent="violet"] {
@@ -71,16 +83,34 @@
   --color-accent-fill-active: var(--palette-violet-800);
 }
 
+[data-accent="purple"] {
+  --color-accent-fill: var(--palette-purple-600);
+  --color-accent-fill-hover: var(--palette-purple-700);
+  --color-accent-fill-active: var(--palette-purple-800);
+}
+
 [data-accent="fuchsia"] {
   --color-accent-fill: var(--palette-fuchsia-600);
   --color-accent-fill-hover: var(--palette-fuchsia-700);
   --color-accent-fill-active: var(--palette-fuchsia-800);
 }
 
-[data-accent="emerald"] {
-  --color-accent-fill: var(--palette-emerald-600);
-  --color-accent-fill-hover: var(--palette-emerald-700);
-  --color-accent-fill-active: var(--palette-emerald-800);
+[data-accent="rose"] {
+  --color-accent-fill: var(--palette-rose-600);
+  --color-accent-fill-hover: var(--palette-rose-700);
+  --color-accent-fill-active: var(--palette-rose-800);
+}
+
+[data-accent="red"] {
+  --color-accent-fill: var(--palette-red-600);
+  --color-accent-fill-hover: var(--palette-red-700);
+  --color-accent-fill-active: var(--palette-red-800);
+}
+
+[data-accent="orange"] {
+  --color-accent-fill: var(--palette-orange-600);
+  --color-accent-fill-hover: var(--palette-orange-700);
+  --color-accent-fill-active: var(--palette-orange-800);
 }
 
 [data-accent="amber"] {
@@ -89,8 +119,38 @@
   --color-accent-fill-active: var(--palette-amber-800);
 }
 
-[data-accent="rose"] {
-  --color-accent-fill: var(--palette-rose-600);
-  --color-accent-fill-hover: var(--palette-rose-700);
-  --color-accent-fill-active: var(--palette-rose-800);
+[data-accent="yellow"] {
+  --color-accent-fill: var(--palette-yellow-600);
+  --color-accent-fill-hover: var(--palette-yellow-700);
+  --color-accent-fill-active: var(--palette-yellow-800);
+}
+
+[data-accent="lime"] {
+  --color-accent-fill: var(--palette-lime-600);
+  --color-accent-fill-hover: var(--palette-lime-700);
+  --color-accent-fill-active: var(--palette-lime-800);
+}
+
+[data-accent="emerald"] {
+  --color-accent-fill: var(--palette-emerald-600);
+  --color-accent-fill-hover: var(--palette-emerald-700);
+  --color-accent-fill-active: var(--palette-emerald-800);
+}
+
+[data-accent="silver-dark"] {
+  --color-accent-fill: var(--palette-zinc-500);
+  --color-accent-fill-hover: var(--palette-zinc-600);
+  --color-accent-fill-active: var(--palette-zinc-700);
+}
+
+[data-accent="silver"] {
+  --color-accent-fill: var(--palette-zinc-400);
+  --color-accent-fill-hover: var(--palette-zinc-500);
+  --color-accent-fill-active: var(--palette-zinc-600);
+}
+
+[data-accent="silver-bright"] {
+  --color-accent-fill: var(--palette-zinc-300);
+  --color-accent-fill-hover: var(--palette-zinc-400);
+  --color-accent-fill-active: var(--palette-zinc-500);
 }

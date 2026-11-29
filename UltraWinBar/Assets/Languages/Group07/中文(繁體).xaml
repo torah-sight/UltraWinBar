@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">“Modern Glass”主題的霓虹色。</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>青色</s:String>
+        <s:String>天藍色</s:String>
+        <s:String>藍色</s:String>
         <s:String>紫罗兰色</s:String>
+        <s:String>紫色</s:String>
         <s:String>品紅色</s:String>
-        <s:String>翠綠色</s:String>
-        <s:String>琥珀色</s:String>
         <s:String>玫瑰色</s:String>
+        <s:String>紅色</s:String>
+        <s:String>橙色</s:String>
+        <s:String>琥珀色</s:String>
+        <s:String>黃色</s:String>
+        <s:String>青檸色</s:String>
+        <s:String>翠綠色</s:String>
+        <s:String>深銀色</s:String>
+        <s:String>銀色</s:String>
+        <s:String>亮銀色</s:String>
     </x:Array>
     <s:String x:Key="location_text">位置(_I)：</s:String>
     <s:String x:Key="location_tip">更改螢幕上的工作列位置。</s:String>

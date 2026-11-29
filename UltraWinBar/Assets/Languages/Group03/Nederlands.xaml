@@ -19,11 +19,21 @@
     <s:String x:Key="accent_tip">De neonkleur van het thema Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Cyaan</s:String>
+        <s:String>Hemelsblauw</s:String>
+        <s:String>Blauw</s:String>
         <s:String>Violet</s:String>
+        <s:String>Paars</s:String>
         <s:String>Fuchsia</s:String>
-        <s:String>Smaragd</s:String>
-        <s:String>Amber</s:String>
         <s:String>Roze</s:String>
+        <s:String>Rood</s:String>
+        <s:String>Oranje</s:String>
+        <s:String>Amber</s:String>
+        <s:String>Geel</s:String>
+        <s:String>Limoengroen</s:String>
+        <s:String>Smaragd</s:String>
+        <s:String>Donker zilver</s:String>
+        <s:String>Zilver</s:String>
+        <s:String>Licht zilver</s:String>
     </x:Array>
     <s:String x:Key="location_text">Locatie:</s:String>
     <s:String x:Key="location_tip">Hiermee verandert u de plek van de taakbalk op het scherm.</s:String>

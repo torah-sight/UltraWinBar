@@ -18,11 +18,21 @@
     <s:String x:Key="accent_tip">Неонска боја теме Modern Glass.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
         <s:String>Тиркизна</s:String>
+        <s:String>Небескоплава</s:String>
+        <s:String>Плава</s:String>
         <s:String>Љубичаста</s:String>
+        <s:String>Пурпурна</s:String>
         <s:String>Фуксија</s:String>
-        <s:String>Смарагдна</s:String>
-        <s:String>Ћилибарна</s:String>
         <s:String>Ружичаста</s:String>
+        <s:String>Црвена</s:String>
+        <s:String>Наранџаста</s:String>
+        <s:String>Ћилибарна</s:String>
+        <s:String>Жута</s:String>
+        <s:String>Лимета</s:String>
+        <s:String>Смарагдна</s:String>
+        <s:String>Тамносребрна</s:String>
+        <s:String>Сребрна</s:String>
+        <s:String>Светлосребрна</s:String>
     </x:Array>
     <s:String x:Key="location_text">_Положај:</s:String>
     <s:String x:Key="location_tip">Изаберите положај траке задатака на екрану.</s:String>
