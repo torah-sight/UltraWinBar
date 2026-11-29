@@ -170,7 +170,7 @@ internal static class CalendarWindowChecks
         var month = Day("2026-02-01");
         var blessing = DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text);
         Check(blessing.Events.Any(day => day.Name == "Mevarchim — Iyar" && day.Kind == DayKind.Minor) &&
-              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "русский", null, text).Events.Any(day => day.Name == "Мевархим — ияр") &&
+              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "русский", null, text).Events.Any(day => day.Name == "Мевархим — Ияр") &&
               DayDetailsBuilder.Cell(Day("2026-02-14"), month, Day("2026-04-02"), false, "English", null, text).Tooltip.Contains("Mevarchim — Adar") &&
               !DayDetailsBuilder.Cell(Day("2026-04-18"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Mevarchim")),
             "The Shabbat before Rosh Chodesh is a block of its cell in two words (Mevarchim and the month); Shabbat that is Rosh Chodesh is not.");
@@ -277,7 +277,7 @@ internal static class CalendarWindowChecks
         Check(rambam.HasYahrzeit && rambam.Tooltip.Contains("Rambam") && !DayDetailsBuilder.Cell(Day("2026-01-09"), Day("2026-01-01"), Day("2026-01-01"), false, "English", new[] { "rambam", "abir_yaakov" }, text).HasYahrzeit,
             "A day with a yahrzeit is marked, unless it is hidden.");
         Check(DayDetailsBuilder.HebrewMonths(Day("2026-11-01"), "English") == "Heshvan – Kislev 5787" && DayDetailsBuilder.HebrewMonths(Day("2026-09-01"), "English") == "Elul 5786 – Tishri 5787" &&
-            DayDetailsBuilder.HebrewMonths(Day("2026-03-01"), "русский") == "адар – нисан 5786", "The Hebrew months of a Gregorian month, with the turn of the year.");
+            DayDetailsBuilder.HebrewMonths(Day("2026-03-01"), "русский") == "Адар – Нисан 5786", "The Hebrew months of a Gregorian month, with the turn of the year.");
         // All the cells of 42 days of a year: none fails, each has its numbers.
         int cells = 0;
         for (DateTime day = Day("2026-01-01"); day < Day("2027-03-01"); day = day.AddDays(1))

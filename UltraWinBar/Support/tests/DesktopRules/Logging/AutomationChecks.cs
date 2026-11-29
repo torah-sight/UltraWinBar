@@ -160,10 +160,12 @@ internal static class AutomationChecks
         if (!File.ReadAllText(Path.Combine(project, "Shell", "Automation", "AutomationMode.cs")).Contains("AppBarManager.WorkAreaWritesDisabled = true;"))
             throw new Exception("Entering the automation mode must disable the work-area writes of the shell library.");
 
+        // A write is a call of SystemParametersInfo with SETWORKAREA; reading the change message (SETTINGCHANGE) is not one.
+        var workAreaCall = new System.Text.RegularExpressions.Regex(@"SystemParametersInfo\(\s*\(int\)\s*(NativeMethods\.)?SPI\.SETWORKAREA");
         var writers = Directory.EnumerateFiles(project, "*.cs", SearchOption.AllDirectories)
             .Where(file => !file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) &&
                            !file.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar) &&
-                           !file.Contains(Path.Combine("Support", "tests")) && File.ReadAllText(file).Contains("SPI.SETWORKAREA"))
+                           !file.Contains(Path.Combine("Support", "tests")) && workAreaCall.IsMatch(File.ReadAllText(file)))
             .Select(file => Path.GetFileName(file)).OrderBy(name => name).ToArray();
         if (!writers.SequenceEqual(new[] { "AppBarManager.cs", "WorkAreaManager.cs" }))
             throw new Exception("Only AppBarManager and WorkAreaManager may write the work area, and both ask the automation mode first: " + string.Join(", ", writers));
