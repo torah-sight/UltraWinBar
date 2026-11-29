@@ -206,7 +206,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"
                               MinWidth="520" />
-            <ColumnDefinition Width="500" />
+            <ColumnDefinition Width="390" />
         </Grid.ColumnDefinitions>
         <!-- The month row, over the whole width: the civil month by the left arrow, the Hebrew ones by the right,
              the chosen day's Hebrew date and its week's portion in the middle. -->
@@ -535,6 +535,26 @@
                                 <Setter TargetName="Cell"
                                         Property="Opacity"
                                         Value="0.5" />
+                            </DataTrigger>
+                            <!-- Bein HaMetzarim: a black frame through the Three Weeks, a darker and thicker one in the Nine Days.
+                                 Before today's trigger, so today keeps its accent frame. -->
+                            <DataTrigger Binding="{Binding Mourning}"
+                                         Value="ThreeWeeks">
+                                <Setter TargetName="Cell"
+                                        Property="BorderBrush"
+                                        Value="#A6000000" />
+                                <Setter TargetName="Cell"
+                                        Property="BorderThickness"
+                                        Value="2" />
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding Mourning}"
+                                         Value="NineDays">
+                                <Setter TargetName="Cell"
+                                        Property="BorderBrush"
+                                        Value="#FF000000" />
+                                <Setter TargetName="Cell"
+                                        Property="BorderThickness"
+                                        Value="3" />
                             </DataTrigger>
                             <DataTrigger Binding="{Binding IsToday}"
                                          Value="True">

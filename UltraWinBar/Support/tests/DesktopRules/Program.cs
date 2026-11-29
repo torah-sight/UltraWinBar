@@ -40,6 +40,7 @@ Step("CoordinateChecks", () => CoordinateChecks.Run(args, repositoryRoot));
 Step("PlaceChecks", () => PlaceChecks.Run(args, repositoryRoot));
 Step("CalendarChecks", () => CalendarChecks.Run(args, repositoryRoot));
 Step("HolidayChecks", () => HolidayChecks.Run(args, repositoryRoot));
+Step("HaftarahChecks", () => HaftarahChecks.Run(args, repositoryRoot));
 Step("ZmanimChecks", () => ZmanimChecks.Run(args, repositoryRoot));
 Step("YahrzeitChecks", () => YahrzeitChecks.Run(args, repositoryRoot));
 Step("CalendarWindowChecks", () => CalendarWindowChecks.Run(args, repositoryRoot));

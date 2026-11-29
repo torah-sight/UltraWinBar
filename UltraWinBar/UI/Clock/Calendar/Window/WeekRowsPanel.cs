@@ -11,6 +11,19 @@ namespace UltraWinBar.Utilities
     /// </summary>
     public sealed class WeekRowsPanel : Panel
     {
+        /// <summary>The days of a week run from the right edge to the left (a Hebrew month), whatever the window's direction.</summary>
+        public static readonly DependencyProperty RightToLeftProperty = DependencyProperty.RegisterAttached(
+            "RightToLeft", typeof(bool), typeof(WeekRowsPanel),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsArrange));
+
+        public static bool GetRightToLeft(DependencyObject element) => (bool)element.GetValue(RightToLeftProperty);
+
+        public static void SetRightToLeft(DependencyObject element, bool value) => element.SetValue(RightToLeftProperty, value);
+
+        // The column of a day: a window that is right to left mirrors the columns by itself, so only a left to right one is reversed.
+        internal static int Column(int index, bool rightToLeft, FlowDirection flow) =>
+            rightToLeft && flow == FlowDirection.LeftToRight ? 6 - index % 7 : index % 7;
+
         private double[] rows = Array.Empty<double>();
 
         protected override Size MeasureOverride(Size available)
@@ -34,10 +47,11 @@ namespace UltraWinBar.Utilities
         {
             double[] heights = Fit(rows, final.Height);
             double column = final.Width / 7, top = 0;
+            bool rightToLeft = GetRightToLeft(this);
             for (int i = 0; i < InternalChildren.Count; i++)
             {
                 if (i > 0 && i % 7 == 0) top += heights[i / 7 - 1];
-                InternalChildren[i].Arrange(new Rect(column * (i % 7), top, column, heights[i / 7]));
+                InternalChildren[i].Arrange(new Rect(column * Column(i, rightToLeft, FlowDirection), top, column, heights[i / 7]));
             }
             return final;
         }

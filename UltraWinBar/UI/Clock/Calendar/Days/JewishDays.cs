@@ -13,6 +13,12 @@ namespace UltraWinBar.Utilities
     /// </summary>
     public enum PrayerChange { MashivHaruach, VetenTal, VetenBracha, MoridHatal }
 
+    /// <summary>The mourning for the Temple (Bein HaMetzarim): the Three Weeks, and the Nine Days of Av at their end.</summary>
+    public enum Mourning { None, ThreeWeeks, NineDays }
+
+    /// <summary>The Hallel of the morning prayer: none, the half (Rosh Chodesh, the middle days of Pesach) or the whole.</summary>
+    public enum Hallel { None, Half, Full }
+
     /// <summary>
     /// What makes a day special in the Jewish calendar: a festival or a day of it, a fast, a minor or a modern day, Rosh
     /// Chodesh. Number is the day within the festival (Hanukkah: 1 to 8), Count the days it lasts here (Pesach: 7 in
@@ -174,6 +180,112 @@ namespace UltraWinBar.Utilities
             string ofDay = names[(day - 1) % 7], ofWeek = names[(day - 1) / 7];
             return hebrew ? ofDay + " שב" + ofWeek : slavic ? ofDay + " ше-бе-" + ofWeek : ofDay + " she'b'" + ofWeek;
         }
+
+        /// <summary>
+        /// The mourning of Bein HaMetzarim a date is in: the Three Weeks from 17 Tammuz, the Nine Days from 1 Av to Tisha B'Av,
+        /// and 10 Av when the fast is moved there off the Shabbat. None outside them or outside the Hebrew calendar.
+        /// </summary>
+        public static Mourning MourningOf(DateTime date)
+        {
+            date = date.Date;
+            if (date < Calendar.MinSupportedDateTime.AddYears(1) || date > Calendar.MaxSupportedDateTime.AddYears(-1)) return Mourning.None;
+            int year = Calendar.GetYear(date), month = MonthNumber(date), day = Calendar.GetDayOfMonth(date);
+            if (month == Tammuz && day >= 17) return Mourning.ThreeWeeks;
+            if (month != Av || day > 10) return Mourning.None;
+            return day <= 9 || Day(year, Av, 9).DayOfWeek == DayOfWeek.Saturday ? Mourning.NineDays : Mourning.None;
+        }
+
+        private static readonly Dictionary<Mourning, string[]> MourningNames = new Dictionary<Mourning, string[]>
+        {
+            [Mourning.ThreeWeeks] = new[] { "Bein HaMetzarim (the Three Weeks)", "Бейн а-мецарим (Три недели)", "בין המצרים" },
+            [Mourning.NineDays] = new[] { "The Nine Days", "Девять дней", "תשעת הימים" },
+        };
+
+        /// <summary>The name of a time of mourning; null for none.</summary>
+        public static string MourningName(Mourning mourning, string language) => mourning == Mourning.None ? null
+            : MourningNames[mourning][language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+
+        /// <summary>
+        /// The Hallel of the morning prayer of the date: the whole on Sukkot (with its middle days and Hoshana Rabba), Shemini
+        /// Atzeret, Simchat Torah, Hanukkah, the first day of Pesach (and the second outside Israel) and Shavuot; the half on
+        /// Rosh Chodesh, the middle days of Pesach and its last days. None on Rosh Hashana, Yom Kippur, Purim and the fasts, or
+        /// outside the Hebrew calendar. The days of the State of Israel are left out: whether their Hallel is said is disputed.
+        /// </summary>
+        public static Hallel HallelOn(DateTime date, bool israel)
+        {
+            Hallel result = Hallel.None;
+            foreach (JewishDay day in Days(date, israel))
+            {
+                Hallel hallel = day.Key switch
+                {
+                    "Sukkot" or "CholHamoedSukkot" or "HoshanaRabba" or "SheminiAtzeret" or "SimchatTorah" or "Hanukkah" or "Shavuot" => Hallel.Full,
+                    "Pesach" => day.Number == 1 || day.Number == 2 ? Hallel.Full : Hallel.Half,
+                    "CholHamoedPesach" or "RoshChodesh" => Hallel.Half,
+                    _ => Hallel.None,
+                };
+                if (hallel > result) result = hallel;
+            }
+            return result;
+        }
+
+        private static readonly Dictionary<Hallel, string[]> HallelNames = new Dictionary<Hallel, string[]>
+        {
+            [Hallel.Half] = new[] { "Half Hallel", "Халель половинный", "חצי הלל" },
+            [Hallel.Full] = new[] { "Complete Hallel", "Халель полный", "הלל שלם" },
+        };
+
+        /// <summary>The name of a Hallel; null for none.</summary>
+        public static string HallelName(Hallel hallel, string language) => hallel == Hallel.None ? null
+            : HallelNames[hallel][language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+
+        /// <summary>
+        /// Whether the date is a Birkat HaChama, the blessing of the sun said once in 28 years, on the Wednesday morning that
+        /// follows the evening when the sun returns to where it stood at the creation (by Shmuel's year of 365 days and 6
+        /// hours, which is that of the Julian calendar): the Wednesday that is 26 March of the Julian calendar, in a Julian
+        /// year that leaves 21 after division by 28. By the civil calendar that is 8 April from 1900 to 2099, then a day later
+        /// each century that has no leap day (9 April from 2100).
+        /// </summary>
+        public static bool BirkatHachama(DateTime date)
+        {
+            date = date.Date;
+            if (date.DayOfWeek != DayOfWeek.Wednesday || date.Month < 3 || date.Month > 4 || date.Year < 1583 || date.Year % 28 != 21) return false;
+            return date == new DateTime(date.Year, 3, 26).AddDays(date.Year / 100 - date.Year / 400 - 2);
+        }
+
+        private static readonly string[][] FastEdgeNames =
+        {
+            new[] { "Fast ends", "Конец поста", "סוף הצום" }, new[] { "Fast begins", "Начало поста", "תחילת הצום" },
+        };
+
+        /// <summary>"Fast begins" or "Fast ends", for a row of the times.</summary>
+        public static string FastEdgeName(bool begins, string language) => FastEdgeNames[begins ? 1 : 0][language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+
+        private static readonly string[] BirkatHachamaNames =
+            { "Birkat HaChama (blessing of the sun)", "Биркат а-хама (благословение солнца)", "ברכת החמה" };
+
+        public static string BirkatHachamaName(string language) => BirkatHachamaNames[language == "עברית" ? 2 : language == "русский" ? 1 : 0];
+
+        /// <summary>
+        /// The Rosh Chodesh that the Shabbat of the date blesses (Shabbat Mevarchim HaChodesh), or null for another day: the
+        /// first day of the Rosh Chodesh that comes within the week after it. Tishrei is not blessed, so the Shabbat before
+        /// Rosh Hashana has none; a Shabbat that is itself Rosh Chodesh blesses the next, a month away, and so has none.
+        /// </summary>
+        public static JewishDay Mevarchim(DateTime date)
+        {
+            date = date.Date;
+            if (date.DayOfWeek != DayOfWeek.Saturday) return null;
+            for (int ahead = 1; ahead <= 7; ahead++)
+                foreach (JewishDay day in Days(date.AddDays(ahead), false))
+                    if (day.Key == "RoshChodesh" && day.Number == 1) return day;
+            return null;
+        }
+
+        private static readonly string[] MevarchimNames =
+            { "Shabbat Mevarchim HaChodesh", "Шаббат Мевархим а-ходеш", "שבת מברכים החודש" };
+
+        /// <summary>"Shabbat Mevarchim HaChodesh — Tevet": the Shabbat's name and the month that is blessed.</summary>
+        public static string MevarchimName(JewishDay month, string language) =>
+            MevarchimNames[language == "עברית" ? 2 : language == "русский" ? 1 : 0] + " — " + HebrewClockFormatter.MonthName(month.Month, month.LeapYear, language);
 
         /// <summary>
         /// The candles of Hanukkah besides the shamash: 1 on 25 Kislev to 8 on 2 or 3 Tevet; 0 outside it or outside the

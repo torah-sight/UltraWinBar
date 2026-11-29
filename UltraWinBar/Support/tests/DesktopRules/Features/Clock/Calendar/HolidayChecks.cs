@@ -18,6 +18,11 @@ internal static class HolidayChecks
         CheckModernDays();
         CheckFirstborn();
         CheckSpecialShabbatot();
+        CheckMourning();
+        CheckBirkatHachama();
+        CheckHallel();
+        CheckMevarchim();
+        CheckDafYomi();
         CheckNames();
         CheckMolad();
     }
@@ -213,6 +218,206 @@ internal static class HolidayChecks
                 throw new Exception($"{year}: the fast of the firstborn must come once, on {expected:yyyy-MM-dd}, not {string.Join(", ", fasts.Select(day => day.ToString("yyyy-MM-dd")))}.");
         }
         Console.WriteLine("PASS: the fast of the firstborn comes once in each of 201 years, on the eve of Pesach or the Thursday before it.");
+    }
+
+    // Bein HaMetzarim. The dates are pyluach's: in 5786 17 Tammuz is Thursday 2 July 2026, 1 Av 15 July, 9 Av 23 July; in
+    // 5782 17 Tammuz was Shabbat 16 July 2022, 1 Av 29 July, 9 Av Shabbat 6 August, so the fast was on 10 Av, 7 August.
+    private static void CheckMourning()
+    {
+        DateTime Gregorian(string text) => DateTime.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var expected = new (string Date, Mourning Mourning)[]
+        {
+            ("2026-07-01", Mourning.None), ("2026-07-02", Mourning.ThreeWeeks), ("2026-07-14", Mourning.ThreeWeeks),
+            ("2026-07-15", Mourning.NineDays), ("2026-07-23", Mourning.NineDays), ("2026-07-24", Mourning.None),
+            ("2022-07-15", Mourning.None), ("2022-07-16", Mourning.ThreeWeeks), ("2022-07-28", Mourning.ThreeWeeks),
+            ("2022-07-29", Mourning.NineDays), ("2022-08-06", Mourning.NineDays), ("2022-08-07", Mourning.NineDays),
+            ("2022-08-08", Mourning.None), ("2026-11-28", Mourning.None),
+        };
+        foreach (var (date, mourning) in expected)
+            if (JewishCalendar.MourningOf(Gregorian(date)) != mourning)
+                throw new Exception($"{date}: expected {mourning}, got {JewishCalendar.MourningOf(Gregorian(date))}.");
+        // Every year: 22 days from 17 Tammuz to 9 Av, of them 9 from 1 Av, and one more when 9 Av is Shabbat.
+        for (int year = 5700; year <= 5900; year++)
+        {
+            int threeWeeks = 0, nineDays = 0;
+            for (DateTime day = Calendar.ToDateTime(year, 1, 1, 0, 0, 0, 0); day < Calendar.ToDateTime(year + 1, 1, 1, 0, 0, 0, 0); day = day.AddDays(1))
+            {
+                Mourning mourning = JewishCalendar.MourningOf(day);
+                if (mourning != Mourning.None) threeWeeks++;
+                if (mourning == Mourning.NineDays) nineDays++;
+            }
+            // Av is the 11th month of a plain year of the .NET calendar and the 12th of a leap one.
+            bool moved = Calendar.ToDateTime(year, Calendar.IsLeapYear(year) ? 12 : 11, 9, 0, 0, 0, 0).DayOfWeek == DayOfWeek.Saturday;
+            if (threeWeeks != (moved ? 23 : 22) || nineDays != (moved ? 10 : 9))
+                throw new Exception($"{year}: Bein HaMetzarim must have {(moved ? 23 : 22)} days and the Nine Days {(moved ? 10 : 9)}, not {threeWeeks} and {nineDays}.");
+        }
+        if (JewishCalendar.MourningName(Mourning.NineDays, "русский") != "Девять дней" || JewishCalendar.MourningName(Mourning.None, "English") != null)
+            throw new Exception("The times of mourning are named wrong.");
+        Console.WriteLine("PASS: Bein HaMetzarim runs from 17 Tammuz to Tisha B'Av, the Nine Days from 1 Av, to 10 Av when the fast is moved off the Shabbat.");
+    }
+
+    // Birkat HaChama: Hebcal lists 8 April 2009, 2037, 2065 and 2093 and 9 April 2121, 2149 and 2177 (14 Nisan 5769, 23 Nisan 5797, 2 Nisan
+    // 5825, 12 Nisan 5853, 21 Nisan 5881); the rest follow from the same rule, a day later each century without a leap day.
+    private static void CheckBirkatHachama()
+    {
+        var expected = new[]
+        {
+            "1925-04-08", "1953-04-08", "1981-04-08", "2009-04-08", "2037-04-08", "2065-04-08", "2093-04-08", "2121-04-09", "2149-04-09", "2177-04-09",
+            "2205-04-10", "2233-04-10", "2261-04-10", "2289-04-10",
+        };
+        var found = new List<DateTime>();
+        for (DateTime day = new DateTime(1900, 1, 1); day < new DateTime(2300, 1, 1); day = day.AddDays(1))
+            if (JewishCalendar.BirkatHachama(day)) found.Add(day);
+        if (!found.Select(day => day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)).SequenceEqual(expected) || found.Any(day => day.DayOfWeek != DayOfWeek.Wednesday))
+            throw new Exception($"Birkat HaChama is a Wednesday every 28 years, expected {string.Join(", ", expected)}, got {string.Join(", ", found.Select(day => day.ToString("yyyy-MM-dd")))}.");
+        // Its Hebrew dates (Nisan is the 7th month of a plain year of the .NET calendar, the 8th of a leap one).
+        (int Year, int Day)[] hebrew = { (2009, 14), (2037, 23), (2065, 2), (2093, 12), (2121, 21) };
+        foreach (var (year, dayOfNisan) in hebrew)
+        {
+            DateTime blessing = found.Single(day => day.Year == year);
+            int hebrewYear = Calendar.GetYear(blessing);
+            if (Calendar.GetMonth(blessing) != (Calendar.IsLeapYear(hebrewYear) ? 8 : 7) || Calendar.GetDayOfMonth(blessing) != dayOfNisan)
+                throw new Exception($"Birkat HaChama of {year} is on {dayOfNisan} Nisan, not on month {Calendar.GetMonth(blessing)} day {Calendar.GetDayOfMonth(blessing)}.");
+        }
+        if (JewishCalendar.BirkatHachama(new DateTime(2037, 4, 7)) || JewishCalendar.BirkatHachama(new DateTime(2037, 4, 15)) || JewishCalendar.BirkatHachamaName("עברית") != "ברכת החמה")
+            throw new Exception("Birkat HaChama is on its day only, and named.");
+        Console.WriteLine("PASS: Birkat HaChama falls on 14 Wednesdays from 1900 to 2300, as Hebcal gives them, 28 years apart.");
+    }
+
+    // The Hallel by date: the dates are of 5786 and 5787 as an independent calendar (pyluach) gives them.
+    private static void CheckHallel()
+    {
+        DateTime Gregorian(string text) => DateTime.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        var expected = new (string Date, Hallel Diaspora, Hallel Israel)[]
+        {
+            ("2026-09-12", Hallel.None, Hallel.None), ("2026-09-13", Hallel.None, Hallel.None), ("2026-09-21", Hallel.None, Hallel.None), // Rosh Hashana, Yom Kippur
+            ("2026-09-26", Hallel.Full, Hallel.Full), ("2026-09-27", Hallel.Full, Hallel.Full), ("2026-10-02", Hallel.Full, Hallel.Full), // Sukkot, its second day, Hoshana Rabba
+            ("2026-10-03", Hallel.Full, Hallel.Full), ("2026-10-04", Hallel.Full, Hallel.None), // Shemini Atzeret, Simchat Torah outside Israel only
+            ("2026-10-11", Hallel.Half, Hallel.Half), ("2026-10-12", Hallel.Half, Hallel.Half), // Rosh Chodesh Cheshvan
+            ("2026-12-05", Hallel.Full, Hallel.Full), ("2026-12-10", Hallel.Full, Hallel.Full), ("2026-12-12", Hallel.Full, Hallel.Full), ("2026-12-13", Hallel.None, Hallel.None), // Hanukkah, Rosh Chodesh Tevet in it, its eighth day
+            ("2026-03-03", Hallel.None, Hallel.None), ("2026-07-23", Hallel.None, Hallel.None), // Purim, Tisha B'Av
+            ("2026-04-02", Hallel.Full, Hallel.Full), ("2026-04-03", Hallel.Full, Hallel.Half), ("2026-04-04", Hallel.Half, Hallel.Half), // Pesach, its second day, a middle day
+            ("2026-04-08", Hallel.Half, Hallel.Half), ("2026-04-09", Hallel.Half, Hallel.None), // the last days of Pesach
+            ("2026-04-17", Hallel.Half, Hallel.Half), ("2026-04-18", Hallel.Half, Hallel.Half), ("2026-04-19", Hallel.None, Hallel.None), // Rosh Chodesh Iyar
+            ("2026-05-22", Hallel.Full, Hallel.Full), ("2026-05-23", Hallel.Full, Hallel.None), ("2026-11-28", Hallel.None, Hallel.None), // Shavuot, an ordinary Shabbat
+        };
+        foreach (var (date, diaspora, israel) in expected)
+        {
+            if (JewishCalendar.HallelOn(Gregorian(date), false) != diaspora || JewishCalendar.HallelOn(Gregorian(date), true) != israel)
+                throw new Exception($"{date}: the Hallel is {diaspora} outside Israel and {israel} in it, not {JewishCalendar.HallelOn(Gregorian(date), false)} and {JewishCalendar.HallelOn(Gregorian(date), true)}.");
+        }
+        // Every year: 21 days of the whole Hallel outside Israel (Sukkot 7, Shemini Atzeret and Simchat Torah 2, Hanukkah 8, Pesach 2,
+        // Shavuot 2) and 18 in it (the festivals are a day shorter); the half on 6 days of Pesach and on the days of Rosh Chodesh that Hanukkah has not.
+        for (int year = 5700; year <= 5900; year++)
+        {
+            int[] full = new int[2], half = new int[2], roshChodesh = new int[2];
+            for (DateTime day = Calendar.ToDateTime(year, 1, 1, 0, 0, 0, 0); day < Calendar.ToDateTime(year + 1, 1, 1, 0, 0, 0, 0); day = day.AddDays(1))
+                for (int where = 0; where < 2; where++)
+                {
+                    Hallel hallel = JewishCalendar.HallelOn(day, where == 1);
+                    if (hallel == Hallel.Full) full[where]++;
+                    if (hallel == Hallel.Half) half[where]++;
+                    var days = JewishCalendar.Days(day, where == 1);
+                    if (days.Any(item => item.Key == "RoshChodesh") && !days.Any(item => item.Key == "Hanukkah")) roshChodesh[where]++;
+                }
+            if (full[0] != 21 || full[1] != 18 || half[0] != 6 + roshChodesh[0] || half[1] != 6 + roshChodesh[1] || roshChodesh[0] < 12)
+                throw new Exception($"{year}: whole Hallel on {full[0]} days outside Israel and {full[1]} in it, half on {half[0]} / {half[1]} (Rosh Chodesh {roshChodesh[0]}).");
+        }
+        if (JewishCalendar.HallelName(Hallel.None, "English") != null || JewishCalendar.HallelName(Hallel.Half, "עברית") != "חצי הלל" || JewishCalendar.HallelName(Hallel.Full, "русский") != "Халель полный")
+            throw new Exception("The Hallel is named wrong.");
+        Console.WriteLine("PASS: the Hallel of the days of 5786 and 5787 (whole, half, none, in Israel and outside it), and 21 / 18 days of the whole Hallel in each of 201 years.");
+    }
+
+    // The Shabbat that blesses the month: the last Shabbat before the first day of Rosh Chodesh, none before Tishrei.
+    private static void CheckMevarchim()
+    {
+        DateTime Gregorian(string text) => DateTime.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        string Month(string date) => JewishCalendar.Mevarchim(Gregorian(date)) is { } day ? HebrewClockFormatter.MonthName(day.Month, day.LeapYear, "English") : null;
+        // 14 February 2026 blesses Adar (Rosh Chodesh is Tuesday 17 and Wednesday 18); 11 April Iyar (Friday 17 and Shabbat 18, which blesses nothing);
+        // 9 May is too early for Sivan (Rosh Chodesh Sunday 17 May), 16 May is the one; Rosh Hashana of 5787 is Shabbat 12 September, and the
+        // Shabbat before it blesses no Tishrei; Cheshvan is blessed on Shabbat 10 October (Rosh Chodesh Sunday 11 and Monday 12), not on Shemini Atzeret.
+        var expected = new (string Date, string Month)[]
+        {
+            ("2026-02-14", "Adar"), ("2026-02-21", null), ("2026-04-11", "Iyar"), ("2026-04-18", null), ("2026-05-09", null), ("2026-05-16", "Sivan"),
+            ("2026-09-05", null), ("2026-09-12", null), ("2026-09-19", null), ("2026-10-03", null), ("2026-10-10", "Cheshvan"), ("2026-02-17", null),
+        };
+        foreach (var (date, month) in expected)
+            if (Month(date) != month) throw new Exception($"{date}: the Shabbat blesses {month ?? "no month"}, not {Month(date) ?? "none"}.");
+        // In a leap year 5787 both Adars are blessed: Adar I (Rosh Chodesh on 30 Shevat) and Adar II.
+        var leap = Enumerable.Range(0, 400).Select(offset => Gregorian("2026-09-12").AddDays(offset)).Where(day => JewishCalendar.Mevarchim(day) != null)
+            .Select(day => HebrewClockFormatter.MonthName(JewishCalendar.Mevarchim(day).Month, JewishCalendar.Mevarchim(day).LeapYear, "English")).ToList();
+        if (!leap.Contains("Adar I") || !leap.Contains("Adar II")) throw new Exception($"A leap year blesses both Adars: {string.Join(", ", leap)}.");
+        for (int year = 5700; year <= 5900; year++)
+        {
+            DateTime first = Calendar.ToDateTime(year, 1, 1, 0, 0, 0, 0), next = Calendar.ToDateTime(year + 1, 1, 1, 0, 0, 0, 0);
+            int count = 0;
+            for (DateTime day = first; day < next; day = day.AddDays(1))
+            {
+                var blessed = JewishCalendar.Mevarchim(day);
+                if (blessed == null) continue;
+                count++;
+                // The first day of the Rosh Chodesh it blesses comes within the week after it.
+                bool within = Enumerable.Range(1, 7).Any(ahead => JewishCalendar.Days(day.AddDays(ahead), false).Any(item => item.Key == "RoshChodesh" && item.Number == 1));
+                if (day.DayOfWeek != DayOfWeek.Saturday || !within) throw new Exception($"{day:yyyy-MM-dd} blesses a month badly.");
+            }
+            int months = Calendar.IsLeapYear(year) ? 13 : 12;
+            if (count != months - 1) throw new Exception($"{year}: {count} Shabbatot bless a month, not {months - 1} (every month but Tishrei).");
+        }
+        Console.WriteLine("PASS: the Shabbat that blesses the month is the last before Rosh Chodesh, 11 times in a plain year and 12 in a leap one over 201 years, none for Tishrei.");
+    }
+
+    // The Daf Yomi. Anchors: the dates and pages Hebcal gives (1924 to 2200, the old and the new cycles) and the ends of the cycles.
+    private static void CheckDafYomi()
+    {
+        DateTime Gregorian(string text) => DateTime.ParseExact(text, "yyyy-MM-dd", CultureInfo.InvariantCulture);
+        string Page(string date, string language = "English") => DafYomi.Describe(DafYomi.On(Gregorian(date)), language);
+        var anchors = new (string Date, string Page)[]
+        {
+            ("1923-09-11", "Berachot 2"), ("1924-01-01", "Shabbat 51"), ("1924-02-14", "Shabbat 95"), ("1950-06-15", "Bava Batra 44"), ("1975-06-23", "Niddah 73"),
+            ("1975-06-24", "Berachot 2"), ("1982-02-01", "Chullin 107"), ("2005-03-10", "Berachot 10"), ("2013-11-05", "Shekalim 18"), ("2019-12-31", "Niddah 69"),
+            ("2020-01-04", "Niddah 73"), ("2020-01-05", "Berachot 2"), ("2026-04-02", "Menachot 81"), ("2026-11-28", "Arachin 11"), ("2027-06-07", "Niddah 73"),
+            ("2027-06-08", "Berachot 2"), ("2100-12-31", "Bechorot 22"), ("2200-07-04", "Yevamot 68"),
+        };
+        foreach (var (date, page) in anchors)
+            if (Page(date) != page) throw new Exception($"{date}: the Daf Yomi is {page}, not {Page(date)}.");
+        if (DafYomi.On(Gregorian("1923-09-10")) != null) throw new Exception("There is no Daf Yomi before 11 September 1923.");
+        // The days follow one another: the next page of the tractate, or the first page of the next one (Meilah 22, Kinnim 23, Tamid 26, Midot 34),
+        // and after Niddah 73 the cycle begins again; the cycles are 2702 days long up to 24 June 1975 and 2711 after it.
+        int[] first = Enumerable.Repeat(2, DafYomi.Count).ToArray();
+        first[36] = 23;
+        first[37] = 26;
+        first[38] = 34;
+        DafPage before = DafYomi.On(Gregorian("1923-09-11"));
+        DateTime start = Gregorian("1923-09-11");
+        var starts = new List<DateTime> { start };
+        for (DateTime day = start.AddDays(1); day < Gregorian("2300-01-01"); day = day.AddDays(1))
+        {
+            DafPage page = DafYomi.On(day);
+            bool next = page.Tractate == before.Tractate && page.Page == before.Page + 1 ||
+                        page.Tractate == before.Tractate + 1 && page.Page == first[page.Tractate] ||
+                        before.Tractate == DafYomi.Count - 1 && before.Page == 73 && page.Tractate == 0 && page.Page == 2;
+            if (!next) throw new Exception($"{day:yyyy-MM-dd}: {page} does not follow {before}.");
+            if (page.Tractate == 0 && page.Page == 2) starts.Add(day);
+            before = page;
+        }
+        for (int cycle = 1; cycle < starts.Count; cycle++)
+        {
+            int length = (starts[cycle] - starts[cycle - 1]).Days;
+            if (length != (starts[cycle] <= Gregorian("1975-06-24") ? 2702 : 2711)) throw new Exception($"The cycle that ended on {starts[cycle]:yyyy-MM-dd} was {length} days long.");
+        }
+        // The 8th cycle is the first of 2711 days, the 13th began on 3 August 2012 and the 14th on 5 January 2020; 51 cycles begin before 2300.
+        if (starts.Count != 51 || starts[7] != Gregorian("1975-06-24") || starts[12] != Gregorian("2012-08-03") || starts[13] != Gregorian("2020-01-05"))
+            throw new Exception($"The cycles begin on {string.Join(", ", starts.Select(day => day.ToString("yyyy-MM-dd")))}.");
+        // The names and the pages in letters, as Hebcal writes them in Hebrew.
+        if (Page("2026-11-28", "русский") != "Арахин 11" || Page("2026-11-28", "עברית") != "ערכין י״א" || Page("2005-03-10", "עברית") != "ברכות י׳" ||
+            Page("2013-11-05", "עברית") != "שקלים י״ח" || Page("1982-02-01", "עברית") != "חולין ק״ז" || Page("1924-01-01", "עברית") != "שבת נ״א" || Page("2100-12-31", "עברית") != "בכורות כ״ב" ||
+            DafYomi.HebrewNumber(15) != "ט״ו" || DafYomi.HebrewNumber(16) != "ט״ז" || DafYomi.HebrewNumber(100) != "ק׳" || DafYomi.HebrewNumber(115) != "קט״ו" || DafYomi.HebrewNumber(176) != "קע״ו" ||
+            DafYomi.LabelOf("English") != "Daf Yomi" || DafYomi.Count != 40)
+            throw new Exception("The Daf Yomi is named wrong.");
+        for (int tractate = 0; tractate < DafYomi.Count; tractate++)
+            if (new[] { "English", "русский", "עברית" }.Any(language => string.IsNullOrWhiteSpace(DafYomi.TractateName(tractate, language))))
+                throw new Exception($"Tractate {tractate} has no name in a language.");
+        Console.WriteLine("PASS: the Daf Yomi of 1923 to 2300 follows page after page through 51 cycles (2702 days, then 2711), as Hebcal gives it, named in three languages.");
     }
 
     // The Shabbatot with names of their own. The reference values are what an independent calendar (pyluach) gives for the four

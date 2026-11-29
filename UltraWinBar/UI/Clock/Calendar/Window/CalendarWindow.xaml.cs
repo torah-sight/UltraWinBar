@@ -225,6 +225,7 @@ namespace UltraWinBar
             rebuilding = true;
             try
             {
+                WeekRowsPanel.SetRightToLeft(list, hebrew);
                 list.ItemsSource = CalendarGrid.Days(start, hebrew)
                     .Select(day => DayDetailsBuilder.Cell(day, start, DateTime.Today, israel, AppLanguage, Settings.Instance.HiddenYahrzeits, Text, place))
                     .Select(cell => cell with
@@ -271,6 +272,9 @@ namespace UltraWinBar
             }
             settingsVersion++;
             WeekdayHeader.Children.Clear();
+            // A Hebrew month runs from the right edge to the left, as the grid under it does; a civil one follows the window.
+            if (HebrewGrid) WeekdayHeader.FlowDirection = FlowDirection.RightToLeft;
+            else WeekdayHeader.ClearValue(FlowDirectionProperty);
             // The days of the week as the Jewish count has them: 1 (Sunday) to 6 (Friday), then Shabbat; no names of a language.
             foreach (string name in WeekdayHeaders(Text("calendar_shabbat")))
                 WeekdayHeader.Children.Add(new TextBlock { Text = name, TextAlignment = TextAlignment.Center, FontSize = 14, FontWeight = FontWeights.Bold, Opacity = 0.85, Margin = new Thickness(0, 0, 0, 4) });
@@ -380,12 +384,13 @@ namespace UltraWinBar
             ShowDetails();
         }
 
-        // The arrow keys go by the days of the week: left and right a day, up and down a week.
+        // The arrow keys go by the days of the week: left and right a day, up and down a week; the days run to the left in a
+        // Hebrew month and in a right to left window.
         private void MonthList_PreviewKeyDown(object sender, KeyEventArgs e)
         {
             int step = e.Key == Key.Up ? -7 : e.Key == Key.Down ? 7 : e.Key == Key.Left ? -1 : e.Key == Key.Right ? 1 : 0;
             if (step == 0) return;
-            if (FlowDirection == FlowDirection.RightToLeft && (e.Key == Key.Left || e.Key == Key.Right)) step = -step;
+            if ((HebrewGrid || FlowDirection == FlowDirection.RightToLeft) && (e.Key == Key.Left || e.Key == Key.Right)) step = -step;
             e.Handled = true;
             DateTime day = chosen.AddDays(step);
             if (CalendarGrid.InMonth(day, month, HebrewGrid))
@@ -433,6 +438,20 @@ namespace UltraWinBar
                         details.Prayer.Winter ? Color.FromArgb(0xB3, 0x60, 0xA5, 0xFA) : Color.FromArgb(0xB3, 0xFB, 0x92, 0x3C), FontWeights.SemiBold));
                 // The day of rest: when it begins and ends, one highlighted line with candles.
                 if (details.Rest != null) card.Children.Add(RestLine(details.Rest, null));
+            }
+            // The maftir and the haftarah of a Shabbat or a festival, a card of their own.
+            if (details.Maftir != null || details.Haftarah != null)
+            {
+                Panel card = Card(null);
+                if (details.Maftir != null) Line(card, details.Maftir, bold: true);
+                if (details.Haftarah != null) Line(card, details.Haftarah, bold: details.Maftir == null, top: details.Maftir != null ? 3 : 0);
+            }
+            // The Hallel of the morning prayer and the Daf Yomi of the day, a card of their own.
+            if (details.Hallel != null || details.DafYomi != null)
+            {
+                Panel card = Card(null);
+                if (details.Hallel != null) Line(card, details.Hallel, bold: true);
+                if (details.DafYomi != null) Line(card, details.DafYomi, opacity: 0.85);
             }
             // The counting of the Omer, a card of its own: the day, and from the seventh the weeks and days.
             int omer = JewishCalendar.OmerDay(chosen);
@@ -491,7 +510,29 @@ namespace UltraWinBar
                     FillTimes(force: true);
                 }
             }
-            if (details.Molad != null) Line(Card(null), details.Molad, opacity: 0.8);
+            // The molad in two lines: what it is of, and when.
+            if (details.Molad != null)
+            {
+                Panel card = Card(null);
+                var (head, tail) = MoladLines(details.Molad);
+                Line(card, head, opacity: 0.8);
+                if (tail != null) Line(card, tail, opacity: 0.8);
+            }
+        }
+
+        /// <summary>
+        /// The text of a molad ("Molad of Tevet: Day 4, 11:11 and 4 chalakim") as two lines, at its first colon that is not in a time:
+        /// "Molad of Tevet" and "Day 4, 11:11 and 4 chalakim"; the whole text and null when it has no such colon.
+        /// </summary>
+        internal static (string Head, string Tail) MoladLines(string molad)
+        {
+            for (int i = 0; i < molad.Length; i++)
+            {
+                if (molad[i] != ':' && molad[i] != '：' || i + 1 < molad.Length && char.IsDigit(molad[i + 1])) continue;
+                string head = molad.Substring(0, i).Trim(), tail = molad.Substring(i + 1).Trim();
+                if (head.Length > 0 && tail.Length > 0) return (head, tail);
+            }
+            return (molad, null);
         }
 
         // The rows of the times of the chosen day, and their details and place; for today by the place's clock the line of the
@@ -524,6 +565,11 @@ namespace UltraWinBar
                     timesRows.Children.Add(RestLine(time.Name, time.Time, time.Chanukah));
                     continue;
                 }
+                if (time.Fast)
+                {
+                    timesRows.Children.Add(FastLine(time.Name, time.Time));
+                    continue;
+                }
                 // The whole row lights up under the pointer (the style takes the colors of the theme).
                 var row = new DockPanel();
                 var when = new TextBlock { Text = time.Time, Margin = new Thickness(12, 0, 0, 0), FontWeight = FontWeights.SemiBold, FlowDirection = FlowDirection.LeftToRight };
@@ -537,9 +583,39 @@ namespace UltraWinBar
                     DockPanel.SetDock(moon, Dock.Left);
                     row.Children.Add(moon);
                 }
-                row.Children.Add(new TextBlock { Text = time.Name, TextTrimming = TextTrimming.CharacterEllipsis });
+                row.Children.Add(new TextBlock { Text = time.Name, TextWrapping = TextWrapping.Wrap });
                 timesRows.Children.Add(new Border { Style = (Style)FindResource("DetailRow"), Child = row });
             }
+            // The rows are no wider than the longest of them needs and a gap: the times stand near their names, not at the far
+            // edge of the card.
+            timesRows.HorizontalAlignment = HorizontalAlignment.Left;
+            timesRows.ClearValue(MaxWidthProperty);
+            timesRows.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            timesRows.MaxWidth = timesRows.DesiredSize.Width + TimesGap;
+        }
+
+        // The space kept between the longest name among the times and the times.
+        private const double TimesGap = 28;
+
+        // The beginning or end of a fast: a line in the colors of the fasts' blocks, the time at the right in bold.
+        private static FrameworkElement FastLine(string name, string time)
+        {
+            var (back, edge) = ChipColors(DayKind.Fast);
+            var row = new DockPanel();
+            var when = new TextBlock { Text = time, Margin = new Thickness(12, 0, 0, 0), FontWeight = FontWeights.Bold, FlowDirection = FlowDirection.LeftToRight, VerticalAlignment = VerticalAlignment.Center };
+            DockPanel.SetDock(when, Dock.Right);
+            row.Children.Add(when);
+            row.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center });
+            return new Border
+            {
+                Child = row,
+                Margin = new Thickness(0, 2, 0, 2),
+                Padding = new Thickness(8, 2, 10, 2),
+                CornerRadius = new CornerRadius(6),
+                BorderThickness = new Thickness(3, 0, 0, 0),
+                Background = new SolidColorBrush(back),
+                BorderBrush = new SolidColorBrush(edge),
+            };
         }
 
         // The present moment among the times: a dot of the accent and the name between two lines of it, the time at the right.

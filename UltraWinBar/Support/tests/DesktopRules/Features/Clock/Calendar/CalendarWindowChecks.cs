@@ -15,6 +15,7 @@ internal static class CalendarWindowChecks
     {
         var english = EnglishStrings(repositoryRoot);
         CheckDetails(english);
+        CheckStudyAndFasts(english);
         CheckMonth(english);
         CheckTree();
         CheckWindows(repositoryRoot, english);
@@ -118,6 +119,68 @@ internal static class CalendarWindowChecks
         Console.WriteLine("PASS: the details of a day: Hebrew date, portion, festivals with their day numbers (one more in the diaspora), start and end of the rest, times of the day, candles before or after dark, havdalah, molad, yahrzeits, and none of it when no place is chosen.");
     }
 
+    // The Hallel and the Daf Yomi of a day, the beginning and the end of a fast among the times, the blessing of the month and of the sun.
+    private static void CheckStudyAndFasts(Dictionary<string, string> english)
+    {
+        Func<string, string> text = key => english[key];
+        string TimeOf(DayDetails details, string name) => details.Times.First(time => time.Name == name).Time;
+        int IndexOf(DayDetails details, string name) => details.Times.ToList().FindIndex(time => time.Name == name);
+
+        // The first day of Pesach: the whole Hallel and Menachot 81 (the page Hebcal gives), in the three languages with names.
+        var seder = DayDetailsBuilder.Describe(Day("2026-04-02"), London, "English", null, text);
+        Check(seder.Hallel == "Complete Hallel" && seder.DafYomi == "Daf Yomi: Menachot 81", $"The Hallel and the Daf Yomi of the first day of Pesach: {seder.Hallel} / {seder.DafYomi}.");
+        var sederRussian = DayDetailsBuilder.Describe(Day("2026-04-02"), London, "русский", null, text);
+        var sederHebrew = DayDetailsBuilder.Describe(Day("2026-04-02"), London, "עברית", null, text);
+        Check(sederRussian.Hallel == "Халель полный" && sederRussian.DafYomi == "Даф йоми: Менахот 81" && sederHebrew.Hallel == "הלל שלם" && sederHebrew.DafYomi == "דף יומי: מנחות פ״א",
+            $"In Russian and Hebrew: {sederRussian.Hallel} / {sederRussian.DafYomi} / {sederHebrew.Hallel} / {sederHebrew.DafYomi}.");
+        // The middle days of Pesach have the half, an ordinary Shabbat none; the Daf Yomi is every day's, with no place too.
+        var cholHamoed = DayDetailsBuilder.Describe(Day("2026-04-04"), null, "English", null, text);
+        var ordinary = DayDetailsBuilder.Describe(Day("2026-11-28"), null, "English", null, text);
+        Check(cholHamoed.Hallel == "Half Hallel" && ordinary.Hallel == null && ordinary.DafYomi == "Daf Yomi: Arachin 11" &&
+              DayDetailsBuilder.Describe(Day("1923-09-10"), null, "English", null, text).DafYomi == null,
+            $"Half Hallel on the middle days, none on an ordinary day, the Daf Yomi always: {cholHamoed.Hallel} / {ordinary.Hallel} / {ordinary.DafYomi}.");
+
+        // A fast of dawn (Gedaliah, Monday 14 September 2026): it begins at dawn and ends at nightfall, each as a row of its own.
+        var gedaliah = DayDetailsBuilder.Describe(Day("2026-09-14"), Jerusalem, "English", null, text);
+        Check(gedaliah.Times.Count(time => time.Fast) == 2 && TimeOf(gedaliah, "Fast begins") == TimeOf(gedaliah, "Dawn (Alot HaShachar)") &&
+              TimeOf(gedaliah, "Fast ends") == TimeOf(gedaliah, "Nightfall (Tzeit HaKochavim)") && IndexOf(gedaliah, "Fast begins") < IndexOf(gedaliah, "Sunrise (Netz)") &&
+              IndexOf(gedaliah, "Fast ends") > IndexOf(gedaliah, "Sunset (Shkiah)"), $"A fast of dawn: {string.Join("; ", gedaliah.Times)}.");
+        // Tisha B'Av (Thursday 23 July 2026) begins at the sunset before it, on its eve, and ends at nightfall.
+        var tishaEve = DayDetailsBuilder.Describe(Day("2026-07-22"), Jerusalem, "English", null, text);
+        var tisha = DayDetailsBuilder.Describe(Day("2026-07-23"), Jerusalem, "English", null, text);
+        Check(tishaEve.Times.Count(time => time.Fast) == 1 && TimeOf(tishaEve, "Fast begins — Tisha B'Av") == TimeOf(tishaEve, "Sunset (Shkiah)") &&
+              tisha.Times.Count(time => time.Fast) == 1 && TimeOf(tisha, "Fast ends") == TimeOf(tisha, "Nightfall (Tzeit HaKochavim)"),
+            $"Tisha B'Av begins on its eve at sunset and ends at nightfall: {string.Join("; ", tishaEve.Times)} / {string.Join("; ", tisha.Times)}.");
+        // Yom Kippur (Monday 21 September 2026) begins with the candles of its eve.
+        var kippurEve = DayDetailsBuilder.Describe(Day("2026-09-20"), Jerusalem, "English", null, text);
+        var kippur = DayDetailsBuilder.Describe(Day("2026-09-21"), Jerusalem, "English", null, text);
+        Check(kippurEve.Times.Count(time => time.Fast) == 1 && TimeOf(kippurEve, "Fast begins — Yom Kippur") == TimeOf(kippurEve, "Candle lighting") &&
+              kippur.Times.Count(time => time.Fast) == 1 && kippur.Times.Single(time => time.Fast).Name == "Fast ends",
+            $"Yom Kippur begins with the candles of its eve: {string.Join("; ", kippurEve.Times)}.");
+        // The fast of the firstborn only begins (a feast ends it, not an hour); an ordinary day has no fast rows; the other languages have names.
+        var firstborn = DayDetailsBuilder.Describe(Day("2026-04-01"), Jerusalem, "English", null, text);
+        var russianFast = DayDetailsBuilder.Describe(Day("2026-09-14"), Jerusalem, "русский", null, text);
+        var hebrewFast = DayDetailsBuilder.Describe(Day("2026-07-22"), Jerusalem, "עברית", null, text);
+        Check(firstborn.Times.Count(time => time.Fast) == 1 && firstborn.Times.Single(time => time.Fast).Name == "Fast begins" &&
+              !DayDetailsBuilder.Describe(Day("2026-11-21"), Jerusalem, "English", null, text).Times.Any(time => time.Fast) &&
+              russianFast.Times.Any(time => time.Name == "Начало поста") && russianFast.Times.Any(time => time.Name == "Конец поста") &&
+              hebrewFast.Times.Any(time => time.Name == "תחילת הצום — תשעה באב"), "The fast of the firstborn only begins; the names are in the languages that have them.");
+
+        // The Shabbat that blesses the month, beside the Shabbat with a name of its own (Shekalim, the blessing of Adar), and the blessing of the sun.
+        var month = Day("2026-02-01");
+        var blessing = DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text);
+        Check(blessing.Events.Any(day => day.Name == "Shabbat Mevarchim HaChodesh — Iyar" && day.Kind == DayKind.Minor) &&
+              DayDetailsBuilder.Cell(Day("2026-04-11"), Day("2026-04-01"), Day("2026-04-02"), false, "русский", null, text).Events.Any(day => day.Name == "Шаббат Мевархим а-ходеш — ияр") &&
+              DayDetailsBuilder.Cell(Day("2026-02-14"), month, Day("2026-04-02"), false, "English", null, text).Tooltip.Contains("Shabbat Mevarchim HaChodesh — Adar") &&
+              !DayDetailsBuilder.Cell(Day("2026-04-18"), Day("2026-04-01"), Day("2026-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Shabbat Mevarchim")),
+            "The Shabbat before Rosh Chodesh is a block of its cell; Shabbat that is Rosh Chodesh is not.");
+        var sun = DayDetailsBuilder.Cell(Day("2037-04-08"), Day("2037-04-01"), Day("2037-04-02"), false, "English", null, text);
+        Check(sun.Events.Any(day => day.Name == "Birkat HaChama (blessing of the sun)") && sun.Tooltip.Contains("Birkat HaChama") &&
+              !DayDetailsBuilder.Cell(Day("2037-04-15"), Day("2037-04-01"), Day("2037-04-02"), false, "English", null, text).Events.Any(day => day.Name.StartsWith("Birkat")),
+            "The blessing of the sun is a block of its cell, on its day only.");
+        Console.WriteLine("PASS: the Hallel and the Daf Yomi of a day, the beginning and end of each kind of fast, the Shabbat that blesses the month and the blessing of the sun in the cells and details.");
+    }
+
     private static void CheckMonth(Dictionary<string, string> english)
     {
         Func<string, string> text = key => english[key];
@@ -130,9 +193,10 @@ internal static class CalendarWindowChecks
         Check(kislev.HebrewLabel == "Kislev, 13" && kislev.GregorianLabel == "23.11.2026", $"The labels of the cell: {kislev.HebrewLabel} / {kislev.GregorianLabel}.");
         var russian = DayDetailsBuilder.Cell(Day("2026-11-23"), Day("2026-11-01"), Day("2026-11-23"), false, "русский", null, text);
         Check(russian.GregorianLabel == "23.11.2026" && russian.HebrewLabel.EndsWith(", 13"), $"In Russian the civil date has no month name either: {russian.GregorianLabel} / {russian.HebrewLabel}.");
-        // Its lines: the dates, the festival, the change to the summer prayers, the yahrzeit. The full moon of that day (02:11 UTC) is a
-        // line of the tooltip too on a computer whose clock puts it on 2 April: not counted.
-        Check(pesach.Tooltip.Split(Environment.NewLine.ToCharArray(), StringSplitOptions.RemoveEmptyEntries).Count(line => !line.StartsWith("Milui HaLevana")) == 5 && pesach.Tooltip.Contains("15 Nisan 5786") &&
+        // Its lines: the dates, the festival, the change to the summer prayers, the yahrzeit, the maftir and the haftarah. The full moon of
+        // that day (02:11 UTC) is a line of the tooltip too on a computer whose clock puts it on 2 April: not counted.
+        Check(pesach.Tooltip.Split(Environment.NewLine.ToCharArray(), StringSplitOptions.RemoveEmptyEntries).Count(line => !line.StartsWith("Milui HaLevana")) == 9 && pesach.Tooltip.Contains("15 Nisan 5786") && pesach.Tooltip.Contains("Complete Hallel") && pesach.Tooltip.Contains("Daf Yomi: Menachot 81") &&
+              pesach.Tooltip.Contains("Maftir: Numbers 28:16–25") && pesach.Tooltip.Contains("Haftarah: Joshua 3:5–7, 5:2–6:1, 6:27 · Sephardi: Joshua 5:2–6:1, 6:27") &&
               pesach.Tooltip.Contains("To summer prayers: Morid HaTal (from Musaf)") && pesach.Tooltip.Contains("Shevet HaLevi"), $"The tooltip: {pesach.Tooltip}.");
         var shabbat = DayDetailsBuilder.Cell(Day("2026-04-04"), month, Day("2026-04-02"), false, "English", null, text);
         Check(shabbat.Marker == "Chol HaMoed Pesach, day 3 of 8" && shabbat.IsRest && !shabbat.IsToday, "A Shabbat of Chol HaMoed carries the festival, not a portion.");
@@ -151,7 +215,7 @@ internal static class CalendarWindowChecks
         var shekalim = DayDetailsBuilder.Cell(Day("2026-02-14"), Day("2026-02-01"), Day("2026-04-02"), false, "English", null, text);
         Check(hagadol.Portion != null && hagadol.Events.Count == 1 && hagadol.Events[0].Name == "Shabbat HaGadol" && hagadol.Events[0].Kind == DayKind.Minor &&
               hagadol.Tooltip.Contains("Shabbat HaGadol") && hagadolRussian.Events.Single().Name == "Шаббат а-Гадоль" && hagadolHebrew.Events.Single().Name == "שבת הגדול" &&
-              shekalim.Events.Single().Name == "Shabbat Shekalim" && DayDetailsBuilder.Describe(Day("2026-03-28"), null, "English", null, text).Events.Contains("Shabbat HaGadol") &&
+              shekalim.Events.Count == 2 && shekalim.Events[0].Name == "Shabbat Shekalim" && shekalim.Events[1].Name == "Shabbat Mevarchim HaChodesh — Adar" && DayDetailsBuilder.Describe(Day("2026-03-28"), null, "English", null, text).Events.Contains("Shabbat HaGadol") &&
               DayDetailsBuilder.Cell(Day("2026-03-27"), month, Day("2026-04-02"), false, "English", null, text).Events.Count == 0,
             $"A special Shabbat is a block of its cell, in its language: {string.Join("; ", hagadol.Events.Select(day => day.Name))}.");
         var firstborn = DayDetailsBuilder.Cell(Day("2026-04-01"), month, Day("2026-04-02"), false, "English", null, text);
@@ -562,6 +626,35 @@ internal static class CalendarWindowChecks
         Check(CalendarWindow.WeekdayHeaders("Shabbat").SequenceEqual(new[] { "1", "2", "3", "4", "5", "6", "Shabbat" }) &&
               calendarCode.Contains("WeekdayHeaders(Text(\"calendar_shabbat\"))") && !calendarCode.Contains("AbbreviatedDayNames"),
             "The days of the week are numbered 1 to 6, then Shabbat.");
+        // A Hebrew month's days run from the right edge to the left; a window that is right to left mirrors the columns itself.
+        static double DayLeft(bool rightToLeft, int day, System.Windows.FlowDirection flow)
+        {
+            var week = new WeekRowsPanel { FlowDirection = flow };
+            for (int i = 0; i < 7; i++) week.Children.Add(new System.Windows.Controls.Border { MinHeight = 10 });
+            WeekRowsPanel.SetRightToLeft(week, rightToLeft);
+            week.Measure(new System.Windows.Size(700, 100));
+            week.Arrange(new System.Windows.Rect(0, 0, 700, 100));
+            return System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot((System.Windows.FrameworkElement)week.Children[day]).X;
+        }
+        Check(DayLeft(false, 0, System.Windows.FlowDirection.LeftToRight) == 0 && DayLeft(false, 6, System.Windows.FlowDirection.LeftToRight) == 600 &&
+              DayLeft(true, 0, System.Windows.FlowDirection.LeftToRight) == 600 && DayLeft(true, 6, System.Windows.FlowDirection.LeftToRight) == 0 &&
+              DayLeft(true, 0, System.Windows.FlowDirection.RightToLeft) == 0 && DayLeft(true, 6, System.Windows.FlowDirection.RightToLeft) == 600 &&
+              WeekRowsPanel.Column(9, true, System.Windows.FlowDirection.LeftToRight) == 4 && WeekRowsPanel.Column(9, false, System.Windows.FlowDirection.LeftToRight) == 2 &&
+              calendarCode.Contains("WeekRowsPanel.SetRightToLeft(list, hebrew)") && calendarCode.Contains("WeekdayHeader.FlowDirection = FlowDirection.RightToLeft") &&
+              calendarCode.Contains("(HebrewGrid || FlowDirection == FlowDirection.RightToLeft)"),
+            $"A Hebrew month's days run right to left: left edges {DayLeft(true, 0, System.Windows.FlowDirection.LeftToRight)}/{DayLeft(true, 6, System.Windows.FlowDirection.LeftToRight)} (civil {DayLeft(false, 0, System.Windows.FlowDirection.LeftToRight)}/{DayLeft(false, 6, System.Windows.FlowDirection.LeftToRight)}), the header and the arrow keys follow.");
+        // The rows of the times are no wider than their longest and a gap, so the times stand near the names.
+        Check(calendarCode.Contains("timesRows.MaxWidth = timesRows.DesiredSize.Width + TimesGap;") && calendarCode.Contains("private const double TimesGap = 28;") &&
+              calendarCode.Contains("timesRows.HorizontalAlignment = HorizontalAlignment.Left;"),
+            "The rows of the times of the day are as wide as the longest needs plus a small gap.");
+        // The details are a narrower column, and the molad is two lines: what it is of, and when (the colon of a time does not split it).
+        Check(CalendarWindow.MoladLines("Molad of Tevet: Day 4, 11:11 and 4 chalakim") == ("Molad of Tevet", "Day 4, 11:11 and 4 chalakim") &&
+              CalendarWindow.MoladLines("Molad de Tevet : mardi, 11:11 et 4 halakim") == ("Molad de Tevet", "mardi, 11:11 et 4 halakim") &&
+              CalendarWindow.MoladLines("Молад месяца Тевет: 4-й день, 11:11 и 4 халаким") == ("Молад месяца Тевет", "4-й день, 11:11 и 4 халаким") &&
+              CalendarWindow.MoladLines("Tevet的新月時刻：星期四，11:11及 4 個 chalakim") == ("Tevet的新月時刻", "星期四，11:11及 4 個 chalakim") &&
+              CalendarWindow.MoladLines("11:11") == ("11:11", null) && CalendarWindow.MoladLines("no colon") == ("no colon", null) &&
+              calendarXaml.Contains("<ColumnDefinition Width=\"390\" />") && calendarCode.Contains("var (head, tail) = MoladLines(details.Molad);"),
+            "The details column is 390 wide and the molad is written in two lines.");
         // The grid switches between civil and Hebrew months; the arrows, PageUp/PageDown and the keys follow the kind shown.
         Check(calendarXaml.Contains("Click=\"GridSwitch_Click\"") && calendarCode.Contains("Settings.Instance.CalendarHebrewGrid = !Settings.Instance.CalendarHebrewGrid;") &&
               calendarCode.Contains("CalendarGrid.InMonth(cell.Date, start, hebrew)") && !calendarCode.Contains("AddMonths("),
