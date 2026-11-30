@@ -6,7 +6,7 @@ import {SectionFrame} from '#src/ui/common/SectionFrame.tsx';
 import {ShotFigure} from '#src/ui/gallery/ShotFigure.tsx';
 import {ShotThemeSwitch} from '#src/ui/gallery/ShotThemeSwitch.tsx';
 
-/** How to turn the calendar on: three steps, each a picture of the place in the settings where it is done. */
+/** How to turn the calendar on: the tick up close, then the three places in the settings where it is set up. */
 export class SetupSection extends ScopedAntiHookComponent {
     /** The section. */
     public render(): ReactNode {
@@ -16,6 +16,9 @@ export class SetupSection extends ScopedAntiHookComponent {
             <SectionFrame id="setup" title={t.title} lead={t.lead}>
                 <div className="shot-switch">
                     <ShotThemeSwitch />
+                </div>
+                <div className="shot-spotlight">
+                    <ShotFigure id="settings-checkbox" />
                 </div>
                 <div className="shot-trio">
                     <ShotFigure id="settings-date" />

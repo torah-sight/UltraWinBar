@@ -4,6 +4,9 @@ export const SHOT_IDS = [
     'clocks',
     'calendar',
     'calendar-hanukkah',
+    'calendar-times',
+    'calendar-cells',
+    'settings-checkbox',
     'settings-date',
     'settings-zones',
     'calendar-place'

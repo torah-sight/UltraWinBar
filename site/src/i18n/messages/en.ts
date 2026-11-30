@@ -82,9 +82,21 @@ export const EN: IMessages = {
             title: 'A festival day',
             caption: 'The first day of Hanukkah: the candles of the day, the maftir and haftarah of the Shabbat, the complete Hallel, and the times with the candle lighting.'
         },
+        'calendar-times': {
+            title: 'A day with everything in it',
+            caption: 'The column at the right of the calendar for a Shabbat in the Omer with an eclipse: the candle lighting, maftir and haftarah, Daf Yomi, the counting of the Omer, the eclipse, the times of the day with the new moon, and the molad.'
+        },
+        'calendar-cells': {
+            title: 'Nine days up close',
+            caption: 'Each cell has its Hebrew date, its festivals as coloured blocks, the weekly portion, a candle for a yahrzeit and the hanukkiah with the number of candles of the evening.'
+        },
+        'settings-checkbox': {
+            title: 'The tick that turns the calendar on',
+            caption: 'Tick "Show Hebrew date and numbered weekdays": the Hebrew date appears on the clock, and a click on it opens the calendar.'
+        },
         'settings-date': {
             title: 'Step 1: turn on the Hebrew date',
-            caption: 'Right-click a panel, choose Properties, then Notification area, Hebrew date, and tick "Show Hebrew date and numbered weekdays".'
+            caption: 'Right-click a panel, choose Properties, then Notification area and Hebrew date.'
         },
         'settings-zones': {
             title: 'Step 2: the time zones and the place',

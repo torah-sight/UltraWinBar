@@ -10,7 +10,7 @@ import {ShotThemeSwitch} from '#src/ui/gallery/ShotThemeSwitch.tsx';
 
 const renderItem = (item: IItem): ReactNode => <ItemCard key={item.title} item={item} />;
 
-/** The Jewish calendar: two pictures of it (an ordinary day and a festival) and a card for each of its capabilities. */
+/** The Jewish calendar: its pictures (a month, a festival, a rich day, nine cells) and a card for each capability. */
 export class CalendarSection extends ScopedAntiHookComponent {
     /** The section. */
     public render(): ReactNode {
@@ -24,6 +24,10 @@ export class CalendarSection extends ScopedAntiHookComponent {
                 <div className="shot-pair">
                     <ShotFigure id="calendar" />
                     <ShotFigure id="calendar-hanukkah" />
+                </div>
+                <div className="shot-pair">
+                    <ShotFigure id="calendar-times" />
+                    <ShotFigure id="calendar-cells" />
                 </div>
                 <div className="item-grid-four">{t.items.map(renderItem)}</div>
             </SectionFrame>
