@@ -58,7 +58,7 @@
   --color-surface-sunken: var(--palette-slate-800);
 }
 
-/* An accent on one element: the accents of the program in its order, shown as swatches; the silvers are zinc, dimmest first. */
+/* An accent on one element: the accents of the program in its order, shown as swatches; the copper and the gold are our own, the silvers are zinc, dimmest first. */
 [data-accent="cyan"] {
   --color-accent-fill: var(--palette-cyan-600);
   --color-accent-fill-hover: var(--palette-cyan-700);
@@ -77,6 +77,12 @@
   --color-accent-fill-active: var(--palette-blue-800);
 }
 
+[data-accent="indigo"] {
+  --color-accent-fill: var(--palette-indigo-600);
+  --color-accent-fill-hover: var(--palette-indigo-700);
+  --color-accent-fill-active: var(--palette-indigo-800);
+}
+
 [data-accent="violet"] {
   --color-accent-fill: var(--palette-violet-600);
   --color-accent-fill-hover: var(--palette-violet-700);
@@ -93,6 +99,12 @@
   --color-accent-fill: var(--palette-fuchsia-600);
   --color-accent-fill-hover: var(--palette-fuchsia-700);
   --color-accent-fill-active: var(--palette-fuchsia-800);
+}
+
+[data-accent="pink"] {
+  --color-accent-fill: var(--palette-pink-600);
+  --color-accent-fill-hover: var(--palette-pink-700);
+  --color-accent-fill-active: var(--palette-pink-800);
 }
 
 [data-accent="rose"] {
@@ -131,10 +143,34 @@
   --color-accent-fill-active: var(--palette-lime-800);
 }
 
+[data-accent="green"] {
+  --color-accent-fill: var(--palette-green-600);
+  --color-accent-fill-hover: var(--palette-green-700);
+  --color-accent-fill-active: var(--palette-green-800);
+}
+
 [data-accent="emerald"] {
   --color-accent-fill: var(--palette-emerald-600);
   --color-accent-fill-hover: var(--palette-emerald-700);
   --color-accent-fill-active: var(--palette-emerald-800);
+}
+
+[data-accent="teal"] {
+  --color-accent-fill: var(--palette-teal-600);
+  --color-accent-fill-hover: var(--palette-teal-700);
+  --color-accent-fill-active: var(--palette-teal-800);
+}
+
+[data-accent="copper"] {
+  --color-accent-fill: var(--palette-copper-600);
+  --color-accent-fill-hover: var(--palette-copper-700);
+  --color-accent-fill-active: var(--palette-copper-800);
+}
+
+[data-accent="gold"] {
+  --color-accent-fill: var(--palette-gold-600);
+  --color-accent-fill-hover: var(--palette-gold-700);
+  --color-accent-fill-active: var(--palette-gold-800);
 }
 
 [data-accent="silver-dark"] {

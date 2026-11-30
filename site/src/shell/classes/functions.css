@@ -11,7 +11,7 @@
     @apply shape-bar-header layout-sticky effect-header tone-surface-raised;
   }
   .header-inner {
-    @apply shape-container shape-fill layout-between tone-neutral-plain;
+    @apply shape-container shape-bar-inner layout-bar tone-neutral-plain;
   }
   .brand-link {
     @apply layout-row focus-ring tone-neutral-plain;
@@ -29,13 +29,13 @@
     @apply shape-link type-label focus-ring motion-fade behavior-clickable tone-neutral-subtle;
   }
   .header-tools {
-    @apply layout-row tone-neutral-plain;
+    @apply shape-push-end layout-tools tone-neutral-plain;
   }
   .switch-group {
-    @apply layout-wrap tone-neutral-plain;
+    @apply layout-switch tone-neutral-plain;
   }
   .toggle-button {
-    @apply pattern-control tone-neutral-soft;
+    @apply pattern-control layout-fixed tone-neutral-soft;
 
     &[aria-pressed="true"] {
       @apply tone-accent-solid;

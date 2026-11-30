@@ -119,11 +119,12 @@ export const HE: IMessages = {
         lead: 'משפחת ערכות הנושא היחידה, בשני גוונים. ההדגשה צובעת את המראה כולו ומוחלת מיד; אפשר לכבות את הטשטוש מאחורי השורות. ערכות מותאמות אישית הן מילוני XAML פשוטים.',
         light: 'Modern Glass Light, ברירת המחדל',
         dark: 'Modern Glass, הגוון הכהה',
-        accents: 'שש עשרה הדגשות',
+        accents: 'עשרים ושתיים הדגשות',
         accentNames: {
-            cyan: 'טורקיז', sky: 'תכלת', blue: 'כחול', violet: 'סגול', purple: 'ארגמן', fuchsia: 'פוקסיה', rose: 'ורד',
-            red: 'אדום', orange: 'כתום', amber: 'ענבר', yellow: 'צהוב', lime: 'ליים', emerald: 'ירוק אזמרגד',
-            'silver-dark': 'כסף כהה', silver: 'כסף', 'silver-bright': 'כסף בהיר'
+            cyan: 'טורקיז', sky: 'תכלת', blue: 'כחול', indigo: 'אינדיגו', violet: 'סגול', purple: 'ארגמן',
+            fuchsia: 'פוקסיה', pink: 'ורוד', rose: 'ורד', red: 'אדום', orange: 'כתום', amber: 'ענבר',
+            yellow: 'צהוב', lime: 'ליים', green: 'ירוק', emerald: 'ירוק אזמרגד', teal: 'כחול-ירוק',
+            copper: 'נחושת', gold: 'זהב', 'silver-dark': 'כסף כהה', silver: 'כסף', 'silver-bright': 'כסף בהיר'
         }
     },
     languages: {

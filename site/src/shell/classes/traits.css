@@ -5,11 +5,14 @@
 @utility shape-container {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
-@utility shape-fill {
-  @apply h-full;
+@utility shape-push-end {
+  @apply ms-auto;
+}
+@utility shape-bar-inner {
+  @apply min-h-16 py-2;
 }
 @utility shape-bar-header {
-  @apply h-16 border-b;
+  @apply border-b;
 }
 @utility shape-section {
   @apply py-14 sm:py-20;
@@ -147,8 +150,14 @@
 @utility layout-tray {
   @apply flex flex-col items-end;
 }
-@utility layout-between {
-  @apply flex items-center justify-between gap-4;
+@utility layout-bar {
+  @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2;
+}
+@utility layout-tools {
+  @apply flex flex-wrap items-center justify-end gap-x-3 gap-y-2;
+}
+@utility layout-switch {
+  @apply flex flex-nowrap items-center gap-2;
 }
 @utility layout-cards {
   @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3;
@@ -252,6 +261,7 @@
 @utility behavior-zoom {
   @apply cursor-zoom-in;
 }
+/* The top bar is one row from sm up and two or three rows on a narrow screen. */
 @utility behavior-anchor {
-  @apply scroll-mt-16;
+  @apply scroll-mt-40 sm:scroll-mt-16;
 }
