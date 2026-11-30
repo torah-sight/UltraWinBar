@@ -192,8 +192,24 @@ internal static class ClockChecks
         foreach (string forbidden in new[] { "Storyboard", "DoubleAnimation", "BeginAnimation", "CompositionTarget" })
             if (marqueeSource.Contains(forbidden))
                 throw new Exception($"The lights must not use WPF's per-frame animation clock ({forbidden}): they step on one timer.");
-        if (System.Text.RegularExpressions.Regex.Matches(marqueeSource, @"new DispatcherTimer\(").Count != 1 || !marqueeSource.Contains("DispatcherPriority.Background"))
-            throw new Exception("The lights must have exactly one background-priority timer, created when they first run.");
+        // The step is not at the lowest priority: there it waited behind the input and the queue of the start, and the lights began late.
+        if (System.Text.RegularExpressions.Regex.Matches(marqueeSource, @"new DispatcherTimer\(").Count != 1 ||
+            !marqueeSource.Contains("new DispatcherTimer(DispatcherPriority.Render)") || marqueeSource.Contains("DispatcherPriority.Background"))
+            throw new Exception("The lights must have exactly one timer, of render priority (not background), created when they first run.");
+        // Counting the frames that run: a frame counts once, however often it is told, and never below zero.
+        int count = 0;
+        count = MarqueeFrame.CountAfter(count, false, true);
+        count = MarqueeFrame.CountAfter(count, true, true);
+        if (count != 1) throw new Exception($"A running frame of lights counts once, got {count}.");
+        count = MarqueeFrame.CountAfter(MarqueeFrame.CountAfter(count, false, true), true, false);
+        count = MarqueeFrame.CountAfter(count, false, false);
+        if (count != 1) throw new Exception($"Two frames running, one stopped, leave one counted, got {count}.");
+        if (MarqueeFrame.CountAfter(MarqueeFrame.CountAfter(0, false, true), true, false) != 0)
+            throw new Exception("A frame that stops is no longer counted.");
+        // The work that takes the thread for a while (the calendar made ahead) waits while any lights run, and goes on when they stop.
+        string calendarSource = System.IO.File.ReadAllText(System.IO.Path.Combine(repositoryRoot.FullName, "UltraWinBar", "UI", "Clock", "Calendar", "Window", "CalendarWindow.xaml.cs"));
+        if (!calendarSource.Contains("if (Controls.MarqueeFrame.AnyRunning)") || !calendarSource.Contains("if (next == 0 && shown != null)"))
+            throw new Exception("The calendar made ahead must wait for the running lights to stop, and not be made when one is already open.");
         string clockXaml = System.IO.File.ReadAllText(System.IO.Path.Combine(repositoryRoot.FullName, "UltraWinBar", "UI", "Clock", "Clock.xaml"));
         // The Hebrew templates (the horizontal panel's and the vertical one's) each have the lights; no other template does.
         if (System.Text.RegularExpressions.Regex.Matches(clockXaml, "<local:MarqueeFrame").Count != 2)

@@ -119,6 +119,20 @@ namespace UltraWinBar
                     preparing = false;
                     return;
                 }
+                // The click came before the first step: the window is opened from scratch, and the one made ahead would be a second.
+                if (next == 0 && shown != null)
+                {
+                    preparing = false;
+                    return;
+                }
+                // A step takes 100 to 600 ms of the UI thread: the running lights round the date would stand still. It waits for the pointer to leave.
+                if (Controls.MarqueeFrame.AnyRunning)
+                {
+                    var wait = new System.Windows.Threading.DispatcherTimer(System.Windows.Threading.DispatcherPriority.Background, Application.Current.Dispatcher) { Interval = TimeSpan.FromMilliseconds(300) };
+                    wait.Tick += (_, _) => { wait.Stop(); Run(); };
+                    wait.Start();
+                    return;
+                }
                 try
                 {
                     steps[next++]();

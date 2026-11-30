@@ -29,16 +29,31 @@ namespace UltraWinBar.Controls
         private Point[] lamps;
         private Size layoutSize;
         private int phase;
+        private bool counted;
+        private long lastStepMs;
+
+        // How many frames of lights are running now (UI thread only): work that would freeze the thread for a while waits for 0.
+        internal static int RunningCount { get; private set; }
+        internal static bool AnyRunning => RunningCount > 0;
 
         public MarqueeFrame()
         {
             IsHitTestVisible = false;
             IsVisibleChanged += (_, _) => Sync();
             Loaded += (_, _) => Sync();
-            Unloaded += (_, _) => { timer?.Stop(); phase = 0; };
+            Unloaded += (_, _) => { timer?.Stop(); phase = 0; Count(false); };
         }
 
         internal static bool ShouldAnimate(bool isRunning, bool isShown, bool animationsAllowed) => isRunning && isShown && animationsAllowed;
+
+        // The count after a frame goes from "was" to "now" running: once while it runs, whatever number of times it is told so.
+        internal static int CountAfter(int count, bool was, bool now) => was == now ? count : count + (now ? 1 : -1);
+
+        private void Count(bool running)
+        {
+            RunningCount = CountAfter(RunningCount, counted, running);
+            counted = running;
+        }
 
         // Lamps at equal distances along the rectangle (clockwise from its top left corner), their count a multiple
         // of GroupSize so the light pattern has no seam. Empty when the rectangle is too small to hold a lamp.
@@ -79,15 +94,33 @@ namespace UltraWinBar.Controls
             {
                 timer?.Stop();
                 phase = 0;
+                Count(false);
                 return;
             }
+            Count(true);
+            // Not at the lowest priority: there the first step waited behind the input and the queue of the start, and the lights stood still.
             if (timer == null)
             {
-                timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = StepInterval };
-                timer.Tick += (_, _) => { phase = (phase + 1) % GroupSize; InvalidateVisual(); };
+                timer = new DispatcherTimer(DispatcherPriority.Render) { Interval = StepInterval };
+                timer.Tick += (_, _) =>
+                {
+                    long now = Environment.TickCount64;
+                    if (now - lastStepMs > LateStepMs)
+                        ManagedShell.Common.Logging.ShellLogger.Debug($"MarqueeFrame: a step came {now - lastStepMs} ms after the last (the interval is {StepInterval.TotalMilliseconds:0})");
+                    lastStepMs = now;
+                    phase = (phase + 1) % GroupSize;
+                    InvalidateVisual();
+                };
             }
-            if (!timer.IsEnabled) timer.Start();
+            if (!timer.IsEnabled)
+            {
+                lastStepMs = Environment.TickCount64;
+                timer.Start();
+            }
         }
+
+        // A step this late is a visible stall: it is said in the log, with its length.
+        private const long LateStepMs = 250;
 
         protected override void OnRender(DrawingContext drawingContext)
         {
