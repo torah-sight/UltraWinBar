@@ -216,6 +216,7 @@ namespace UltraWinBar
             if (!EnvironmentHelper.IsWindows10OrBetter)
             {
                 cbAllowBlurBehind.Visibility = Visibility.Collapsed;
+                grdPanelGlass.Visibility = Visibility.Collapsed;
                 cbShowStartButtonMultiMon.Visibility = Visibility.Collapsed;
             }
         }

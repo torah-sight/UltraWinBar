@@ -90,6 +90,8 @@ internal static class ClockLanguageChecks
         string style = frame < 0 ? "" : system.Substring(frame, end - frame);
         Check(style.Contains("ModernAccentGlow2") && style.Contains("ModernAccentGlow3") && style.Contains("BorderThickness=\"1\"") && !style.Contains("BorderThickness\" Value=\"2\""),
             "A zone frame on a vertical panel is a hairline with two rings of glow of the accent, not a frame two pixels thick.");
+        Check(style.Contains("Opacity=\"0.5\"") && style.Contains("<ContentPresenter Margin=\"1,2\" />"),
+            "The layers of a zone frame are half transparent and the text is not inside them.");
         Check(!File.ReadAllText(Path.Combine(project, "UI", "Clock", "Clock.xaml")).Contains("<Border"), "The frames of the zones are content controls with the glow, not plain borders.");
     }
 }

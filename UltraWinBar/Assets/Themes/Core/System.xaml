@@ -294,7 +294,7 @@
         <Setter Property="Background" Value="{DynamicResource ButtonFace}" />
         <Setter Property="Foreground" Value="{DynamicResource ButtonForeground}" />
         <Setter Property="HorizontalAlignment" Value="Left" />
-        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="BorderThickness" Value="0,0,1,1" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Padding" Value="2,2,0,2" />
@@ -322,7 +322,19 @@
         <Setter Property="Margin" Value="0,0,2,-1" />
     </Style>
 
-    <Style TargetType="Image" x:Key="StartIcon"><Setter Property="Source" Value="{DynamicResource FlatStartIcon}" /><Setter Property="Width" Value="20" /><Setter Property="Height" Value="20" /><Setter Property="Margin" Value="0" /></Style>
+    <!-- The mark has room around it, and the button is no larger than it was: the mark is 16 pixels, with 3 around it on a
+         horizontal panel and 5 above and below on a vertical one (the button spans its width). -->
+    <Style TargetType="Image" x:Key="StartIcon">
+        <Setter Property="Source" Value="{DynamicResource FlatStartIcon}" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="3" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                <Setter Property="Margin" Value="0,5" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
     <Style TargetType="Image" x:Key="ShowDesktopIcon" BasedOn="{StaticResource TaskIcon}">
         <Setter Property="Margin" Value="-1,0,0,0" />
@@ -364,7 +376,8 @@
 
     <!-- A time with its zone name: on a vertical panel, where the name is under the time, each zone has a frame of its own, so
          the lines of several zones do not run together. The frame is a hairline of the accent on a light glass fill, with two
-         rings of the accent around it that fade out (the glow of the theme, plain brushes and no effects): soft, not thick. -->
+         rings of the accent around it that fade out (the glow of the theme, plain brushes and no effects): soft, not thick. The layers
+         of the frame are half transparent (the text is not: it is not inside them). -->
     <Style TargetType="ContentControl" x:Key="ClockZoneFrame">
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Template">
@@ -381,13 +394,12 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="ContentControl">
                             <Grid>
-                                <Border Margin="-3" CornerRadius="9" Background="{DynamicResource ModernAccentGlow3}" />
-                                <Border Margin="-1.5" CornerRadius="7.5" Background="{DynamicResource ModernAccentGlow2}" />
-                                <Border CornerRadius="6" BorderThickness="1" Padding="0,1"
+                                <Border Margin="-3" CornerRadius="9" Opacity="0.5" Background="{DynamicResource ModernAccentGlow3}" />
+                                <Border Margin="-1.5" CornerRadius="7.5" Opacity="0.5" Background="{DynamicResource ModernAccentGlow2}" />
+                                <Border CornerRadius="6" BorderThickness="1" Opacity="0.5"
                                         BorderBrush="{DynamicResource ModernGlassBorderStrong}"
-                                        Background="{DynamicResource ModernGlass}">
-                                    <ContentPresenter />
-                                </Border>
+                                        Background="{DynamicResource ModernGlass}" />
+                                <ContentPresenter Margin="1,2" />
                             </Grid>
                         </ControlTemplate>
                     </Setter.Value>

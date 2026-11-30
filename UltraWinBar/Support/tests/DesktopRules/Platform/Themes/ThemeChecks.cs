@@ -89,6 +89,8 @@ internal static class ThemeChecks
                 control.Measure(new Size(160, 40));
                 control.Arrange(new Rect(0, 0, 160, 40));
                 control.UpdateLayout();
+                if (key == "StartButton" && control is ContentControl { Content: Image mark } && (mark.Margin.Left < 3 || mark.Margin.Top < 3))
+                    throw new Exception("The Start mark has no room around it: " + file);
                 var bitmap = new RenderTargetBitmap(160, 40, 96, 96, PixelFormats.Pbgra32);
                 bitmap.Render(control);
                 if (key is "Taskbar" or "TaskButton" or "TaskButtonActive" or "TaskButtonFlashing" or "StartButton" or "TrayToggleButton")

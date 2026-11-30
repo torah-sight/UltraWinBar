@@ -55,7 +55,8 @@ namespace UltraWinBar.Utilities
 
         // Dense enough that buttons stay readable over a white page behind the window.
         internal const byte WindowGlassAlpha = 0xE0;
-        internal const byte PanelGlassAlpha = 0xA6;
+        // The glass of the panels takes its density from the setting (35 percent transparent by default).
+        internal static byte PanelGlassAlpha => (byte)Math.Round(255 * (100 - Settings.Instance.PanelGlassTransparency) / 100.0);
 
         private static bool applied;
 
@@ -186,7 +187,8 @@ namespace UltraWinBar.Utilities
         {
             if (!IsActive) return;
             var resources = ThemeBatch.Target;
-            Color light = AccentOf(Settings.Instance.AccentColor).Light;
+            var (light, strong) = AccentOf(Settings.Instance.AccentColor);
+            resources["FlatStartIcon"] = StartMark(light, strong);
             Put(resources, "FlatActiveBorder", WithAlpha(light, 0x99));
             Put(resources, "FlatActiveBar", light);
             Put(resources, "FlatPanelEdge", WithAlpha(light, 0x80));
@@ -204,6 +206,26 @@ namespace UltraWinBar.Utilities
             // The tray's icons lie on a layer of the glass too, not on an opaque (and, in the light theme, near white) block.
             Put(resources, "TrayBackground", WithAlpha(light, 0x1A));
             Put(resources, "TrayVerticalBackground", WithAlpha(light, 0x1A));
+        }
+
+        /// <summary>
+        /// The mark of the Start button: four rounded panes of the accent, from the lightest at the top left to the deepest at the
+        /// bottom right, with narrow gaps between them (21 units a side, scaled to the size of the icon).
+        /// </summary>
+        internal static DrawingImage StartMark(Color light, Color strong)
+        {
+            const double pane = 9.6, gap = 1.8, radius = 2.6;
+            Color[] colors = { Mix(light, Colors.White, 0.38), Mix(light, Colors.White, 0.14), light, strong };
+            var group = new DrawingGroup();
+            for (int i = 0; i < colors.Length; i++)
+            {
+                var rectangle = new Rect(i % 2 * (pane + gap), i / 2 * (pane + gap), pane, pane);
+                group.Children.Add(new GeometryDrawing(new SolidColorBrush(colors[i]), null, new RectangleGeometry(rectangle, radius, radius)));
+            }
+            group.Freeze();
+            var image = new DrawingImage(group);
+            image.Freeze();
+            return image;
         }
 
         private static Color Mix(Color from, Color to, double amount) => Color.FromRgb(

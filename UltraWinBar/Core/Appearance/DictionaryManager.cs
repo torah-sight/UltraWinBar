@@ -159,7 +159,7 @@ namespace UltraWinBar.Utilities
             return staged;
         }
 
-        // A change of the accent or of the blur: only the derived brushes are made again, inside the theme's layer.
+        // A change of the accent, of the blur or of the density of the panels' glass: only the derived brushes are made again, inside the theme's layer.
         internal static void ApplyDerivedBrushes()
         {
             var staged = BuildDerivedBrushes(themeLayer, null);
@@ -327,7 +327,8 @@ namespace UltraWinBar.Utilities
             {
                 SetThemeFromSettings();
             }
-            if (e.PropertyName == nameof(Settings.AccentColor) || e.PropertyName == nameof(Settings.AllowBlurBehind))
+            if (e.PropertyName == nameof(Settings.AccentColor) || e.PropertyName == nameof(Settings.AllowBlurBehind) ||
+                e.PropertyName == nameof(Settings.PanelGlassTransparency))
             {
                 ApplyDerivedBrushes();
             }

@@ -244,6 +244,9 @@ internal static class ModernThemeChecks
                     fill.Color.A != (ModernBackdrop.Wanted ? ModernTheme.WindowGlassAlpha : 0xFF))
                     throw new Exception("The window fill of " + name + " is not the tinted base at the right opacity.");
                 ModernTheme.ApplyPanel();
+                if (app.Resources["FlatStartIcon"] is not DrawingImage { Drawing: DrawingGroup { Children.Count: 4 } panes } ||
+                    panes.Children[3] is not GeometryDrawing { Brush: SolidColorBrush deepest, Geometry: RectangleGeometry { RadiusX: > 0 } } || Hex(deepest.Color) != strong)
+                    throw new Exception("The Start mark of " + name + " is not four rounded panes ending in the deep accent.");
                 if (app.Resources["FlatPanelFill"] is not SolidColorBrush panelFill) throw new Exception("The panel has no fill brush.");
                 if (ModernBackdrop.PanelWanted ? panelFill.Color.A != ModernTheme.PanelGlassAlpha || Hex(panelFill.Color) != Hex(surfaces.Panel) : panelFill.Color.A != 0xFF)
                     throw new Exception("The panel fill of " + name + " is not the tinted panel at the right opacity.");
@@ -272,6 +275,19 @@ internal static class ModernThemeChecks
                 if (Contrast(painted.Color, Color.FromRgb(0xE2, 0xE8, 0xF0)) < 3.0)
                     throw new Exception($"On the light glass {silver} does not show against slate-200.");
             }
+            // The glass of the panels takes the transparency of the setting (and only the glass of the panels: the windows keep theirs).
+            double transparency = settings.PanelGlassTransparency;
+            settings.PanelGlassTransparency = 60;
+            ModernTheme.Apply();
+            ModernTheme.ApplyPanel();
+            if (ModernBackdrop.PanelWanted && (app.Resources["FlatPanelFill"] is not SolidColorBrush { Color.A: 102 } ||
+                app.Resources["ModernWindowFill"] is not SolidColorBrush windowFill || windowFill.Color.A != (ModernBackdrop.Wanted ? ModernTheme.WindowGlassAlpha : 0xFF)))
+                throw new Exception("The transparency of the panels' glass is not applied to the panels alone.");
+            settings.PanelGlassTransparency = 400;
+            if (settings.PanelGlassTransparency != 90) throw new Exception("The transparency of the panels' glass is not kept within 90 percent.");
+            settings.PanelGlassTransparency = double.NaN;
+            if (settings.PanelGlassTransparency != 35) throw new Exception("A transparency that is not a number is not turned into the default.");
+            settings.PanelGlassTransparency = transparency;
             settings.Theme = ModernTheme.ThemeName;
             settings.AccentColor = "cyan";
             ModernTheme.Apply();
