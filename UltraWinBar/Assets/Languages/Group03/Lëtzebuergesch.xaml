@@ -21,16 +21,22 @@
         <s:String>Cyan</s:String>
         <s:String>Himmelblo</s:String>
         <s:String>Blo</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Violett</s:String>
         <s:String>Purpur</s:String>
         <s:String>Fuchsia</s:String>
+        <s:String>Pink</s:String>
         <s:String>Rosa</s:String>
         <s:String>Rout</s:String>
         <s:String>Orange</s:String>
         <s:String>Bernsteengiel</s:String>
         <s:String>Giel</s:String>
         <s:String>Limettegréng</s:String>
+        <s:String>Gréng</s:String>
         <s:String>Smaragdgréng</s:String>
+        <s:String>Blogréng</s:String>
+        <s:String>Kupfer</s:String>
+        <s:String>Gold</s:String>
         <s:String>Donkelt Sëlwer</s:String>
         <s:String>Sëlwer</s:String>
         <s:String>Hellt Sëlwer</s:String>

@@ -21,16 +21,22 @@
         <s:String>سماوي</s:String>
         <s:String>أزرق فاتح</s:String>
         <s:String>أزرق</s:String>
+        <s:String>نيلي</s:String>
         <s:String>بنفسجي</s:String>
         <s:String>أرجواني</s:String>
         <s:String>فوشيا</s:String>
+        <s:String>وردي غامق</s:String>
         <s:String>وردي</s:String>
         <s:String>أحمر</s:String>
         <s:String>برتقالي</s:String>
         <s:String>كهرماني</s:String>
         <s:String>أصفر</s:String>
         <s:String>ليموني</s:String>
+        <s:String>أخضر</s:String>
         <s:String>زمردي</s:String>
+        <s:String>أخضر مزرق</s:String>
+        <s:String>نحاسي</s:String>
+        <s:String>ذهبي</s:String>
         <s:String>فضي داكن</s:String>
         <s:String>فضي</s:String>
         <s:String>فضي لامع</s:String>

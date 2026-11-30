@@ -18,7 +18,7 @@
     <s:String x:Key="accent_text">Korostusväri:</s:String>
     <s:String x:Key="accent_tip">Modern Glass -teeman neonväri.</s:String>
     <x:Array x:Key="accent_values" Type="s:String">
-        <s:String>Syaani</s:String><s:String>Taivaansininen</s:String><s:String>Sininen</s:String><s:String>Violetti</s:String><s:String>Purppura</s:String><s:String>Fuksia</s:String><s:String>Ruusu</s:String><s:String>Punainen</s:String><s:String>Oranssi</s:String><s:String>Meripihka</s:String><s:String>Keltainen</s:String><s:String>Lime</s:String><s:String>Smaragdi</s:String><s:String>Tumma hopea</s:String><s:String>Hopea</s:String><s:String>Kirkas hopea</s:String>
+        <s:String>Syaani</s:String><s:String>Taivaansininen</s:String><s:String>Sininen</s:String><s:String>Indigo</s:String><s:String>Violetti</s:String><s:String>Purppura</s:String><s:String>Fuksia</s:String><s:String>Pinkki</s:String><s:String>Ruusu</s:String><s:String>Punainen</s:String><s:String>Oranssi</s:String><s:String>Meripihka</s:String><s:String>Keltainen</s:String><s:String>Lime</s:String><s:String>Vihreä</s:String><s:String>Smaragdi</s:String><s:String>Sinivihreä</s:String><s:String>Kupari</s:String><s:String>Kulta</s:String><s:String>Tumma hopea</s:String><s:String>Hopea</s:String><s:String>Kirkas hopea</s:String>
     </x:Array>
     <s:String x:Key="location_text">Sijaint_i:</s:String>
     <s:String x:Key="location_tip">Vaihda tehtäväpalkin sijaintia näytöllä.</s:String>

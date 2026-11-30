@@ -20,16 +20,22 @@
         <s:String>Tirkizna</s:String>
         <s:String>Nebesko plava</s:String>
         <s:String>Plava</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Ljubičasta</s:String>
         <s:String>Purpurna</s:String>
         <s:String>Fuksija</s:String>
+        <s:String>Jarkoružičasta</s:String>
         <s:String>Ružičasta</s:String>
         <s:String>Crvena</s:String>
         <s:String>Narandžasta</s:String>
         <s:String>Ćilibarna</s:String>
         <s:String>Žuta</s:String>
         <s:String>Limeta</s:String>
+        <s:String>Zelena</s:String>
         <s:String>Smaragdna</s:String>
+        <s:String>Plavozelena</s:String>
+        <s:String>Bakarna</s:String>
+        <s:String>Zlatna</s:String>
         <s:String>Tamnosrebrna</s:String>
         <s:String>Srebrna</s:String>
         <s:String>Svetlosrebrna</s:String>

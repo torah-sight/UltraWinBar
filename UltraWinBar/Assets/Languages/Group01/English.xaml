@@ -21,16 +21,22 @@
         <s:String>Cyan</s:String>
         <s:String>Sky</s:String>
         <s:String>Blue</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Violet</s:String>
         <s:String>Purple</s:String>
         <s:String>Fuchsia</s:String>
+        <s:String>Pink</s:String>
         <s:String>Rose</s:String>
         <s:String>Red</s:String>
         <s:String>Orange</s:String>
         <s:String>Amber</s:String>
         <s:String>Yellow</s:String>
         <s:String>Lime</s:String>
+        <s:String>Green</s:String>
         <s:String>Emerald</s:String>
+        <s:String>Teal</s:String>
+        <s:String>Copper</s:String>
+        <s:String>Gold</s:String>
         <s:String>Dark silver</s:String>
         <s:String>Silver</s:String>
         <s:String>Bright silver</s:String>

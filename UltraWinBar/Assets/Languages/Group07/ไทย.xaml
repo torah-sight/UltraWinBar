@@ -20,16 +20,22 @@
         <s:String>ฟ้าอมเขียว</s:String>
         <s:String>ฟ้า</s:String>
         <s:String>น้ำเงิน</s:String>
+        <s:String>คราม</s:String>
         <s:String>ม่วง</s:String>
         <s:String>ม่วงเข้ม</s:String>
         <s:String>บานเย็น</s:String>
+        <s:String>ชมพู</s:String>
         <s:String>กุหลาบ</s:String>
         <s:String>แดง</s:String>
         <s:String>ส้ม</s:String>
         <s:String>อำพัน</s:String>
         <s:String>เหลือง</s:String>
         <s:String>เขียวมะนาว</s:String>
+        <s:String>เขียว</s:String>
         <s:String>เขียวมรกต</s:String>
+        <s:String>เขียวน้ำทะเล</s:String>
+        <s:String>ทองแดง</s:String>
+        <s:String>ทอง</s:String>
         <s:String>เงินเข้ม</s:String>
         <s:String>เงิน</s:String>
         <s:String>เงินสว่าง</s:String>

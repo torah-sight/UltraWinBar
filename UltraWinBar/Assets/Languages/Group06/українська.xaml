@@ -21,16 +21,22 @@
         <s:String>Бірюзовий</s:String>
         <s:String>Небесний</s:String>
         <s:String>Синій</s:String>
+        <s:String>Індиго</s:String>
         <s:String>Фіолетовий</s:String>
         <s:String>Пурпуровий</s:String>
         <s:String>Фуксія</s:String>
+        <s:String>Яскраво-рожевий</s:String>
         <s:String>Рожевий</s:String>
         <s:String>Червоний</s:String>
         <s:String>Помаранчевий</s:String>
         <s:String>Бурштиновий</s:String>
         <s:String>Жовтий</s:String>
         <s:String>Лаймовий</s:String>
+        <s:String>Зелений</s:String>
         <s:String>Смарагдовий</s:String>
+        <s:String>Синьо-зелений</s:String>
+        <s:String>Мідний</s:String>
+        <s:String>Золотий</s:String>
         <s:String>Темно-срібний</s:String>
         <s:String>Срібний</s:String>
         <s:String>Світло-срібний</s:String>

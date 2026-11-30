@@ -20,16 +20,22 @@
         <s:String>シアン</s:String>
         <s:String>スカイブルー</s:String>
         <s:String>ブルー</s:String>
+        <s:String>インディゴ</s:String>
         <s:String>バイオレット</s:String>
         <s:String>パープル</s:String>
         <s:String>フューシャ</s:String>
+        <s:String>ピンク</s:String>
         <s:String>ローズ</s:String>
         <s:String>レッド</s:String>
         <s:String>オレンジ</s:String>
         <s:String>アンバー</s:String>
         <s:String>イエロー</s:String>
         <s:String>ライム</s:String>
+        <s:String>グリーン</s:String>
         <s:String>エメラルド</s:String>
+        <s:String>ティール</s:String>
+        <s:String>カッパー</s:String>
+        <s:String>ゴールド</s:String>
         <s:String>ダークシルバー</s:String>
         <s:String>シルバー</s:String>
         <s:String>ブライトシルバー</s:String>

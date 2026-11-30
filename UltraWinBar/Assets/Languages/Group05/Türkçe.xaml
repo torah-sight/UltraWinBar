@@ -34,16 +34,22 @@
             <s:String>Camgöbeği</s:String>
             <s:String>Gökyüzü mavisi</s:String>
             <s:String>Mavi</s:String>
+            <s:String>İndigo</s:String>
             <s:String>Menekşe</s:String>
             <s:String>Mor</s:String>
             <s:String>Fuşya</s:String>
+            <s:String>Pembe</s:String>
             <s:String>Gül</s:String>
             <s:String>Kırmızı</s:String>
             <s:String>Turuncu</s:String>
             <s:String>Kehribar</s:String>
             <s:String>Sarı</s:String>
             <s:String>Misket limonu</s:String>
+            <s:String>Yeşil</s:String>
             <s:String>Zümrüt</s:String>
+            <s:String>Turkuaz</s:String>
+            <s:String>Bakır</s:String>
+            <s:String>Altın</s:String>
             <s:String>Koyu gümüş</s:String>
             <s:String>Gümüş</s:String>
             <s:String>Parlak gümüş</s:String>

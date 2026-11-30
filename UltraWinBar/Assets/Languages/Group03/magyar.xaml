@@ -20,16 +20,22 @@
         <s:String>Cián</s:String>
         <s:String>Égszínkék</s:String>
         <s:String>Kék</s:String>
+        <s:String>Indigó</s:String>
         <s:String>Ibolya</s:String>
         <s:String>Bíbor</s:String>
         <s:String>Fukszia</s:String>
+        <s:String>Pink</s:String>
         <s:String>Rózsaszín</s:String>
         <s:String>Piros</s:String>
         <s:String>Narancs</s:String>
         <s:String>Borostyán</s:String>
         <s:String>Sárga</s:String>
         <s:String>Lime</s:String>
+        <s:String>Zöld</s:String>
         <s:String>Smaragdzöld</s:String>
+        <s:String>Kékeszöld</s:String>
+        <s:String>Réz</s:String>
+        <s:String>Arany</s:String>
         <s:String>Sötét ezüst</s:String>
         <s:String>Ezüst</s:String>
         <s:String>Világos ezüst</s:String>

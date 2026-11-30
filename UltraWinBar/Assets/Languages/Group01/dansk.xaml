@@ -21,16 +21,22 @@
         <s:String>Cyan</s:String>
         <s:String>Himmelblå</s:String>
         <s:String>Blå</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Violet</s:String>
         <s:String>Lilla</s:String>
         <s:String>Fuchsia</s:String>
+        <s:String>Pink</s:String>
         <s:String>Rose</s:String>
         <s:String>Rød</s:String>
         <s:String>Orange</s:String>
         <s:String>Rav</s:String>
         <s:String>Gul</s:String>
         <s:String>Lime</s:String>
+        <s:String>Grøn</s:String>
         <s:String>Smaragd</s:String>
+        <s:String>Blågrøn</s:String>
+        <s:String>Kobber</s:String>
+        <s:String>Guld</s:String>
         <s:String>Mørkt sølv</s:String>
         <s:String>Sølv</s:String>
         <s:String>Lyst sølv</s:String>

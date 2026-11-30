@@ -19,16 +19,22 @@
         <s:String>Cyan</s:String>
         <s:String>Bleu ciel</s:String>
         <s:String>Bleu</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Violet</s:String>
         <s:String>Pourpre</s:String>
         <s:String>Fuchsia</s:String>
+        <s:String>Rose vif</s:String>
         <s:String>Rose</s:String>
         <s:String>Rouge</s:String>
         <s:String>Orange</s:String>
         <s:String>Ambre</s:String>
         <s:String>Jaune</s:String>
         <s:String>Citron vert</s:String>
+        <s:String>Vert</s:String>
         <s:String>Émeraude</s:String>
+        <s:String>Sarcelle</s:String>
+        <s:String>Cuivre</s:String>
+        <s:String>Or</s:String>
         <s:String>Argent foncé</s:String>
         <s:String>Argent</s:String>
         <s:String>Argent clair</s:String>

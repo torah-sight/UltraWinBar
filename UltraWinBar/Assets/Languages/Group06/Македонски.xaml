@@ -20,16 +20,22 @@
         <s:String>Тиркизна</s:String>
         <s:String>Небесносина</s:String>
         <s:String>Сина</s:String>
+        <s:String>Индиго</s:String>
         <s:String>Виолетова</s:String>
         <s:String>Пурпурна</s:String>
         <s:String>Фуксија</s:String>
+        <s:String>Јарко розова</s:String>
         <s:String>Розова</s:String>
         <s:String>Црвена</s:String>
         <s:String>Портокалова</s:String>
         <s:String>Килибарна</s:String>
         <s:String>Жолта</s:String>
         <s:String>Лимета</s:String>
+        <s:String>Зелена</s:String>
         <s:String>Смарагдова</s:String>
+        <s:String>Сино-зелена</s:String>
+        <s:String>Бакарна</s:String>
+        <s:String>Златна</s:String>
         <s:String>Темносребрена</s:String>
         <s:String>Сребрена</s:String>
         <s:String>Светлосребрена</s:String>

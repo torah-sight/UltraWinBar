@@ -21,16 +21,22 @@
         <s:String>Cian</s:String>
         <s:String>Blau cel</s:String>
         <s:String>Blau</s:String>
+        <s:String>Índigo</s:String>
         <s:String>Violeta</s:String>
         <s:String>Porpra</s:String>
         <s:String>Fúcsia</s:String>
+        <s:String>Rosa intens</s:String>
         <s:String>Rosa</s:String>
         <s:String>Vermell</s:String>
         <s:String>Taronja</s:String>
         <s:String>Ambre</s:String>
         <s:String>Groc</s:String>
         <s:String>Llima</s:String>
+        <s:String>Verd</s:String>
         <s:String>Maragda</s:String>
+        <s:String>Verd blavós</s:String>
+        <s:String>Coure</s:String>
+        <s:String>Or</s:String>
         <s:String>Plata fosca</s:String>
         <s:String>Plata</s:String>
         <s:String>Plata brillant</s:String>

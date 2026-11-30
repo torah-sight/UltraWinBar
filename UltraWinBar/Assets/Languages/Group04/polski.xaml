@@ -20,16 +20,22 @@
         <s:String>Cyjan</s:String>
         <s:String>Błękitny</s:String>
         <s:String>Niebieski</s:String>
+        <s:String>Indygo</s:String>
         <s:String>Fioletowy</s:String>
         <s:String>Purpurowy</s:String>
         <s:String>Fuksja</s:String>
+        <s:String>Różowy</s:String>
         <s:String>Różany</s:String>
         <s:String>Czerwony</s:String>
         <s:String>Pomarańczowy</s:String>
         <s:String>Bursztynowy</s:String>
         <s:String>Żółty</s:String>
         <s:String>Limonkowy</s:String>
+        <s:String>Zielony</s:String>
         <s:String>Szmaragdowy</s:String>
+        <s:String>Turkusowy</s:String>
+        <s:String>Miedziany</s:String>
+        <s:String>Złoty</s:String>
         <s:String>Ciemnosrebrny</s:String>
         <s:String>Srebrny</s:String>
         <s:String>Jasnosrebrny</s:String>

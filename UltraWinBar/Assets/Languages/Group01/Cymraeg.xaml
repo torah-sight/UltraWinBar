@@ -21,16 +21,22 @@
         <s:String>Cyan</s:String>
         <s:String>Glas awyr</s:String>
         <s:String>Glas</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Fioled</s:String>
         <s:String>Porffor</s:String>
         <s:String>Ffiwsia</s:String>
+        <s:String>Pinc</s:String>
         <s:String>Rhosyn</s:String>
         <s:String>Coch</s:String>
         <s:String>Oren</s:String>
         <s:String>Ambr</s:String>
         <s:String>Melyn</s:String>
         <s:String>Leim</s:String>
+        <s:String>Gwyrdd</s:String>
         <s:String>Emrallt</s:String>
+        <s:String>Gwyrddlas</s:String>
+        <s:String>Copr</s:String>
+        <s:String>Aur</s:String>
         <s:String>Arian tywyll</s:String>
         <s:String>Arian</s:String>
         <s:String>Arian llachar</s:String>

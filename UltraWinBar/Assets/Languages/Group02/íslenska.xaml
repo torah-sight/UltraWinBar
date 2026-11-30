@@ -20,16 +20,22 @@
         <s:String>Blágrænn</s:String>
         <s:String>Himinblár</s:String>
         <s:String>Blár</s:String>
+        <s:String>Indígó</s:String>
         <s:String>Fjólublár</s:String>
         <s:String>Purpuralitur</s:String>
         <s:String>Fúsía</s:String>
+        <s:String>Bleikur</s:String>
         <s:String>Rósrauður</s:String>
         <s:String>Rauður</s:String>
         <s:String>Appelsínugulur</s:String>
         <s:String>Rafgulur</s:String>
         <s:String>Gulur</s:String>
         <s:String>Límónugrænn</s:String>
+        <s:String>Grænn</s:String>
         <s:String>Smaragðsgrænn</s:String>
+        <s:String>Sægrænn</s:String>
+        <s:String>Kopar</s:String>
+        <s:String>Gull</s:String>
         <s:String>Dökkt silfur</s:String>
         <s:String>Silfur</s:String>
         <s:String>Bjart silfur</s:String>

@@ -20,16 +20,22 @@
         <s:String>Turkis</s:String>
         <s:String>Himmelblå</s:String>
         <s:String>Blå</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Fiolett</s:String>
         <s:String>Lilla</s:String>
         <s:String>Fuksia</s:String>
+        <s:String>Rosa</s:String>
         <s:String>Rose</s:String>
         <s:String>Rød</s:String>
         <s:String>Oransje</s:String>
         <s:String>Rav</s:String>
         <s:String>Gul</s:String>
         <s:String>Lime</s:String>
+        <s:String>Grønn</s:String>
         <s:String>Smaragd</s:String>
+        <s:String>Blågrønn</s:String>
+        <s:String>Kobber</s:String>
+        <s:String>Gull</s:String>
         <s:String>Mørk sølv</s:String>
         <s:String>Sølv</s:String>
         <s:String>Lys sølv</s:String>

@@ -20,16 +20,22 @@
         <s:String>Turkizna</s:String>
         <s:String>Nebeško modra</s:String>
         <s:String>Modra</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Vijolična</s:String>
         <s:String>Purpurna</s:String>
         <s:String>Fuksija</s:String>
+        <s:String>Živo rožnata</s:String>
         <s:String>Rožnata</s:String>
         <s:String>Rdeča</s:String>
         <s:String>Oranžna</s:String>
         <s:String>Jantarna</s:String>
         <s:String>Rumena</s:String>
         <s:String>Limetna</s:String>
+        <s:String>Zelena</s:String>
         <s:String>Smaragdna</s:String>
+        <s:String>Modrozelena</s:String>
+        <s:String>Bakrena</s:String>
+        <s:String>Zlata</s:String>
         <s:String>Temno srebrna</s:String>
         <s:String>Srebrna</s:String>
         <s:String>Svetlo srebrna</s:String>

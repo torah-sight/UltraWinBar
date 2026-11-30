@@ -20,16 +20,22 @@
         <s:String>Ciāna</s:String>
         <s:String>Debesu zilā</s:String>
         <s:String>Zilā</s:String>
+        <s:String>Indigo</s:String>
         <s:String>Violeta</s:String>
         <s:String>Purpura</s:String>
         <s:String>Fuksīna</s:String>
+        <s:String>Košrozā</s:String>
         <s:String>Rozā</s:String>
         <s:String>Sarkanā</s:String>
         <s:String>Oranžā</s:String>
         <s:String>Dzintara</s:String>
         <s:String>Dzeltenā</s:String>
         <s:String>Laima</s:String>
+        <s:String>Zaļā</s:String>
         <s:String>Smaragda</s:String>
+        <s:String>Zilganzaļā</s:String>
+        <s:String>Vara</s:String>
+        <s:String>Zelta</s:String>
         <s:String>Tumši sudrabotā</s:String>
         <s:String>Sudrabotā</s:String>
         <s:String>Gaiši sudrabotā</s:String>

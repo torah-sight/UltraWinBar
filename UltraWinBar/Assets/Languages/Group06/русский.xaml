@@ -21,16 +21,22 @@
         <s:String>Голубой</s:String>
         <s:String>Небесный</s:String>
         <s:String>Синий</s:String>
+        <s:String>Индиго</s:String>
         <s:String>Фиолетовый</s:String>
         <s:String>Пурпурный</s:String>
         <s:String>Фуксия</s:String>
+        <s:String>Ярко-розовый</s:String>
         <s:String>Розовый</s:String>
         <s:String>Красный</s:String>
         <s:String>Оранжевый</s:String>
         <s:String>Янтарный</s:String>
         <s:String>Жёлтый</s:String>
         <s:String>Лаймовый</s:String>
+        <s:String>Зелёный</s:String>
         <s:String>Изумрудный</s:String>
+        <s:String>Бирюзовый</s:String>
+        <s:String>Медный</s:String>
+        <s:String>Золотой</s:String>
         <s:String>Тёмно-серебристый</s:String>
         <s:String>Серебристый</s:String>
         <s:String>Светло-серебристый</s:String>

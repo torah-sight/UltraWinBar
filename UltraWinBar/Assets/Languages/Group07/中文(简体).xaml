@@ -20,16 +20,22 @@
         <s:String>青色</s:String>
         <s:String>天蓝色</s:String>
         <s:String>蓝色</s:String>
+        <s:String>靛蓝色</s:String>
         <s:String>紫罗兰色</s:String>
         <s:String>紫色</s:String>
         <s:String>品红色</s:String>
+        <s:String>粉红色</s:String>
         <s:String>玫瑰色</s:String>
         <s:String>红色</s:String>
         <s:String>橙色</s:String>
         <s:String>琥珀色</s:String>
         <s:String>黄色</s:String>
         <s:String>青柠色</s:String>
+        <s:String>绿色</s:String>
         <s:String>翠绿色</s:String>
+        <s:String>青绿色</s:String>
+        <s:String>铜色</s:String>
+        <s:String>金色</s:String>
         <s:String>深银色</s:String>
         <s:String>银色</s:String>
         <s:String>亮银色</s:String>

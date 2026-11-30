@@ -20,16 +20,22 @@
         <s:String>Κυανό</s:String>
         <s:String>Ουρανί</s:String>
         <s:String>Μπλε</s:String>
+        <s:String>Λουλακί</s:String>
         <s:String>Ιώδες</s:String>
         <s:String>Πορφυρό</s:String>
         <s:String>Φούξια</s:String>
+        <s:String>Έντονο ροζ</s:String>
         <s:String>Ροζ</s:String>
         <s:String>Κόκκινο</s:String>
         <s:String>Πορτοκαλί</s:String>
         <s:String>Κεχριμπαρί</s:String>
         <s:String>Κίτρινο</s:String>
         <s:String>Λάιμ</s:String>
+        <s:String>Πράσινο</s:String>
         <s:String>Σμαραγδί</s:String>
+        <s:String>Γαλαζοπράσινο</s:String>
+        <s:String>Χάλκινο</s:String>
+        <s:String>Χρυσό</s:String>
         <s:String>Σκούρο ασημί</s:String>
         <s:String>Ασημί</s:String>
         <s:String>Ανοιχτό ασημί</s:String>

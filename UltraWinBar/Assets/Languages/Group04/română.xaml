@@ -19,16 +19,22 @@
             <s:String>Turcoaz</s:String>
             <s:String>Azuriu</s:String>
             <s:String>Albastru</s:String>
+            <s:String>Indigo</s:String>
             <s:String>Violet</s:String>
             <s:String>Purpuriu</s:String>
             <s:String>Fucsia</s:String>
+            <s:String>Roz</s:String>
             <s:String>Trandafiriu</s:String>
             <s:String>Roșu</s:String>
             <s:String>Portocaliu</s:String>
             <s:String>Chihlimbar</s:String>
             <s:String>Galben</s:String>
             <s:String>Verde lime</s:String>
+            <s:String>Verde</s:String>
             <s:String>Smarald</s:String>
+            <s:String>Verde petrol</s:String>
+            <s:String>Cupru</s:String>
+            <s:String>Auriu</s:String>
             <s:String>Argintiu închis</s:String>
             <s:String>Argintiu</s:String>
             <s:String>Argintiu deschis</s:String>
