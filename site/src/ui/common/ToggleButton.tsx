@@ -9,6 +9,8 @@ export interface IToggleButtonProps<V> {
     title: string;
     /** Language of the label, when it differs from the page's. */
     lang?: string;
+    /** True when the label is a picture (a flag, an icon) and not words: the button is small and named by its title. */
+    icon?: boolean;
     onPick: (value: V) => void;
 }
 
@@ -27,9 +29,10 @@ export class ToggleButton<V> extends AntiHookComponent<IToggleButtonProps<V>> {
                 type="button"
                 lang={this.props.lang}
                 title={this.props.title}
+                aria-label={this.props.icon ? this.props.title : undefined}
                 aria-pressed={this.props.active}
                 onClick={this.onClick}
-                className="toggle-button"
+                className={this.props.icon ? 'toggle-icon' : 'toggle-button'}
             >
                 {this.props.label}
             </button>

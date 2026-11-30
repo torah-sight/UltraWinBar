@@ -41,6 +41,19 @@
       @apply tone-accent-solid;
     }
   }
+  .toggle-icon {
+    @apply pattern-icon layout-fixed tone-neutral-soft;
+
+    &[aria-pressed="true"] {
+      @apply tone-accent-solid;
+    }
+  }
+  .flag-icon {
+    @apply shape-flag layout-fixed tone-neutral-inherit;
+  }
+  .theme-icon {
+    @apply shape-glyph layout-fixed tone-neutral-inherit;
+  }
 
   /* The first screen. */
   .hero-block {

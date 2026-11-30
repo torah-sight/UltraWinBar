@@ -5,6 +5,9 @@
 @utility pattern-control {
   @apply shape-control type-label layout-row focus-ring motion-fade behavior-clickable;
 }
+@utility pattern-icon {
+  @apply shape-icon type-label layout-glyph focus-ring motion-fade behavior-clickable;
+}
 @utility pattern-chip {
   @apply shape-chip motion-fade;
 }

@@ -35,6 +35,15 @@
 @utility shape-control {
   @apply h-8 rounded-full px-3;
 }
+@utility shape-icon {
+  @apply h-8 w-10 rounded-full;
+}
+@utility shape-flag {
+  @apply h-4 w-6;
+}
+@utility shape-glyph {
+  @apply size-5;
+}
 @utility shape-chip {
   @apply rounded-full px-3 py-1;
 }
@@ -169,7 +178,7 @@
   @apply grid items-center gap-10 lg:grid-cols-2;
 }
 @utility layout-nav {
-  @apply hidden items-center gap-1 lg:flex;
+  @apply hidden items-center gap-1 xl:flex;
 }
 @utility layout-sticky {
   @apply sticky top-0 z-20;
@@ -261,7 +270,7 @@
 @utility behavior-zoom {
   @apply cursor-zoom-in;
 }
-/* The top bar is one row from sm up and two or three rows on a narrow screen. */
+/* The top bar is one row from sm up (the sections show from xl up: the Russian names do not fit before) and two or three rows on a narrow screen. */
 @utility behavior-anchor {
   @apply scroll-mt-40 sm:scroll-mt-16;
 }

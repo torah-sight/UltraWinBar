@@ -9,7 +9,7 @@ import type {ILightbox} from '#src/stores/lightbox/LightboxStore.ts';
 import {lightboxToken} from '#src/stores/lightbox/lightboxToken.ts';
 import type {Theme} from '#src/stores/prefs/PrefsStore.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
-import {ShotThemeSwitch} from './ShotThemeSwitch.tsx';
+import {LightboxThemeSwitch} from './LightboxThemeSwitch.tsx';
 
 /** Whether a picture is open. */
 const selectOpen = (data: Readonly<ILightbox>): boolean => data.shot !== null;
@@ -125,10 +125,10 @@ export class Lightbox extends ScopedAntiHookComponent {
         );
     }
 
-    /** Nothing while closed; open, a dialog over the page. */
+    /** Nothing while closed; open, a dialog over the page, its pictures in the page's theme unless one is chosen. */
     public render(): ReactNode {
-        const {locale, shotTheme} = this.useCarburetor(this.resolve(prefsToken));
-        const {shot} = this.useCarburetor(this.resolve(lightboxToken));
+        const {locale, theme: pageTheme} = this.useCarburetor(this.resolve(prefsToken));
+        const {shot, theme: chosen} = this.useCarburetor(this.resolve(lightboxToken));
         if (shot === null) return null;
         const t = MESSAGES[locale];
         return (
@@ -147,10 +147,10 @@ export class Lightbox extends ScopedAntiHookComponent {
                     onClick={this.close}
                     className="lightbox-scrim"
                 />
-                {renderFigure(shot, locale, shotTheme)}
+                {renderFigure(shot, locale, chosen ?? pageTheme)}
                 {this.renderControls(locale)}
                 <div className="lightbox-theme">
-                    <ShotThemeSwitch />
+                    <LightboxThemeSwitch />
                 </div>
             </dialog>
         );

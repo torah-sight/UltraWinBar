@@ -4,6 +4,7 @@ import {SHOT_IMAGES} from '#src/content/shots/shotImages.ts';
 import {LOCALES} from '#src/i18n/locales.ts';
 import {MESSAGES} from '#src/i18n/messages/messages.ts';
 import {lightboxToken} from '#src/stores/lightbox/lightboxToken.ts';
+import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {createAppScope} from '#src/stores/scope/createAppScope.ts';
 
 const THEMES = ['light', 'dark'] as const;
@@ -62,6 +63,37 @@ describe('the viewer', () => {
         const lightbox = scope.get(lightboxToken);
         lightbox.step(1);
         expect(lightbox.getData().shot).toBeNull();
+        dispose();
+    });
+
+    it('follows the theme of the page until a theme is chosen inside it', () => {
+        const {scope, dispose} = createAppScope();
+        const lightbox = scope.get(lightboxToken);
+        expect(lightbox.getData().theme).toBeNull();
+        scope.get(prefsToken).setTheme('dark');
+        expect(lightbox.getData().theme).toBeNull();
+        dispose();
+    });
+
+    it('keeps a theme chosen inside it, apart from the page, while it is open and between pictures', () => {
+        const {scope, dispose} = createAppScope();
+        const lightbox = scope.get(lightboxToken);
+        const prefs = scope.get(prefsToken);
+        lightbox.show('calendar');
+        lightbox.setTheme('dark');
+        lightbox.step(1);
+        expect(lightbox.getData().theme).toBe('dark');
+        expect(prefs.getData()).toEqual({locale: 'en', theme: 'light', shotTheme: 'light'});
+        dispose();
+    });
+
+    it('goes back to the theme of the page when it is closed', () => {
+        const {scope, dispose} = createAppScope();
+        const lightbox = scope.get(lightboxToken);
+        lightbox.show('calendar');
+        lightbox.setTheme('dark');
+        lightbox.hide();
+        expect(lightbox.getData().theme).toBeNull();
         dispose();
     });
 });

@@ -4,8 +4,9 @@ import type {Locale} from '#src/i18n/locales.ts';
 import {MESSAGES} from '#src/i18n/messages/messages.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {ToggleButton} from '#src/ui/common/ToggleButton.tsx';
+import {Flag} from '#src/ui/icons/Flag.tsx';
 
-/** The switch of the language: English, Hebrew, Russian, each named in its own language. */
+/** The switch of the language: the flags of English, Hebrew and Russian, each button named in its own language. */
 export class LocaleSwitch extends ScopedAntiHookComponent {
     /** Changes the language. */
     @bind
@@ -13,15 +14,16 @@ export class LocaleSwitch extends ScopedAntiHookComponent {
         this.resolve(prefsToken).setLocale(locale);
     }
 
-    /** A button of a language. */
-    protected button(value: Locale, label: string, current: Locale): ReactNode {
+    /** A button of a language: its flag, and its name in that language for the tip and for a screen reader. */
+    protected button(value: Locale, name: string, current: Locale): ReactNode {
         return (
             <ToggleButton
                 value={value}
                 active={current === value}
-                label={label}
-                title={label}
+                label={<Flag locale={value} />}
+                title={name}
                 lang={value}
+                icon
                 onPick={this.pick}
             />
         );
