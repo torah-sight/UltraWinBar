@@ -48,7 +48,7 @@ export const EN: IMessages = {
     },
     calendar: {
         title: 'A Jewish calendar in the clock',
-        lead: 'Click the Hebrew date and a calendar opens at once. It is new in UltraWinBar 3.0 (alpha) and is computed by the program itself, with no outside libraries.',
+        lead: 'Click the Hebrew date and a calendar opens at once. It is new in UltraWinBar 3.0 and is computed by the program itself, with no outside libraries.',
         items: [
             {title: 'The month grid', text: 'Civil or Hebrew months (the days then run from right to left), with fills and frames for Shabbat, festivals, fasts and Bein HaMetzarim.'},
             {title: 'Times of the day', text: 'Zmanim for any of 45,355 cities or typed coordinates, in the zone of the place: from Alot HaShachar to Chatzot HaLayla, candles, havdalah, fasts and a live "Now" line.'},

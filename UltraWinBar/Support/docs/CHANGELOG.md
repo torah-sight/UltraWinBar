@@ -4,6 +4,24 @@
 
 The changelog is kept in three languages from 3.0.0-alpha-1; the earlier releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md) (English only).
 
+## 3.0.0 (2026-11-30)
+
+The first public release of 3.0, after 2.5.0. The major number is for the Jewish calendar, which has grown from a month of days into a calendar of its own, built into the clock and drawn in a new look, Modern Glass. The two alphas below (builds of the repository, never published) describe every part in detail; this entry says what 3.0.0 is as a whole.
+
+### What is new since 2.5.0
+
+- The Jewish calendar: a click on the Hebrew date of the clock opens a calendar of its own at once. It shows a month of days (by civil months or by Hebrew ones) and, for the chosen day, its festivals and fasts, the weekly portion and the haftarah, the times of the day (zmanim) at the chosen place, the Omer, Hanukkah, Daf Yomi, the Hallel, the changes between the summer and the winter prayers, the new and full moon and the eclipses, and 365 yahrzeits of 13 categories. Everything is computed by the program itself, with no outside libraries; each feature has a block of its own in [clock-calendar.md](clock-calendar.md).
+- Modern Glass, the only family of themes now, light and dark: matte glass with the desktop blurred behind the panels and the windows, 22 accents (a copper, a gold and three silvers among them), a slider for the transparency of the glass of the panels (85 percent by default), a thin outline round the text of the panel, a new Start mark. The default accent is rose.
+- The clock: three time zones, each with a name of its own; the Hebrew date with the weekday, the candle of a yahrzeit, the count of the Omer and the candles of Hanukkah; running lights round the Hebrew date under the pointer; on a vertical panel each zone in a frame of its own.
+- The calendar and the clock speak the language of the program: 47 languages, the calendar's labels in all of them.
+- A website, https://torah-sight.github.io/UltraWinBar/, in English, Hebrew and Russian, with pictures of the program, and an automation mode (`--automation NAME`) that a script can drive to take them.
+- The documents in English, Hebrew and Russian, the repository at `torah-sight/UltraWinBar` (the old address redirects; the check for updates and the installer use the new one).
+
+### Notes
+
+- The installer and the portable build need the Microsoft .NET Desktop Runtime, as before: the installer fetches it when it is missing, the portable build asks on the first launch.
+- An accent already chosen is kept; a new installation starts in rose, with the glass of the panels 85 percent transparent.
+
 ## 3.0.0-alpha-2 (2026-11-30)
 
 The second alpha of 3.0: the glass of the panels can be thinned with a slider, the Start button and the accents are finer, the program has a website with pictures of itself and a mode that a script can drive, and the repository has a new home.
