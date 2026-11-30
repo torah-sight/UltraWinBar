@@ -211,34 +211,13 @@
                                     </ComboBox>
                                 </Grid>
                                 <!-- Only the panels' glass: the windows keep theirs. Of no use without the blur, so it waits for the tick. -->
-                                <Grid
-                                    x:Name="grdPanelGlass"
-                                    IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=AllowBlurBehind}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition
-                                            Width="*" />
-                                        <ColumnDefinition
-                                            Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <Label
-                                        VerticalAlignment="Center"
-                                        Target="{Binding ElementName=sldPanelGlass}"
-                                        Content="{DynamicResource panel_glass_transparency}" />
-                                    <Slider
-                                        Grid.Column="1"
-                                        x:Name="sldPanelGlass"
-                                        Orientation="Horizontal"
-                                        IsSnapToTickEnabled="True"
-                                        Value="{Binding Source={x:Static Settings:Settings.Instance}, Path=PanelGlassTransparency, UpdateSourceTrigger=PropertyChanged}"
-                                        Minimum="0"
-                                        Maximum="90"
-                                        TickFrequency="5"
-                                        TickPlacement="BottomRight"
-                                        AutoToolTipPlacement="TopLeft"
-                                        AutoToolTipPrecision="0"
-                                        HorizontalAlignment="Right"
-                                        Margin="0,4,0,3"
-                                        Width="193" />
+                                <Grid x:Name="grdPanelGlass" IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=AllowBlurBehind}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                                    <Label VerticalAlignment="Center" Target="{Binding ElementName=sldPanelGlass}" Content="{DynamicResource panel_glass_transparency}" />
+                                    <Slider Grid.Column="1" x:Name="sldPanelGlass" Orientation="Horizontal" IsSnapToTickEnabled="True"
+                                            Value="{Binding Source={x:Static Settings:Settings.Instance}, Path=PanelGlassTransparency, UpdateSourceTrigger=PropertyChanged}"
+                                            Minimum="0" Maximum="90" TickFrequency="5" TickPlacement="BottomRight" AutoToolTipPlacement="TopLeft" AutoToolTipPrecision="0"
+                                            HorizontalAlignment="Right" Margin="0,4,0,3" Width="193" />
                                 </Grid>
                                 <Grid>
                                     <Grid.ColumnDefinitions>
