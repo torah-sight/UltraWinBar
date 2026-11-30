@@ -77,32 +77,54 @@ describe('the viewer', () => {
 
     it('follows the theme of the page until a theme is chosen inside it', () => {
         const {scope, dispose} = createAppScope();
-        const lightbox = scope.get(lightboxToken);
-        expect(lightbox.getData().theme).toBeNull();
-        scope.get(prefsToken).setTheme('dark');
-        expect(lightbox.getData().theme).toBeNull();
+        const prefs = scope.get(prefsToken);
+        expect(prefs.getData().lightboxTheme).toBeNull();
+        prefs.setTheme('dark');
+        expect(prefs.getData().lightboxTheme).toBeNull();
         dispose();
     });
 
-    it('keeps a theme chosen inside it, apart from the page, while it is open and between pictures', () => {
+    it('remembers a theme chosen inside it, apart from the page, whether it is open or closed', () => {
         const {scope, dispose} = createAppScope();
         const lightbox = scope.get(lightboxToken);
         const prefs = scope.get(prefsToken);
         lightbox.show('calendar');
-        lightbox.setTheme('dark');
+        prefs.setLightboxTheme('dark');
         lightbox.step(1);
-        expect(lightbox.getData().theme).toBe('dark');
-        expect(prefs.getData()).toEqual({locale: 'en', theme: 'light', shotTheme: 'light'});
+        lightbox.hide();
+        lightbox.show('clocks');
+        expect(prefs.getData()).toEqual({locale: 'en', theme: 'light', shotTheme: 'light', lightboxTheme: 'dark'});
         dispose();
     });
 
-    it('goes back to the theme of the page when it is closed', () => {
+    it('forgets the theme chosen inside it when the theme of the page is switched', () => {
         const {scope, dispose} = createAppScope();
-        const lightbox = scope.get(lightboxToken);
-        lightbox.show('calendar');
-        lightbox.setTheme('dark');
-        lightbox.hide();
-        expect(lightbox.getData().theme).toBeNull();
+        const prefs = scope.get(prefsToken);
+        prefs.setLightboxTheme('dark');
+        prefs.setTheme('dark');
+        expect(prefs.getData().lightboxTheme).toBeNull();
+        prefs.setLightboxTheme('light');
+        prefs.setTheme('light');
+        expect(prefs.getData().lightboxTheme).toBeNull();
         dispose();
+    });
+
+    it('has its theme kept in the saved preferences', () => {
+        const items = new Map<string, string>();
+        const storage = {
+            getItem: (key: string): string | null => items.get(key) ?? null,
+            setItem: (key: string, value: string): void => {
+                items.set(key, value);
+            },
+            removeItem: (key: string): void => {
+                items.delete(key);
+            }
+        };
+        const first = createAppScope(storage);
+        first.scope.get(prefsToken).setLightboxTheme('dark');
+        first.dispose();
+        const second = createAppScope(storage);
+        expect(second.scope.get(prefsToken).getData().lightboxTheme).toBe('dark');
+        second.dispose();
     });
 });
