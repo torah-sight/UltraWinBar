@@ -13,13 +13,13 @@
 
 /* The glow behind the page: decoration, not Roles. */
 :root {
-  --glow-a: rgb(244 63 94 / 0.16);
+  --glow-a: rgb(14 165 233 / 0.16);
   --glow-b: rgb(124 58 237 / 0.12);
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --glow-a: rgb(244 63 94 / 0.2);
+  --glow-a: rgb(14 165 233 / 0.2);
   --glow-b: rgb(124 58 237 / 0.22);
   color-scheme: dark;
 }

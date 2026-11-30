@@ -1,6 +1,5 @@
 /* Palette: raw colors, outside @theme so Tailwind makes no utilities of them. Slate, zinc and the accents follow Tailwind CSS (MIT); the copper and the gold are our own. */
 :root {
-  --palette-white: #ffffff;
   --palette-white-a72: rgb(255 255 255 / 0.72);
   --palette-slate-100: #f1f5f9;
   --palette-slate-200: #e2e8f0;
@@ -27,9 +26,15 @@
   --palette-amber-600: #d97706;
   --palette-amber-700: #b45309;
   --palette-amber-800: #92400e;
+  --palette-sky-100: #e0f2fe;
+  --palette-sky-200: #bae6fd;
+  --palette-sky-300: #7dd3fc;
+  --palette-sky-400: #38bdf8;
+  --palette-sky-500: #0ea5e9;
   --palette-sky-600: #0284c7;
   --palette-sky-700: #0369a1;
   --palette-sky-800: #075985;
+  --palette-sky-900: #0c4a6e;
   --palette-blue-600: #2563eb;
   --palette-blue-700: #1d4ed8;
   --palette-blue-800: #1e40af;
@@ -71,13 +76,7 @@
   --palette-zinc-500: #71717a;
   --palette-zinc-600: #52525b;
   --palette-zinc-700: #3f3f46;
-  --palette-rose-100: #ffe4e6;
-  --palette-rose-200: #fecdd3;
-  --palette-rose-300: #fda4af;
-  --palette-rose-400: #fb7185;
-  --palette-rose-500: #f43f5e;
   --palette-rose-600: #e11d48;
   --palette-rose-700: #be123c;
   --palette-rose-800: #9f1239;
-  --palette-rose-900: #881337;
 }
