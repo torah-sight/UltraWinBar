@@ -147,28 +147,28 @@
     @apply type-body tone-neutral-subtle;
   }
   .hero-shots {
-    @apply layout-figure tone-neutral-plain;
+    @apply layout-shots tone-neutral-plain;
   }
   .shot-theme {
     @apply layout-wrap tone-neutral-plain;
   }
   .shot-theme-label {
-    @apply type-label tone-neutral-subtle;
+    @apply shape-legend type-label tone-neutral-subtle;
   }
-  .shot-switch {
-    @apply layout-wrap shape-stack-end tone-neutral-plain;
-  }
-  .lightbox-theme {
+    .lightbox-theme {
     @apply layout-corner-start tone-neutral-plain;
   }
   .shot-spotlight {
-    @apply shape-spotlight shape-stack-wide tone-neutral-plain;
+    @apply shape-spotlight shape-stack-wide layout-shots tone-neutral-plain;
+  }
+  .shot-group {
+    @apply shape-stack-wide layout-shots tone-neutral-plain;
   }
   .shot-pair {
-    @apply layout-pair shape-stack-wide tone-neutral-plain;
+    @apply layout-pair tone-neutral-plain;
   }
   .shot-trio {
-    @apply layout-trio shape-stack-wide tone-neutral-plain;
+    @apply layout-trio tone-neutral-plain;
   }
   .lightbox-dialog {
     @apply layout-overlay shape-overlay effect-glass tone-surface-raised;

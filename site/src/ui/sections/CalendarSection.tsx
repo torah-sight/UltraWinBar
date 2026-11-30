@@ -18,16 +18,18 @@ export class CalendarSection extends ScopedAntiHookComponent {
         const t = MESSAGES[locale].calendar;
         return (
             <SectionFrame id="calendar" title={t.title} lead={t.lead}>
-                <div className="shot-switch">
+                <div className="shot-group">
                     <ShotThemeSwitch />
+                    <div className="shot-pair">
+                        <ShotFigure id="calendar" />
+                        <ShotFigure id="calendar-hanukkah" />
+                    </div>
                 </div>
-                <div className="shot-pair">
-                    <ShotFigure id="calendar" />
-                    <ShotFigure id="calendar-hanukkah" />
-                </div>
-                <div className="shot-pair">
-                    <ShotFigure id="calendar-times" />
-                    <ShotFigure id="calendar-cells" />
+                <div className="shot-group">
+                    <div className="shot-pair">
+                        <ShotFigure id="calendar-times" />
+                        <ShotFigure id="calendar-cells" />
+                    </div>
                 </div>
                 <div className="item-grid-four">{t.items.map(renderItem)}</div>
             </SectionFrame>

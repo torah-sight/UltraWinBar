@@ -14,16 +14,16 @@ export class SetupSection extends ScopedAntiHookComponent {
         const t = MESSAGES[locale].setup;
         return (
             <SectionFrame id="setup" title={t.title} lead={t.lead}>
-                <div className="shot-switch">
-                    <ShotThemeSwitch />
-                </div>
                 <div className="shot-spotlight">
+                    <ShotThemeSwitch />
                     <ShotFigure id="settings-checkbox" />
                 </div>
-                <div className="shot-trio">
-                    <ShotFigure id="settings-date" />
-                    <ShotFigure id="settings-zones" />
-                    <ShotFigure id="calendar-place" />
+                <div className="shot-group">
+                    <div className="shot-trio">
+                        <ShotFigure id="settings-date" />
+                        <ShotFigure id="settings-zones" />
+                        <ShotFigure id="calendar-place" />
+                    </div>
                 </div>
             </SectionFrame>
         );

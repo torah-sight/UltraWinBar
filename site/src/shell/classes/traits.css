@@ -41,6 +41,9 @@
 @utility shape-glyph {
   @apply size-5;
 }
+@utility shape-legend {
+  @apply mb-2;
+}
 @utility shape-chip {
   @apply rounded-full px-3 py-1;
 }
@@ -149,6 +152,9 @@
 }
 @utility layout-stack {
   @apply flex flex-col gap-2;
+}
+@utility layout-shots {
+  @apply flex flex-col gap-4;
 }
 @utility layout-copy {
   @apply flex flex-col items-start gap-5;
