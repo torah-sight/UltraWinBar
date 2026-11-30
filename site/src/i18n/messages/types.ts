@@ -50,7 +50,7 @@ export interface IMessages {
     gallery: IGalleryText;
     themes: ISectionText & {light: string; dark: string; accents: string; accentNames: Record<Accent, string>};
     languages: ISectionText;
-    install: ISectionText & {requirements: readonly string[]; download: string; releases: string};
+    install: ISectionText & {requirements: readonly string[]; download: string; portable: string; releases: string};
     links: ISectionText & {readme: string; changelog: string; calendarNotes: string; themeNotes: string};
     linksMore: {structure: string; discord: string; issues: string};
     footer: {license: string; basedOn: string; organization: string};

@@ -133,13 +133,14 @@ export const HE: IMessages = {
     },
     install: {
         title: 'הורדה',
-        lead: 'המתקין וגרסה ניידת נמצאים בדף הגרסאות ב-GitHub.',
+        lead: 'המתקין או גרסה ניידת של הגרסה הנוכחית, ישירות מ-GitHub; הגרסאות הקודמות נמצאות בדף הגרסאות.',
         requirements: [
             'Windows 7 SP1, Windows 8.1, Windows 10 או Windows 11.',
             'Microsoft .NET Desktop Runtime: המתקין מוריד אותו בעת הצורך, הגרסה הניידת מבקשת זאת בהפעלה הראשונה.',
             'הטשטוש מאחורי השורות מצויר על ידי Windows; היכן שאינו זמין המשטחים אטומים.'
         ],
-        download: 'פתיחת הגרסאות',
+        download: 'הורדת המתקין',
+        portable: 'גרסה ניידת (zip)',
         releases: 'כל הגרסאות'
     },
     links: {

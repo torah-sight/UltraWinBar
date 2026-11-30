@@ -133,13 +133,14 @@ export const EN: IMessages = {
     },
     install: {
         title: 'Download',
-        lead: 'The installer and a portable build are on the releases page of GitHub.',
+        lead: 'The installer or a portable build of the current version, straight from GitHub; the earlier versions are on the releases page.',
         requirements: [
             'Windows 7 SP1, Windows 8.1, Windows 10 or Windows 11.',
             'Microsoft .NET Desktop Runtime: the installer fetches it when needed, the portable build asks on the first launch.',
             'The blur behind the panels is drawn by Windows; where it is not available, the surfaces are opaque.'
         ],
-        download: 'Open the releases',
+        download: 'Download the installer',
+        portable: 'Portable build (zip)',
         releases: 'All releases'
     },
     links: {

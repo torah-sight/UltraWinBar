@@ -20,7 +20,7 @@ export class HeroSection extends ScopedAntiHookComponent {
                     <h1 className="hero-title">{t.title}</h1>
                     <p className="hero-lead">{t.lead}</p>
                     <div className="hero-actions">
-                        <ExternalLink kind="primary" href={LINKS.releases} label={t.download} />
+                        <ExternalLink kind="primary" href={LINKS.installer} label={`${t.download} ${LINKS.version}`} />
                         <ExternalLink kind="secondary" href={LINKS.repo} label={t.source} />
                     </div>
                 </div>

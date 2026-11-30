@@ -15,6 +15,8 @@ UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the ups
 
 [Website](https://torah-sight.github.io/UltraWinBar/en/)
 
+[Download UltraWinBar 3.0.0: installer](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Setup.exe) · [portable build](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Portable.zip) · [all releases](https://github.com/torah-sight/UltraWinBar/releases)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 UltraWinBar replaces the Windows taskbar with panels that you can put on any side of the screen, in the Modern Glass look: slate surfaces tinted with an accent color, translucent glass layers, and the desktop blurred behind the panels and the windows. The clock carries a Jewish calendar: the Hebrew date, a month grid, and for every day the times of the day (zmanim), the readings, the Daf Yomi and the yahrzeits.
@@ -38,6 +40,8 @@ UltraWinBar הוא פיצול (fork) של [RetroBar](https://github.com/dremin/R
 
 [אתר האינטרנט](https://torah-sight.github.io/UltraWinBar/he/)
 
+[הורדת UltraWinBar 3.0.0: מתקין](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Setup.exe) · [גרסה ניידת](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Portable.zip) · [כל הגרסאות](https://github.com/torah-sight/UltraWinBar/releases)
+
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
 UltraWinBar מחליף את שורת המשימות של Windows בשורות משימות שאפשר להציב בכל צד של המסך, במראה Modern Glass: משטחי צפחה (slate) בגוון צבע ההדגשה, שכבות זכוכית שקופות, ושולחן העבודה מטושטש מאחורי השורות והחלונות. השעון נושא לוח שנה יהודי: התאריך העברי, רשת החודש, ולכל יום - זמני היום (זמנים), הקריאות, הדף היומי והיארצייטים.
@@ -60,6 +64,8 @@ UltraWinBar - ответвление (fork) [RetroBar](https://github.com/dremin
 [Тема Modern Glass](UltraWinBar/Support/docs/modern-theme.ru.md)
 
 [Сайт](https://torah-sight.github.io/UltraWinBar/ru/)
+
+[Скачать UltraWinBar 3.0.0: установщик](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Setup.exe) · [переносная сборка](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Portable.zip) · [все выпуски](https://github.com/torah-sight/UltraWinBar/releases)
 
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 

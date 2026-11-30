@@ -14,12 +14,14 @@ export class InstallSection extends ScopedAntiHookComponent {
     public render(): ReactNode {
         const {locale} = this.useCarburetor(this.resolve(prefsToken));
         const t = MESSAGES[locale];
+        const installer = `${t.install.download} ${LINKS.version}`;
         return (
             <SectionFrame id="install" title={t.install.title} lead={t.install.lead}>
                 <ul className="requirement-list">{t.install.requirements.map(renderRequirement)}</ul>
                 <div className="install-actions">
-                    <ExternalLink kind="primary" href={LINKS.releases} label={t.install.download} />
-                    <ExternalLink kind="secondary" href={LINKS.repo} label={t.hero.source} />
+                    <ExternalLink kind="primary" href={LINKS.installer} label={installer} />
+                    <ExternalLink kind="secondary" href={LINKS.portable} label={t.install.portable} />
+                    <ExternalLink kind="secondary" href={LINKS.releases} label={t.install.releases} />
                 </div>
             </SectionFrame>
         );
