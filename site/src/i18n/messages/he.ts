@@ -155,6 +155,6 @@ export const HE: IMessages = {
     footer: {
         license: 'רישיון Apache-2.0',
         basedOn: 'פיצול של RetroBar, מבוסס על ManagedShell.',
-        organization: 'torah-sight ב-GitHub'
+        repository: 'UltraWinBar ב-GitHub'
     }
 };

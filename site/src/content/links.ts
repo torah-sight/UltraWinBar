@@ -20,8 +20,6 @@ export const LINKS = {
     issues: `${REPO}/issues`,
     /** The license of the program. */
     license: `${REPO}/blob/master/LICENSE`,
-    /** The organization that owns the repository. */
-    organization: 'https://github.com/torah-sight',
     /** The Discord server of the program. */
     discord: 'https://discord.gg/8bGuPmerxC',
     /** Where the site lives, for the alternate-language links. */
