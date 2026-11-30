@@ -24,6 +24,7 @@ The second alpha of 3.0: the glass of the panels can be thinned with a slider, t
 
 - A click on a control of an unlocked panel (the date of the clock, which opens the calendar, a button) no longer starts a drag of the panel, and no drag outlives its press: soon after the start the handler of a press could run after the button was let go, and the hook it put in never saw the release, so the pointer, with the resize arrows, dragged the panel until the next click. A drag of the panel, of its clock or tray, or of a toolbar button now exists only while the primary button is held (looked at when it would start, after the hook is in and at every move), and the strip that resizes the panel is measured on the rectangle of the window, not on its Left and Top.
 - The running lights round the Hebrew date start at once when the pointer comes to it: their timer was of the lowest priority and waited behind the input and the queue of the start, and the calendar made ahead (steps of 100 to 600 ms of the UI thread) froze them. The timer is now of render priority, the calendar waits until the pointer leaves the date, and a step of the lights that comes late is said in the log.
+- The clock of a vertical panel no longer leaves an empty strip of glass under the date: it had a bottom margin of 22.5 pixels of its own, and now the frames' own margin is all there is.
 
 >>>>> lang=he
 ## 3.0.0-alpha-2 (2026-11-30)
@@ -51,6 +52,7 @@ The second alpha of 3.0: the glass of the panels can be thinned with a slider, t
 
 - לחיצה על רכיב בשורת משימות לא נעולה (תאריך השעון, שפותח את לוח השנה, כפתור) כבר אינה מתחילה גרירה של השורה, ושום גרירה אינה שורדת את הלחיצה שלה: זמן קצר אחרי ההפעלה המטפל בלחיצה יכול היה לרוץ אחרי שהכפתור שוחרר, והוו שהתקין לא ראה את השחרור, ולכן המצביע, עם חיצי שינוי הגודל, גרר את השורה עד הלחיצה הבאה. גרירה של השורה, של השעון או אזור ההודעות שלה או של כפתור סרגל כלים קיימת כעת רק כל עוד הכפתור הראשי לחוץ (נבדק כשהיא עומדת להתחיל, אחרי שהוו במקום ובכל תזוזה), והרצועה שמשנה את גודל השורה נמדדת על מלבן החלון, לא על ה-Left וה-Top שלו.
 - האורות הרצים סביב התאריך העברי מתחילים מיד כשהמצביע מגיע אליו: הטיימר שלהם היה בעדיפות הנמוכה ביותר והמתין מאחורי הקלט ותור ההפעלה, והלוח שנוצר מראש (שלבים של 100 עד 600 מילישניות של תהליכון הממשק) הקפיא אותם. הטיימר הוא כעת בעדיפות ציור, הלוח ממתין עד שהמצביע עוזב את התאריך, וצעד של האורות שמגיע באיחור נרשם ביומן.
+- השעון בשורה אנכית כבר אינו משאיר פס ריק של זכוכית מתחת לתאריך: היה לו שוליים תחתונים משלו של 22.5 פיקסלים, וכעת נשארים רק השוליים של המסגרות.
 
 >>>>> lang=ru
 ## 3.0.0-alpha-2 (2026-11-30)
@@ -78,4 +80,5 @@ The second alpha of 3.0: the glass of the panels can be thinned with a slider, t
 
 - Щелчок по элементу разблокированной панели (дата часов, которая открывает календарь, кнопка) больше не начинает перетаскивание панели, и ни одно перетаскивание не переживает своё нажатие: вскоре после запуска обработчик нажатия мог выполниться уже после отпускания кнопки, а поставленный им перехватчик не видел отпускания, поэтому указатель со стрелками изменения размера тащил панель до следующего щелчка. Перетаскивание панели, её часов или трея и кнопки панели инструментов теперь существует, только пока нажата основная кнопка (это проверяется при начале, после установки перехватчика и при каждом движении), а полоса, которой меняют размер панели, измеряется по прямоугольнику окна, а не по его Left и Top.
 - Бегущие огни вокруг еврейской даты начинаются сразу, как указатель приходит на неё: их таймер был самого низкого приоритета и ждал за вводом и очередью старта, а календарь, готовящийся заранее (шаги по 100–600 мс потока интерфейса), замораживал их. Теперь таймер приоритета отрисовки, календарь ждёт, пока указатель уйдёт с даты, а шаг огней, пришедший с опозданием, записывается в журнал.
+- У часов вертикальной панели больше нет пустой полосы стекла под датой: у них был свой нижний отступ в 22,5 пикселя, теперь остаётся только отступ самих рамок.
 

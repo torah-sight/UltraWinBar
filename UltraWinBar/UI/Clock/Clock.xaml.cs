@@ -359,21 +359,7 @@ namespace UltraWinBar.Controls
             _utcNow = DateTime.UtcNow;
             Now = ClockZones.MainTime(_utcNow);
             UpdateClockText();
-            UpdateBottomSpacing();
             UpdateClockTemplate(); // the panel may have moved to another edge
-        }
-
-        private void UpdateBottomSpacing()
-        {
-            double bottom = 0;
-            if (Window.GetWindow(this) is Taskbar taskbar && taskbar.Orientation == Orientation.Vertical)
-            {
-                double scale = Settings.Instance.TaskbarScale * VisualTreeHelper.GetDpi(this).DpiScaleY;
-                if (scale > 0) bottom = 22.5 / scale;
-            }
-
-            if (Math.Abs(Margin.Bottom - bottom) > 0.05)
-                Margin = new Thickness(0, 0, 0, bottom);
         }
 
         // On a vertical panel the zone's name goes under the time: one long line would shrink the whole clock.

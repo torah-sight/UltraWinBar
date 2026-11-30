@@ -210,6 +210,10 @@ internal static class ClockChecks
         string calendarSource = System.IO.File.ReadAllText(System.IO.Path.Combine(repositoryRoot.FullName, "UltraWinBar", "UI", "Clock", "Calendar", "Window", "CalendarWindow.xaml.cs"));
         if (!calendarSource.Contains("if (Controls.MarqueeFrame.AnyRunning)") || !calendarSource.Contains("if (next == 0 && shown != null)"))
             throw new Exception("The calendar made ahead must wait for the running lights to stop, and not be made when one is already open.");
+        // On a vertical panel the clock has no strip of its own under the date (it was 22.5 pixels of empty glass): the frames carry their margin.
+        string clockCodeSource = System.IO.File.ReadAllText(System.IO.Path.Combine(repositoryRoot.FullName, "UltraWinBar", "UI", "Clock", "Clock.xaml.cs"));
+        if (clockCodeSource.Contains("UpdateBottomSpacing") || clockCodeSource.Contains("new Thickness(0, 0, 0, bottom)"))
+            throw new Exception("The clock must not leave an empty strip under the date on a vertical panel.");
         string clockXaml = System.IO.File.ReadAllText(System.IO.Path.Combine(repositoryRoot.FullName, "UltraWinBar", "UI", "Clock", "Clock.xaml"));
         // The Hebrew templates (the horizontal panel's and the vertical one's) each have the lights; no other template does.
         if (System.Text.RegularExpressions.Regex.Matches(clockXaml, "<local:MarqueeFrame").Count != 2)
