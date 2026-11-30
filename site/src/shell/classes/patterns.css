@@ -2,9 +2,6 @@
 @utility pattern-button {
   @apply shape-button type-label layout-row focus-ring motion-press behavior-clickable;
 }
-@utility pattern-control {
-  @apply shape-control type-label layout-row focus-ring motion-fade behavior-clickable;
-}
 @utility pattern-icon {
   @apply shape-icon type-label layout-glyph focus-ring motion-fade behavior-clickable;
 }

@@ -35,13 +35,6 @@
     @apply layout-switch tone-neutral-plain;
   }
   .toggle-button {
-    @apply pattern-control layout-fixed tone-neutral-soft;
-
-    &[aria-pressed="true"] {
-      @apply tone-accent-solid;
-    }
-  }
-  .toggle-icon {
     @apply pattern-icon layout-fixed tone-neutral-soft;
 
     &[aria-pressed="true"] {

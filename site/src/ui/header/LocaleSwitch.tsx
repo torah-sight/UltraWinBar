@@ -23,7 +23,6 @@ export class LocaleSwitch extends ScopedAntiHookComponent {
                 label={<Flag locale={value} />}
                 title={name}
                 lang={value}
-                icon
                 onPick={this.pick}
             />
         );

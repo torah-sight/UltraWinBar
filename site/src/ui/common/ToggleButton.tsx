@@ -5,12 +5,11 @@ import type {ReactNode} from 'react';
 export interface IToggleButtonProps<V> {
     value: V;
     active: boolean;
+    /** What the button shows: a flag or an icon; the button is named by its title. */
     label: ReactNode;
     title: string;
-    /** Language of the label, when it differs from the page's. */
+    /** Language of the title, when it differs from the page's. */
     lang?: string;
-    /** True when the label is a picture (a flag, an icon) and not words: the button is small and named by its title. */
-    icon?: boolean;
     onPick: (value: V) => void;
 }
 
@@ -29,10 +28,10 @@ export class ToggleButton<V> extends AntiHookComponent<IToggleButtonProps<V>> {
                 type="button"
                 lang={this.props.lang}
                 title={this.props.title}
-                aria-label={this.props.icon ? this.props.title : undefined}
+                aria-label={this.props.title}
                 aria-pressed={this.props.active}
                 onClick={this.onClick}
-                className={this.props.icon ? 'toggle-icon' : 'toggle-button'}
+                className="toggle-button"
             >
                 {this.props.label}
             </button>

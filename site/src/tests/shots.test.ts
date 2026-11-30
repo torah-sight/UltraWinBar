@@ -1,6 +1,7 @@
 import {describe, expect, it} from '@rstest/core';
 import {SHOT_IDS} from '#src/content/shots/shotIds.ts';
 import {SHOT_IMAGES} from '#src/content/shots/shotImages.ts';
+import {SHOT_SIZES} from '#src/content/shots/shotSizes.ts';
 import {LOCALES} from '#src/i18n/locales.ts';
 import {MESSAGES} from '#src/i18n/messages/messages.ts';
 import {lightboxToken} from '#src/stores/lightbox/lightboxToken.ts';
@@ -26,6 +27,14 @@ describe('the pictures', () => {
                 expect(MESSAGES[locale].shots[id].title.trim()).not.toBe('');
                 expect(MESSAGES[locale].shots[id].caption.trim()).not.toBe('');
             }
+        }
+    });
+
+    it('each have a size, so that the page shows the whole of a picture whatever its proportions', () => {
+        expect(Object.keys(SHOT_SIZES)).toEqual([...SHOT_IDS]);
+        for (const id of SHOT_IDS) {
+            expect(SHOT_SIZES[id].width).toBeGreaterThan(0);
+            expect(SHOT_SIZES[id].height).toBeGreaterThan(0);
         }
     });
 

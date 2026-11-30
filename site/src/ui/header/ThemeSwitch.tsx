@@ -25,7 +25,6 @@ export class ThemeSwitch extends ScopedAntiHookComponent {
                     active={theme === 'light'}
                     label={<ThemeIcon theme="light" />}
                     title={t.themeLight}
-                    icon
                     onPick={this.pick}
                 />
                 <ToggleButton
@@ -33,7 +32,6 @@ export class ThemeSwitch extends ScopedAntiHookComponent {
                     active={theme === 'dark'}
                     label={<ThemeIcon theme="dark" />}
                     title={t.themeDark}
-                    icon
                     onPick={this.pick}
                 />
             </fieldset>

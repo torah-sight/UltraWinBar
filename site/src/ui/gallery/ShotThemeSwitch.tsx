@@ -4,8 +4,9 @@ import {MESSAGES} from '#src/i18n/messages/messages.ts';
 import type {Theme} from '#src/stores/prefs/PrefsStore.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
 import {ToggleButton} from '#src/ui/common/ToggleButton.tsx';
+import {ThemeIcon} from '#src/ui/icons/ThemeIcon.tsx';
 
-/** The switch of the color theme of the program in its pictures: light or dark, apart from the theme of the page. */
+/** The switch of the color theme of the program in its pictures: the sun or the moon, apart from the page's theme. */
 export class ShotThemeSwitch extends ScopedAntiHookComponent {
     /** Changes the theme of the pictures. */
     @bind
@@ -23,14 +24,14 @@ export class ShotThemeSwitch extends ScopedAntiHookComponent {
                 <ToggleButton
                     value="light"
                     active={shotTheme === 'light'}
-                    label={t.themeLight}
+                    label={<ThemeIcon theme="light" />}
                     title={`${t.gallery.theme} ${t.themeLight}`}
                     onPick={this.pick}
                 />
                 <ToggleButton
                     value="dark"
                     active={shotTheme === 'dark'}
-                    label={t.themeDark}
+                    label={<ThemeIcon theme="dark" />}
                     title={`${t.gallery.theme} ${t.themeDark}`}
                     onPick={this.pick}
                 />

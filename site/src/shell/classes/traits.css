@@ -32,9 +32,6 @@
 @utility shape-button {
   @apply h-11 rounded-full px-6;
 }
-@utility shape-control {
-  @apply h-8 rounded-full px-3;
-}
 @utility shape-icon {
   @apply h-8 w-10 rounded-full;
 }
@@ -72,7 +69,7 @@
   @apply w-full rounded-2xl border;
 }
 @utility shape-picture {
-  @apply aspect-video w-full object-cover;
+  @apply h-auto w-full;
 }
 @utility shape-viewer-image {
   @apply max-h-[76vh] w-auto max-w-full rounded-xl;

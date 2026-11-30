@@ -33,7 +33,6 @@ export class LightboxThemeSwitch extends ScopedAntiHookComponent {
                     active={shown === 'light'}
                     label={<ThemeIcon theme="light" />}
                     title={`${t.gallery.theme} ${t.themeLight}`}
-                    icon
                     onPick={this.pick}
                 />
                 <ToggleButton
@@ -41,7 +40,6 @@ export class LightboxThemeSwitch extends ScopedAntiHookComponent {
                     active={shown === 'dark'}
                     label={<ThemeIcon theme="dark" />}
                     title={`${t.gallery.theme} ${t.themeDark}`}
-                    icon
                     onPick={this.pick}
                 />
             </fieldset>
