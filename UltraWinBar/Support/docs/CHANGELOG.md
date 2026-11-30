@@ -25,6 +25,10 @@ The second alpha of 3.0: the glass of the panels can be thinned with a slider, t
 - The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
 - The documents are written in English, Hebrew and Russian with polydoc, from units under `root-docs/`; the Jewish calendar's features are described in blocks of their own, so each can be translated and kept up to date alone (see `STRUCTURE.md`).
 
+### Fixed
+
+- A click on a control of an unlocked panel (the date of the clock, which opens the calendar, a button) no longer starts a drag of the panel, and no drag outlives its press: soon after the start the handler of a press could run after the button was let go, and the hook it put in never saw the release, so the pointer, with the resize arrows, dragged the panel until the next click. A drag of the panel, of its clock or tray, or of a toolbar button now exists only while the primary button is held (looked at when it would start, after the hook is in and at every move), and the strip that resizes the panel is measured on the rectangle of the window, not on its Left and Top.
+
 ## 3.0.0-alpha-1 (2026-11-29)
 
 The first alpha of 3.0. The major number is for the Jewish calendar, which has grown from a month of days into a calendar of its own, drawn in the Modern Glass look (the only theme family now). This entry describes the calendar as a whole; the steps that led to it are in 2.5.2-alpha in the archive. Every feature of the calendar has a block of its own in [clock-calendar.md](clock-calendar.md).

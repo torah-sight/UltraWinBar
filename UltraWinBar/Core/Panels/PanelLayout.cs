@@ -44,6 +44,21 @@ namespace UltraWinBar.Utilities
             return (panels, available);
         }
 
+        /// Whether the pointer (screen pixels) is in the strip `strip` pixels thick along the inner edge of the panel whose window
+        /// rectangle is `bounds`: the edge that faces the desktop, which a drag resizes the panel by. Never outside the panel.
+        public static bool InResizeStrip(AppBarEdge edge, NativeMethods.Rect bounds, int x, int y, int strip)
+        {
+            if (strip <= 0 || x < bounds.Left || x >= bounds.Right || y < bounds.Top || y >= bounds.Bottom) return false;
+            return edge switch
+            {
+                AppBarEdge.Bottom => y - bounds.Top < strip,
+                AppBarEdge.Top => bounds.Bottom - 1 - y < strip,
+                AppBarEdge.Left => bounds.Right - 1 - x < strip,
+                AppBarEdge.Right => x - bounds.Left < strip,
+                _ => false,
+            };
+        }
+
         /// Row/column count whose inner panel edge lands nearest the pointer, given its distance from the screen edge (pixels).
         public static int SizeCountForDistance(double distancePx, double dpiScale, double baseDip, double stepDip, double marginDip, int limit)
         {

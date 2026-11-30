@@ -44,7 +44,8 @@ namespace UltraWinBar
         // Observe the threshold without consuming ordinary clicks.
         private void StartElementDragHook(Action<AppBarEdge> onDroppedOnEdge, string glyph)
         {
-            if (Settings.Instance.EnabledEdges.Count < 2 || _elementDragHookSubscription != null)
+            // Only while the button is held (see PrimaryButtonDown): a press handled late is not the start of a drag.
+            if (Settings.Instance.EnabledEdges.Count < 2 || _elementDragHookSubscription != null || !PrimaryButtonDown)
             {
                 return;
             }
@@ -68,6 +69,13 @@ namespace UltraWinBar
             {
                 ShellLogger.Warning($"Panel element drag hook could not be initialized: {error.Message}");
                 StopElementDragHook();
+                return;
+            }
+
+            // The first hook takes a thread and some milliseconds: the button may have been let go meanwhile, and that release is gone.
+            if (!PrimaryButtonDown)
+            {
+                StopElementDragHook();
             }
         }
 
@@ -76,6 +84,13 @@ namespace UltraWinBar
             switch (e.Message)
             {
                 case NativeMethods.WM.MOUSEMOVE:
+                    // The release was missed (or never seen): there is no drag to start.
+                    if (!PrimaryButtonDown)
+                    {
+                        StopElementDragHook();
+                        return;
+                    }
+
                     if (!_isDraggingElement)
                     {
                         if (Math.Abs(e.HookStruct.pt.X - _elementDragStartScreenPos.X) <= SystemParameters.MinimumHorizontalDragDistance &&

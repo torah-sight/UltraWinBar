@@ -14,14 +14,45 @@ namespace UltraWinBar
     public partial class Taskbar
     {
         #region Unlocked taskbar drag hook
+        // A drag is a drag only while the primary button is held. The handler of a press can run late (the UI thread was busy, as it is
+        // soon after the start), after the button was released, and the hook it installs then never sees the release: the drag would
+        // follow the pointer, with the resize arrows, with no button pressed. So the button is looked at when the drag would start, after
+        // the hook is in, and at every move.
+        private static bool PrimaryButtonDown => (System.Windows.Forms.Control.MouseButtons & System.Windows.Forms.MouseButtons.Left) != 0;
+
         private void Taskbar_OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (!IsLocked)
+            if (IsLocked || !PrimaryButtonDown)
             {
-                // Start low-level mouse hook to receive current drag position
-                // The hook should be stopped upon mouse up
-                StartMouseDragHook();
+                return;
             }
+
+            // A click on a control (a button, the clock, the tray, the language) is a click, not a drag of the panel: only the
+            // background of the panel, and the strip along its edge, start one.
+            bool resize = IsMouseInResizeArea();
+            if (!resize && e.OriginalSource is DependencyObject source && IsOnControl(source))
+            {
+                return;
+            }
+
+            // Start low-level mouse hook to receive current drag position
+            // The hook should be stopped upon mouse up
+            StartMouseDragHook(resize);
+        }
+
+        private bool IsOnControl(DependencyObject source)
+        {
+            for (DependencyObject node = source; node != null && !ReferenceEquals(node, this); node = node is System.Windows.Media.Visual || node is System.Windows.Media.Media3D.Visual3D
+                     ? System.Windows.Media.VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
+            {
+                if (node is System.Windows.Controls.Primitives.ButtonBase || node is GroupBox || node is System.Windows.Controls.Primitives.Thumb ||
+                    node is UltraWinBar.Controls.InputLanguage)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private AppBarEdge DragCoordsToScreenEdge(int x, int y)
@@ -97,6 +128,13 @@ namespace UltraWinBar
                 case NativeMethods.WM.MOUSEMOVE:
                     if (_mouseDragStart == null)
                     {
+                        return;
+                    }
+
+                    // The release was missed (or never seen): the drag is over, and a pointer moving over the panel does nothing.
+                    if (!PrimaryButtonDown)
+                    {
+                        StopMouseDragHook();
                         return;
                     }
 
@@ -182,6 +220,12 @@ namespace UltraWinBar
         {
             _resizePending = false;
             if (!_mouseDragResize) return;
+            if (!PrimaryButtonDown)
+            {
+                StopMouseDragHook();
+                return;
+            }
+
             bool vertical = Orientation == Orientation.Vertical;
             double distance = AppBarEdge switch
             {
@@ -198,9 +242,9 @@ namespace UltraWinBar
             else if (Rows != count) Rows = count;
         }
 
-        private void StartMouseDragHook()
+        private void StartMouseDragHook(bool resize)
         {
-            if (_mouseDragHookSubscription != null)
+            if (_mouseDragHookSubscription != null || !PrimaryButtonDown)
             {
                 return;
             }
@@ -217,8 +261,15 @@ namespace UltraWinBar
                 StopMouseDragHook();
                 return;
             }
+            // The first hook takes a thread and some milliseconds: the button may have been let go meanwhile, and that release is gone.
+            if (!PrimaryButtonDown)
+            {
+                StopMouseDragHook();
+                return;
+            }
+
             _mouseDragStart = new Point(System.Windows.Forms.Cursor.Position.X, System.Windows.Forms.Cursor.Position.Y);
-            _mouseDragResize = IsMouseInResizeArea();
+            _mouseDragResize = resize;
 
             ShellLogger.Debug($"Mouse drag hook started");
         }
@@ -240,30 +291,12 @@ namespace UltraWinBar
 
         private bool IsMouseInResizeArea()
         {
-            if (IsLocked) return false;
+            if (IsLocked || Handle == IntPtr.Zero || !NativeMethods.GetWindowRect(Handle, out NativeMethods.Rect bounds)) return false;
 
-            int resizeRegionSize = (int)((_unlockedMargin > 0 ? _unlockedMargin : SystemParameters.MinimumVerticalDragDistance * Settings.Instance.TaskbarScale) * DpiScale);
-            int mouseX = System.Windows.Forms.Cursor.Position.X;
-            int mouseY = System.Windows.Forms.Cursor.Position.Y;
-
-            if (AppBarEdge == AppBarEdge.Bottom && mouseY <= (int)(Top * DpiScale) + resizeRegionSize)
-            {
-                return true;
-            }
-            else if (AppBarEdge == AppBarEdge.Top && mouseY >= (int)((Top + Height) * DpiScale) - resizeRegionSize)
-            {
-                return true;
-            }
-            else if (AppBarEdge == AppBarEdge.Left && mouseX >= (int)((Left + Width) * DpiScale) - resizeRegionSize)
-            {
-                return true;
-            }
-            else if (AppBarEdge == AppBarEdge.Right && mouseX <= (int)(Left * DpiScale) + resizeRegionSize)
-            {
-                return true;
-            }
-
-            return false;
+            // The window's rectangle as the system has it, in pixels, like the pointer: the Left, Top and Width of the window are in
+            // device-independent units, and early after the start they are not yet where the panel is.
+            int strip = (int)Math.Ceiling((_unlockedMargin > 0 ? _unlockedMargin : SystemParameters.MinimumVerticalDragDistance * Settings.Instance.TaskbarScale) * DpiScale);
+            return PanelLayout.InResizeStrip(AppBarEdge, bounds, System.Windows.Forms.Cursor.Position.X, System.Windows.Forms.Cursor.Position.Y, strip);
         }
 
         private void Taskbar_MouseMove(object sender, MouseEventArgs e)

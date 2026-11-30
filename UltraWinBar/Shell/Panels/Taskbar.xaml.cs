@@ -377,6 +377,9 @@ namespace UltraWinBar
 
         private void Taskbar_Deactivated(object sender, EventArgs e)
         {
+            // Another window took over (the calendar opened by a click, say): a drag of the panel is not going on any more.
+            StopMouseDragHook();
+
             if (AppBarMode != AppBarMode.AutoHide)
             {
                 // Prevent focus indicators and tooltips while not the active window

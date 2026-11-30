@@ -78,14 +78,30 @@ namespace UltraWinBar.Controls
                 ShellLogger.Warning($"Toolbar drag hook could not be initialized: {error.Message}");
                 StopDragHook();
                 e.Handled = false;
+                return;
+            }
+
+            // The first hook takes a thread and some milliseconds: the button may have been let go meanwhile, and that release is gone.
+            if (!PrimaryButtonDown)
+            {
+                StopDragHook();
             }
         }
+
+        // A drag is a drag only while the primary button is held; a hook that missed the release ends at the next move.
+        private static bool PrimaryButtonDown => (System.Windows.Forms.Control.MouseButtons & System.Windows.Forms.MouseButtons.Left) != 0;
 
         private void DragHook_LowLevelMouseEvent(object sender, LowLevelMouseHook.LowLevelMouseEventArgs e)
         {
             switch (e.Message)
             {
                 case ManagedShell.Interop.NativeMethods.WM.MOUSEMOVE:
+                    if (!PrimaryButtonDown)
+                    {
+                        StopDragHook();
+                        return;
+                    }
+
                     if (!_isDraggingToTaskbar)
                     {
                         if (System.Math.Abs(e.HookStruct.pt.X - _dragStartScreenPos.X) <= SystemParameters.MinimumHorizontalDragDistance &&

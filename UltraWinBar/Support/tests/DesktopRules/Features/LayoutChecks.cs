@@ -431,6 +431,36 @@ internal static class LayoutChecks
         string drag = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Shell", "Panels", "Taskbar.PanelDrag.cs"));
         if (!drag.Contains("if (!_resizePending)") || !drag.Contains("PanelLayout.SizeCountForDistance(") || drag.Contains("TaskbarWidthCount += 1"))
             throw new Exception("Panel resize must coalesce pointer moves and jump to the size under the pointer.");
+        // The strip along the panel's inner edge is measured on the window's rectangle in pixels, like the pointer: for each edge, only
+        // inside the panel, as thick as asked and never when it has no thickness.
+        var stripRight = new ManagedShell.Interop.NativeMethods.Rect { Left = 1000, Top = 0, Right = 1040, Bottom = 1000 };
+        var stripBottom = new ManagedShell.Interop.NativeMethods.Rect { Left = 0, Top = 1040, Right = 1920, Bottom = 1080 };
+        var stripTop = new ManagedShell.Interop.NativeMethods.Rect { Left = 0, Top = 0, Right = 1920, Bottom = 40 };
+        var stripLeft = new ManagedShell.Interop.NativeMethods.Rect { Left = 0, Top = 0, Right = 40, Bottom = 1000 };
+        const ManagedShell.AppBar.AppBarEdge EdgeRight = ManagedShell.AppBar.AppBarEdge.Right, EdgeBottom = ManagedShell.AppBar.AppBarEdge.Bottom,
+            EdgeTop = ManagedShell.AppBar.AppBarEdge.Top, EdgeLeft = ManagedShell.AppBar.AppBarEdge.Left;
+        if (!PanelLayout.InResizeStrip(EdgeRight, stripRight, 1000, 500, 5) || !PanelLayout.InResizeStrip(EdgeRight, stripRight, 1004, 500, 5) || PanelLayout.InResizeStrip(EdgeRight, stripRight, 1005, 500, 5) ||
+            PanelLayout.InResizeStrip(EdgeRight, stripRight, 999, 500, 5) || PanelLayout.InResizeStrip(EdgeRight, stripRight, 1020, 500, 5) || PanelLayout.InResizeStrip(EdgeRight, stripRight, 1000, 1000, 5) ||
+            !PanelLayout.InResizeStrip(EdgeBottom, stripBottom, 960, 1040, 5) || !PanelLayout.InResizeStrip(EdgeBottom, stripBottom, 960, 1044, 5) || PanelLayout.InResizeStrip(EdgeBottom, stripBottom, 960, 1045, 5) ||
+            PanelLayout.InResizeStrip(EdgeBottom, stripBottom, 960, 1039, 5) || PanelLayout.InResizeStrip(EdgeBottom, stripBottom, 960, 1079, 5) ||
+            !PanelLayout.InResizeStrip(EdgeTop, stripTop, 960, 39, 5) || !PanelLayout.InResizeStrip(EdgeTop, stripTop, 960, 35, 5) || PanelLayout.InResizeStrip(EdgeTop, stripTop, 960, 34, 5) ||
+            PanelLayout.InResizeStrip(EdgeTop, stripTop, 960, 40, 5) ||
+            !PanelLayout.InResizeStrip(EdgeLeft, stripLeft, 39, 500, 5) || !PanelLayout.InResizeStrip(EdgeLeft, stripLeft, 35, 500, 5) || PanelLayout.InResizeStrip(EdgeLeft, stripLeft, 34, 500, 5) ||
+            PanelLayout.InResizeStrip(EdgeLeft, stripLeft, 40, 500, 5) || PanelLayout.InResizeStrip(EdgeRight, stripRight, 1002, 500, 0) || PanelLayout.InResizeStrip(EdgeLeft, stripRight, 1002, 500, 5))
+            throw new Exception("The strip that resizes a panel must lie along its inner edge, inside the panel, as thick as asked.");
+        // A drag of the panel, of its clock or tray, or of a toolbar button is a drag only while the primary button is held: looked at
+        // when it would start, after the hook is in (the first one takes a thread and some milliseconds) and at every move, so a press
+        // handled late, after the release, never leaves a drag (with the resize arrows) following a pointer with no button pressed.
+        string elementDrag = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Shell", "Panels", "Taskbar.ElementDrag.cs"));
+        string toolbarButton = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "UI", "Toolbar", "ToolbarButton.xaml.cs"));
+        int Held(string source) => System.Text.RegularExpressions.Regex.Matches(source, "!PrimaryButtonDown").Count;
+        string panelSource = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Shell", "Panels", "Taskbar.xaml.cs"));
+        if (!drag.Contains("private static bool PrimaryButtonDown") || Held(drag) < 5 || Held(elementDrag) < 3 || Held(toolbarButton) < 2 ||
+            !System.Text.RegularExpressions.Regex.IsMatch(panelSource, @"Taskbar_Deactivated\(object sender, EventArgs e\)\s*\{[^}]*StopMouseDragHook\(\);"))
+            throw new Exception("A drag of the panel, of its elements or of a toolbar button must be checked against the primary button when it starts and at every move, and a deactivated panel has none.");
+        // A click on a control is not a drag of the panel; the strip is measured on the window rectangle, not on the window's Left and Top.
+        if (!drag.Contains("IsOnControl(source)") || !drag.Contains("NativeMethods.GetWindowRect(Handle") || drag.Contains("(int)(Top * DpiScale) + resizeRegionSize"))
+            throw new Exception("Only the background of the panel and the strip along its edge may start a drag of the panel.");
         string panel = System.IO.File.ReadAllText(System.IO.Path.Combine(root, "Shell", "Panels", "Taskbar.xaml.cs"));
         int layout = panel.IndexOf("internal void SetStandaloneLayout", StringComparison.Ordinal);
         int layoutEnd = panel.IndexOf('}', layout);
