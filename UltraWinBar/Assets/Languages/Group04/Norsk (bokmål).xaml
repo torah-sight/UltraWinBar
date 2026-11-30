@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar-hurtigtaster</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar vil overstyre hurtigtastene i Windows-oppgavelinjen. Selv om UltraWinBar er lukket, vil de ikke bli gjenopprettet i Windows før du logger ut og logger inn igjen.</s:String>
     <s:String x:Key="allow_blur_behind">Tillat _uskarphet bak gjennomsiktig oppgavelinje</s:String>
+    <s:String x:Key="panel_glass_transparency">Gjennomsiktighet for oppgavelinjens glass</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Vis tilgjengelige formateringsalternativer</s:String>
     <s:String x:Key="clock_format_warning">Merk: Egendefinert klokkeformat fungerer kanskje ikke som forventet hvis det valgte temaet angir sitt eget format.</s:String>

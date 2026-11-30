@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Tasti di scelta rapida di UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar sostituirà i tasti di scelta rapida predefiniti della barra delle applicazioni di Windows. Anche chiudendo UltraWinBar, le scorciatoie non verranno ripristinate fino a quando non si effettuerà la disconnessione o il riavvio.</s:String>
     <s:String x:Key="allow_blur_behind">Consenti effetto sfocatura _dietro la barra trasparente</s:String>
+    <s:String x:Key="panel_glass_transparency">Trasparenza del vetro della barra</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Visualizza le opzioni di formattazione disponibili</s:String>
     <s:String x:Key="clock_format_warning">Nota: la formattazione personalizzata dell'orologio potrebbe non funzionare come previsto se il tema selezionato specifica un formato proprio.</s:String>

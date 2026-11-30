@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">ปุ่มลัด UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar จะใช้ปุ่มลัดของแถบงาน Windows แทน แม้ปิด UltraWinBar แล้ว ปุ่มลัดจะไม่กลับไปใช้กับ Windows จนกว่าคุณจะออกจากระบบแล้วเข้าสู่ระบบอีกครั้ง</s:String>
     <s:String x:Key="allow_blur_behind">อนุญาตให้_เบลอด้านหลังแถบงานโปร่งใส</s:String>
+    <s:String x:Key="panel_glass_transparency">ความโปร่งใสของกระจกแถบงาน</s:String>
     <s:String x:Key="ok_dialog">ตกลง</s:String>
 
     <s:String x:Key="clock_format_help">ดูตัวเลือกการจัดรูปแบบที่ใช้ได้</s:String>

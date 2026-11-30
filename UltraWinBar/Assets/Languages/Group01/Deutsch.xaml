@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar Tastenkürzel</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar wird die Tastenkürzel der Windows-Taskleiste überschreiben. Selbst wenn UltraWinBar geschlossen wird, werden diese nicht wiederhergestellt, bevor Sie sich nicht von Windows abgemeldet und wieder angemeldet haben.</s:String>
     <s:String x:Key="allow_blur_behind">_Unschärfe hinter der transparenten Taskleiste zulassen</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparenz des Taskleistenglases</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Verfügbare Formatierungsoptionen anzeigen</s:String>
     <s:String x:Key="clock_format_warning">Hinweis: Die benutzerdefinierte Formatierung der Uhr funktioniert möglicherweise nicht wie erwartet, wenn Ihr ausgewähltes Design ein eigenes Format angibt.</s:String>

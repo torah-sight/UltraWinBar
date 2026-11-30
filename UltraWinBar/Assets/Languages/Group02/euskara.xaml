@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar laster-teklak</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar-ek Windowsen ataza-barrako laster-teklak ordeztuko ditu. UltraWinBar itxita egonda ere, ez dira Windows-era itzuliko saioa amaitu eta berriro hasi arte.</s:String>
     <s:String x:Key="allow_blur_behind">Onartu ataza barra gardenaren atzeko _lausotzea</s:String>
+    <s:String x:Key="panel_glass_transparency">Ataza-barraren beiraren gardentasuna</s:String>
     <s:String x:Key="ok_dialog">Onartu</s:String>
 
     <s:String x:Key="clock_format_help">Ikusi formatu-aukerak</s:String>

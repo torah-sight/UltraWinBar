@@ -90,6 +90,7 @@
     <s:String x:Key="hotkey_warning_title">מקשי קיצור של UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar יחליף את מקשי הקיצור של שורת המשימות ב-Windows. גם אם UltraWinBar ייסגר, הם לא יוחזרו ל-Windows עד שתצא מהחשבון ותיכנס אליו שוב.</s:String>
     <s:String x:Key="allow_blur_behind">אפשר _טשטוש מאחורי שורת משימות שקופה</s:String>
+    <s:String x:Key="panel_glass_transparency">שקיפות הזכוכית של שורת המשימות</s:String>
     <s:String x:Key="ok_dialog">אישור</s:String>
 
     <s:String x:Key="clock_format_help">הצג אפשרויות עיצוב זמינות</s:String>

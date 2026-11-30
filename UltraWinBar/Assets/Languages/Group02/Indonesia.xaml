@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Hotkey UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar akan mengambil alih hotkey bilah tugas Windows. Meskipun UltraWinBar ditutup, hotkey tersebut tidak akan dikembalikan ke Windows sampai Anda keluar lalu masuk kembali.</s:String>
     <s:String x:Key="allow_blur_behind">Izinkan _efek buram di belakang bilah tugas transparan</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparansi kaca bilah tugas</s:String>
     <s:String x:Key="ok_dialog">Oke</s:String>
 
     <s:String x:Key="clock_format_help">Lihat opsi pemformatan yang tersedia</s:String>

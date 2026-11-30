@@ -135,6 +135,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar gyorsbillentyűk</s:String>
     <s:String x:Key="hotkey_warning_text">A UltraWinBar felülírja a Windows tálcájának gyorsbillentyűit. Még akkor is, ha a UltraWinBar bezárva van, ezek a beállítások csak akkor állnak vissza a Windows-ba, ha kijelentkezel, majd újra bejelentkezel.</s:String>
     <s:String x:Key="allow_blur_behind">Az átlátszó tálca mögötti elmosódás engedélyezése</s:String>
+    <s:String x:Key="panel_glass_transparency">A tálca üvegének átlátszósága</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Az elérhető formázási lehetőségek megtekintése</s:String>
     <s:String x:Key="clock_format_warning">Megjegyzés: Az egyéni óraformátum nem feltétlenül működik a várakozásoknak megfelelően, ha a kiválasztott téma saját formátumot határoz meg.</s:String>

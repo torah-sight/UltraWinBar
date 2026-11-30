@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Klawisze skrótów UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar zamieni istniejące klawisze skrótów paska zadań systemu Windows. Nawet po zamknięciu UltraWinBar klawisze skrótów systemu Windows nie będą przywrócone aż do wylogowania się i ponownego zalogowania się do systemu Windows.</s:String>
     <s:String x:Key="allow_blur_behind">Pozwolić na rozmycie za przeźroczystym paskiem zadań?</s:String>
+    <s:String x:Key="panel_glass_transparency">Przezroczystość szkła paska zadań</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
     <s:String x:Key="clock_format_help">Wyświetl dostępne opcje formatowania</s:String>

@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar 热键</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar 會覆盖 Windows 任務欄热键。即使 UltraWinBar 關閉，這些热键也不會恢複到 Windows 係統，直到您注销並重新登錄。</s:String>
     <s:String x:Key="allow_blur_behind">允许在透明任務欄後方添加模糊效果(_B)</s:String>
+    <s:String x:Key="panel_glass_transparency">任務欄玻璃透明度</s:String>
     <s:String x:Key="ok_dialog">確定</s:String>
     <s:String x:Key="clock_format_help">查看可用的格式選項</s:String>
     <s:String x:Key="clock_format_warning">注意: 如果您選擇的主題指定了自己的格式，自定义時鐘格式可能不會按預期工作。</s:String>

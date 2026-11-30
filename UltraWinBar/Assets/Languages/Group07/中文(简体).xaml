@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar 热键</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar 会覆盖 Windows 任务栏热键。即使 UltraWinBar 关闭，这些热键也不会恢复到 Windows 系统，直到您注销并重新登录。</s:String>
     <s:String x:Key="allow_blur_behind">允许在透明任务栏后方添加模糊效果(_B)</s:String>
+    <s:String x:Key="panel_glass_transparency">任务栏玻璃透明度</s:String>
     <s:String x:Key="ok_dialog">确定</s:String>
 
     <s:String x:Key="clock_format_help">查看可用的格式选项</s:String>

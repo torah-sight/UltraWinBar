@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Πλήκτρα πρόσβασης UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">Το UltraWinBar θα αντικαταστήσει τα πλήκτρα συντόμευσης της γραμμής εργασιών των Windows. Ακόμα και αν το UltraWinBar είναι κλειστό, τα πλήκτρα συντόμευσης δεν θα επανέλθουν στα Windows μέχρι να αποσυνδεθείτε και να συνδεθείτε ξανά.</s:String>
     <s:String x:Key="allow_blur_behind">Επιτρέψτε θόλωση πίσω από τη διαφανή γραμμή εργασιών</s:String>
+    <s:String x:Key="panel_glass_transparency">Διαφάνεια γυαλιού της γραμμής εργασιών</s:String>
     <s:String x:Key="ok_dialog">Εντάξει</s:String>
     <s:String x:Key="clock_format_help">Προβολή διαθέσιμων επιλογών μορφοποίησης</s:String>
     <s:String x:Key="clock_format_warning">Σημείωση: Η προσαρμοσμένη μορφοποίηση του ρολογιού ενδέχεται να μη λειτουργεί όπως αναμένεται, αν το επιλεγμένο θέμα ορίζει τη δική του μορφή.</s:String>

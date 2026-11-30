@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">کلیدهای میانبر UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar کلیدهای میانبر نوار وظیفه ویندوز را جایگزین می‌کند. حتی پس از بستن UltraWinBar، این کلیدها تا زمان خروج از حساب و ورود دوباره به ویندوز بازگردانده نمی‌شوند.</s:String>
     <s:String x:Key="allow_blur_behind">اجازهٔ _محو‌شدن پشت نوار وظیفه شفاف</s:String>
+    <s:String x:Key="panel_glass_transparency">شفافیت شیشهٔ نوار وظیفه</s:String>
     <s:String x:Key="ok_dialog">تایید</s:String>
 
     <s:String x:Key="clock_format_help">مشاهده گزینه‌های قالب‌بندی موجود</s:String>

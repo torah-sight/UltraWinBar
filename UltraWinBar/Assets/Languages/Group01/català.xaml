@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">Tecles d'accés ràpid de UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">El UltraWinBar substituirà les tecles d'accés ràpid de la barra de tasques del Windows. Encara que tanqueu el UltraWinBar, no tornaran a ser utilitzades pel Windows fins que tanqueu i torneu a iniciar sessió.</s:String>
     <s:String x:Key="allow_blur_behind">Permet _desenfocar darrere de la barra de tasques transparent</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparència del vidre de la barra de tasques</s:String>
     <s:String x:Key="ok_dialog">D'acord</s:String>
     <s:String x:Key="clock_format_help">Consulta les opcions de format disponibles</s:String>
     <s:String x:Key="clock_format_warning">Nota: és possible que el format del rellotge personalitzat no funcioni com s'esperava si el tema seleccionat especifica el seu propi format.</s:String>

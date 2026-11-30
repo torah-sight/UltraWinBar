@@ -105,6 +105,7 @@
     <s:String x:Key="hotkey_warning_title">Клавишни комбинации на UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar ще замени клавишните комбинации на лентата на задачите на Windows. Дори ако затвориш UltraWinBar, те няма да бъдат възстановени в Windows, докато не излезеш от системата и не влезеш отново.</s:String>
     <s:String x:Key="allow_blur_behind">Позволи _замъгляване зад прозрачната лента</s:String>
+    <s:String x:Key="panel_glass_transparency">Прозрачност на стъклото на лентата</s:String>
     <s:String x:Key="ok_dialog">ОК</s:String>
 
     <s:String x:Key="clock_format_help">Виж наличните опции за форматиране</s:String>

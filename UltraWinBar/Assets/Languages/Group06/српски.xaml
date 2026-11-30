@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar пречице</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar ће прегазити Windows пречице за траку задатака. Чак иако је UltraWinBar затворен, пречице неће бити враћене док се не пријавите поново на Windows.</s:String>
     <s:String x:Key="allow_blur_behind">Дозволи _замућење иза провидне траке задатака</s:String>
+    <s:String x:Key="panel_glass_transparency">Провидност стакла траке задатака</s:String>
     <s:String x:Key="ok_dialog">ОК</s:String>
 
     <s:String x:Key="clock_format_help">Погледајте доступне опције форматирања</s:String>

@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">اختصارات UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">سيقوم UltraWinBar باستبدال اختصارات شريط مهام ويندوز. حتى إذا أغلقت UltraWinBar، فلن تعود الاختصارات الأصلية حتى تقوم بتسجيل الخروج والعودة.</s:String>
 	<s:String x:Key="allow_blur_behind">تمكين تمويه الخلفية خلف شريط المهام الشفاف</s:String>
+	<s:String x:Key="panel_glass_transparency">شفافية زجاج شريط المهام</s:String>
     <s:String x:Key="ok_dialog">موافق</s:String>
 
     <s:String x:Key="clock_format_help">عرض خيارات التنسيق المتاحة</s:String>

@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">„UltraWinBar“ spartieji klavišai</s:String>
     <s:String x:Key="hotkey_warning_text">„UltraWinBar“ perims „Windows“ užduočių juostos sparčiuosius klavišus. Jie bus grąžinti „Windows“ tik atsijungus ir vėl prisijungus.</s:String>
     <s:String x:Key="allow_blur_behind">Leisti _sulieti vaizdą už permatomos užduočių juostos</s:String>
+    <s:String x:Key="panel_glass_transparency">Užduočių juostos stiklo skaidrumas</s:String>
     <s:String x:Key="ok_dialog">Gerai</s:String>
     <s:String x:Key="clock_format_help">Peržiūrėti galimus formatavimo parametrus</s:String>
     <s:String x:Key="clock_format_warning">Pastaba: pasirinktinio laikrodžio formato rezultatas gali skirtis, jei pasirinktoje temoje nurodytas savas formatas.</s:String>

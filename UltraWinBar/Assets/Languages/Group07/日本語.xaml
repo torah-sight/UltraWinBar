@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar ショートカットキー</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar は Windows タスクバーのショートカットキーを上書きします。UltraWinBar を閉じても、サインアウトして再サインインするまで Windows に復元されません。</s:String>
     <s:String x:Key="allow_blur_behind">透明なタスクバーの背景のぼかしを許可する(_B)</s:String>
+    <s:String x:Key="panel_glass_transparency">タスクバーのガラスの透明度</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
     <s:String x:Key="clock_format_help">使用できる書式設定オプションを表示</s:String>

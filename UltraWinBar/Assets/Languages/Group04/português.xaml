@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Teclas de atalho da UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">A UltraWinBar substituirá as teclas de atalho da barra de tarefas do Windows. Mesmo que a UltraWinBar seja fechada, elas não serão restauradas no Windows até você sair da sessão e entrar novamente.</s:String>
     <s:String x:Key="allow_blur_behind">Permitir _desfoque atrás da barra de tarefas transparente</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparência do vidro da barra de tarefas</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
     <s:String x:Key="clock_format_help">Ver opções de formatação disponíveis</s:String>

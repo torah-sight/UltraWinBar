@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar sneltoetsen</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar overschrijft de sneltoetsen van de Windows-taakbalk. Zelfs als UltraWinBar is gesloten, worden ze pas weer in Windows hersteld als u zich afmeldt en opnieuw aanmeldt.</s:String>
     <s:String x:Key="allow_blur_behind">Wazigheid achter transparante taakbalk toestaan</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparantie van het glas van de taakbalk</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Beschikbare opmaakopties bekijken</s:String>
     <s:String x:Key="clock_format_warning">Let op: aangepaste klokopmaak werkt mogelijk niet zoals verwacht als het geselecteerde thema een eigen opmaak opgeeft.</s:String>

@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">Klávesové zkratky UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar přepíše klávesové zkratky na hlavním panelu Windows. I když je UltraWinBar zavřený, nebudou obnoveny do Windows, dokud se neodhlásíte a znovu nepřihlásíte.</s:String>
     <s:String x:Key="allow_blur_behind">Povolit _blur za průhledným hlavním panelem</s:String>
+    <s:String x:Key="panel_glass_transparency">Průhlednost skla hlavního panelu</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Zobrazit dostupné možnosti formátování</s:String>
     <s:String x:Key="clock_format_warning">Poznámka: Vlastní formátování hodin nemusí fungovat podle očekávání, pokud vybraný motiv určuje svůj vlastní formát.</s:String>

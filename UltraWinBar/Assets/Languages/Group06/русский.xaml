@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">Горячие клавиши UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar перезапишет сочетания клавиш панели задач Windows. Они не будут восстановлены даже после закрытия UltraWinBar, пока вы не перезайдёте в систему.</s:String>
     <s:String x:Key="allow_blur_behind">Размывать фон за прозрачной панелью задач</s:String>
+    <s:String x:Key="panel_glass_transparency">Прозрачность стекла панелей</s:String>
     <s:String x:Key="ok_dialog">ОК</s:String>
 
     <s:String x:Key="clock_format_help">Посмотреть доступные варианты форматирования</s:String>

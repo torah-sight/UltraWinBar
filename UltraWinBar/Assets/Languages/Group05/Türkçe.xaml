@@ -215,6 +215,7 @@
     <s:String x:Key="hotkey_warning_text">UltraWinBar, Windows Görev Çubuğu kısayol tuşlarını geçersiz kılacaktır. UltraWinBar kapatılsa bile, oturumunuzu kapatıp tekrar açana kadar Windows'a geri yüklenmeyecektir.</s:String>
 
     <s:String x:Key="allow_blur_behind">Şeffaf görev çubuğunun arkasındaki öğelerin bulanıklaştırılmasına izin ver</s:String>
+    <s:String x:Key="panel_glass_transparency">Görev çubuğu camının saydamlığı</s:String>
 
     <s:String x:Key="ok_dialog">Tamam</s:String>
 

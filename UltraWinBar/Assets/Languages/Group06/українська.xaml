@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">Гарячі клавіші UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar замінить гарячі клавіші Windows. Після закриття UltraWinBar вони не повернуться, поки не вийдете з системи й не увійдете знову.</s:String>
     <s:String x:Key="allow_blur_behind">Дозволити розмиття за прозорою панеллю завдань</s:String>
+    <s:String x:Key="panel_glass_transparency">Прозорість скла панелі завдань</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Переглянути доступні параметри форматування</s:String>
     <s:String x:Key="clock_format_warning">Примітка: власний формат годинника може працювати не так, як очікується, якщо вибрана тема задає власний формат.</s:String>

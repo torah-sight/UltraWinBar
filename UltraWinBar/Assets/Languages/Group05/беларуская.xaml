@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Гарачыя клавіші UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar перавызначыць спалучэньні гарачых клавіш панэлі задач Windows. Яны не будуць адноўлены нават пасля зачыненьня UltraWinBar, пакуль вы не выйдзеце з сістэмы і не ўвойдзеце зноў.</s:String>
     <s:String x:Key="allow_blur_behind">Затуманьванне фона за празрыстай панэллю задач</s:String>
+    <s:String x:Key="panel_glass_transparency">Празрыстасць шкла панэлі задач</s:String>
     <s:String x:Key="ok_dialog">Добра</s:String>
     <s:String x:Key="clock_format_help">Паказаць даступныя параметры фарматавання</s:String>
     <s:String x:Key="clock_format_warning">Заўвага: карыстальніцкі фармат гадзінніка можа працаваць інакш, калі выбраная тэма задае ўласны фармат.</s:String>

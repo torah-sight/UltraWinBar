@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar prečaci</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar će nadjačati prečace Windows programske trake. Iako je UltraWinBar ugašen i neće se vratiti na Windowsove dok se ne odjavite i ponovno prijavite.</s:String>
     <s:String x:Key="allow_blur_behind">Omogući _zamućenje iza prozirne programske trake</s:String>
+    <s:String x:Key="panel_glass_transparency">Prozirnost stakla programske trake</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Prikaži dostupne mogućnosti oblikovanja</s:String>
     <s:String x:Key="clock_format_warning">Napomena: prilagođeno oblikovanje sata možda neće raditi prema očekivanjima ako odabrana tema određuje vlastiti oblik.</s:String>

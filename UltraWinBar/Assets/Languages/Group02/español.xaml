@@ -102,6 +102,7 @@
     <s:String x:Key="hotkey_warning_title">Teclas de acceso rápido de UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar sustituirá las teclas de acceso rápido de la barra de tareas de Windows. Aunque cierre UltraWinBar, no se restaurarán en Windows hasta que cierre la sesión y vuelva a iniciarla.</s:String>
     <s:String x:Key="allow_blur_behind">Permitir desenfocar el fondo _transparente de la barra de tareas</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparencia del cristal de la barra de tareas</s:String>
     <s:String x:Key="ok_dialog">Aceptar</s:String>
 
     <s:String x:Key="clock_format_help">Ver las opciones de formato disponibles</s:String>

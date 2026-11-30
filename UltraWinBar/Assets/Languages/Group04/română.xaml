@@ -131,6 +131,7 @@
     <s:String x:Key="hotkey_warning_title">Taste rapide UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar va suprascrie tastele rapide din bara de activități Windows. Chiar dacă UltraWinBar este închis, acestea nu vor fi restaurate în Windows până când nu vă deconectați și vă reconectați.</s:String>
     <s:String x:Key="allow_blur_behind">Permite _estomparea în spatele barei de activități transparente</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparența sticlei barei de activități</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Consultați opțiunile de formatare disponibile</s:String>
     <s:String x:Key="clock_format_warning">Notă: formatarea personalizată a ceasului poate să nu funcționeze conform așteptărilor dacă tema selectată specifică propriul format.</s:String>

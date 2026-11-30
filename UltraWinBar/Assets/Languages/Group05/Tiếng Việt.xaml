@@ -131,6 +131,7 @@
     <s:String x:Key="hotkey_warning_title">Phím tắt UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar sẽ ghi đè các phím tắt của thanh tác vụ Windows. Ngay cả khi UltraWinBar đóng, chúng sẽ không được khôi phục lại cho Windows cho đến khi bạn đăng xuất và đăng nhập lại.</s:String>
     <s:String x:Key="allow_blur_behind">Cho phép làm mờ nền thanh tác vụ trong suốt</s:String>
+    <s:String x:Key="panel_glass_transparency">Độ trong suốt của kính thanh tác vụ</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Xem các tùy chọn định dạng hiện có</s:String>
     <s:String x:Key="clock_format_warning">Lưu ý: Định dạng đồng hồ tùy chỉnh có thể không hoạt động như mong đợi nếu chủ đề đã chọn có định dạng riêng.</s:String>

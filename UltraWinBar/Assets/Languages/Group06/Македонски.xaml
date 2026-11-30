@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Топли копчиња UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar ќе ги препише кратенките на лентата со задачи во Windows. Дури и ако UltraWinBar е затворен, тие нема да бидат вратени во Windows сè додека не се одјавите и повторно најавите.</s:String>
     <s:String x:Key="allow_blur_behind">Дозволете _замаглување зад транспарентната лента со задачи</s:String>
+    <s:String x:Key="panel_glass_transparency">Транспарентност на стаклото на лентата со задачи</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
     <s:String x:Key="clock_format_help">Погледни ги достапните опции за форматирање</s:String>

@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Klávesové skratky UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar prepíše klávesové skratky panela úloh systému Windows. Aj po zatvorení UltraWinBar sa v systéme Windows obnovia až po odhlásení a opätovnom prihlásení.</s:String>
     <s:String x:Key="allow_blur_behind">Povoliť _rozmazanie za priehľadným panelom úloh</s:String>
+    <s:String x:Key="panel_glass_transparency">Priehľadnosť skla panela úloh</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Zobraziť dostupné možnosti formátovania</s:String>
     <s:String x:Key="clock_format_warning">Poznámka: Vlastné formátovanie hodín nemusí fungovať podľa očakávania, ak vybratý motív určuje vlastný formát.</s:String>

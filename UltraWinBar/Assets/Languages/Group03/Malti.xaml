@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar Hotkeys</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar se jissostitwixxi l-hotkeys tal-bar tal-kompiti ta' Windows. Anki jekk UltraWinBar ikun magħluq, dawn ma jerġgħux jiġu restawrati f'Windows sakemm ma toħroġx u terġa' tidħol.</s:String>
     <s:String x:Key="allow_blur_behind">Ħalli _sfumat wara l-bar tal-kompiti trasparenti</s:String>
+    <s:String x:Key="panel_glass_transparency">Trasparenza tal-ħġieġ tal-bar tal-kompiti</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
 <s:String x:Key="clock_format_help">Ara l-għażliet disponibbli għall-ifformattjar</s:String>

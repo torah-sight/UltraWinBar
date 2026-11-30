@@ -131,6 +131,7 @@
     <s:String x:Key="hotkey_warning_title">Raccourcis clavier UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar va remplacer les raccourcis clavier de la barre des tâches Windows. Même si UltraWinBar est fermé, ils ne seront pas restaurés dans Windows jusqu'à ce que vous vous déconnectiez et reconnectiez.</s:String>
     <s:String x:Key="allow_blur_behind">Autoriser le _flou derrière la barre des tâches transparente</s:String>
+    <s:String x:Key="panel_glass_transparency">Transparence du verre de la barre des tâches</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Afficher les options de format disponibles</s:String>
     <s:String x:Key="clock_format_warning">Remarque : le format personnalisé de l’horloge peut ne pas fonctionner comme prévu si le thème sélectionné définit son propre format.</s:String>

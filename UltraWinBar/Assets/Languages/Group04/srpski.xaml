@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar prečice</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar će pregaziti Windows prečice za traku zadataka. Čak iako je UltraWinBar zatvoren, prečice neće biti vraćene dok se ne prijavite ponovo na Windows.</s:String>
     <s:String x:Key="allow_blur_behind">Dozvoli _zamućenje iza providne trake zadataka</s:String>
+    <s:String x:Key="panel_glass_transparency">Providnost stakla trake zadataka</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Prikaži dostupne opcije oblikovanja</s:String>
     <s:String x:Key="clock_format_warning">Napomena: Prilagođeni format sata možda neće raditi ako izabrana tema određuje sopstveni format.</s:String>

@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">Kekunci Pintas UltraWinBar</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar akan mengambil alih kekunci pintas bar tugas Windows. Kekunci itu hanya akan dikembalikan kepada Windows selepas anda log keluar dan log masuk semula, walaupun UltraWinBar ditutup.</s:String>
     <s:String x:Key="allow_blur_behind">Benarkan _kabur di belakang bar tugas lutsinar</s:String>
+    <s:String x:Key="panel_glass_transparency">Ketelusan kaca bar tugas</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Lihat pilihan format yang tersedia</s:String>
     <s:String x:Key="clock_format_warning">Nota: Format jam tersuai mungkin tidak berfungsi seperti dijangka jika tema pilihan menetapkan formatnya sendiri.</s:String>

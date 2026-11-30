@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar-snabbtangenter</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar åsidosätter Windows aktivitetsfältets snabbtangenter. Även om UltraWinBar stängs återställs de inte till Windows förrän du loggar ut och loggar in igen.</s:String>
     <s:String x:Key="allow_blur_behind">Tillåt _oskärpa bakom transparent aktivitetsfält</s:String>
+    <s:String x:Key="panel_glass_transparency">Genomskinlighet för aktivitetsfältets glas</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="clock_format_help">Visa tillgängliga formateringsalternativ</s:String>
     <s:String x:Key="clock_format_warning">Obs! Anpassat klockformat kanske inte fungerar som förväntat om det valda temat anger ett eget format.</s:String>

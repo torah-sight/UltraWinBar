@@ -133,6 +133,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar-Tastaturkierzelen</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar iwwerhëlt d'Tastaturkierzelen vun der Windows-Taskbar. Och wann UltraWinBar zou ass, ginn dës eréischt nom Ofmellen an neiem Umellen nees u Windows zeréckginn.</s:String>
     <s:String x:Key="allow_blur_behind">_Onschäerft hannert der transparenter Taskbar erlaben</s:String>
+    <s:String x:Key="panel_glass_transparency">Duerchsiichtegkeet vum Glas vun der Taskbar</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
     <s:String x:Key="clock_format_help">Verfügbar Formatéierungsoptioune weisen</s:String>

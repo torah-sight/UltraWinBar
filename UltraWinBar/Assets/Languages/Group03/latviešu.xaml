@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar īsinājumtaustiņi</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar pārņems Windows uzdevumjoslas īsinājumtaustiņus. Pat aizverot UltraWinBar, tie netiks atjaunoti sistēmā Windows, kamēr neizrakstīsieties un nepierakstīsieties vēlreiz.</s:String>
     <s:String x:Key="allow_blur_behind">Atļaut _izpludinājumu aiz caurspīdīgas uzdevumjoslas</s:String>
+    <s:String x:Key="panel_glass_transparency">Uzdevumjoslas stikla caurspīdīgums</s:String>
     <s:String x:Key="ok_dialog">labi</s:String>
     <s:String x:Key="clock_format_help">Skatīt pieejamās formatēšanas opcijas</s:String>
     <s:String x:Key="clock_format_warning">Piezīme. Pielāgotais pulksteņa formāts var nedarboties, kā paredzēts, ja izvēlētais motīvs nosaka savu formātu.</s:String>

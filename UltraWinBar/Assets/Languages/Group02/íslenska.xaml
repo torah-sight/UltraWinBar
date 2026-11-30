@@ -132,6 +132,7 @@
     <s:String x:Key="hotkey_warning_title">UltraWinBar heitlyklaaðgerð</s:String>
     <s:String x:Key="hotkey_warning_text">UltraWinBar mun yfirskrifa hnappasláttartakkana í verkefnislistanum í Windows. Jafnvel þótt UltraWinBar sé lokað verða takkarnir ekki endurheimtir í Windows fyrr en þú skráir þig út og skráir þig aftur inn.</s:String>
     <s:String x:Key="allow_blur_behind">Leyfa _óskýrleika á bak við gegnsæja verkstiku</s:String>
+    <s:String x:Key="panel_glass_transparency">Gegnsæi glers verkstikunnar</s:String>
     <s:String x:Key="ok_dialog">Í lagi</s:String>
     <s:String x:Key="clock_format_help">Skoða tiltæka sniðmöguleika</s:String>
     <s:String x:Key="clock_format_warning">Athugið: Sérsniðið klukkusnið virkar hugsanlega ekki sem skyldi ef valið þema tilgreinir eigið snið.</s:String>
