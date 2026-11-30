@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:system="clr-namespace:System;assembly=mscorlib">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:ui="clr-namespace:UltraWinBar.Utilities">
 
     <system:Double x:Key="TaskbarHeight">28</system:Double>
     <system:Double x:Key="TaskbarRowHeight">25</system:Double>
@@ -357,7 +357,11 @@
         <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
 
+    <!-- The shadow of the panel's text, opposite to its color (a theme sets it; none here). Only a ShadowText draws it. -->
+    <SolidColorBrush x:Key="PanelTextShadow" Color="Transparent" />
+
     <Style TargetType="TextBlock" x:Key="TaskLabel" BasedOn="{StaticResource GlobalFonts}">
+        <Setter Property="ui:ShadowText.Shadow" Value="{DynamicResource PanelTextShadow}" />
         <Setter Property="FontWeight" Value="{DynamicResource PanelFontWeight}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -409,6 +413,7 @@
     </Style>
 
     <Style TargetType="TextBlock" x:Key="Clock" BasedOn="{StaticResource GlobalFonts}">
+        <Setter Property="ui:ShadowText.Shadow" Value="{DynamicResource PanelTextShadow}" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="{DynamicResource PanelFontWeight}" />
         <!-- Text rendered as the task labels are (inherited from the panel); digits of one width, so the ticking
@@ -427,8 +432,10 @@
         </Style.Triggers></Style>
 
     <ControlTemplate TargetType="{x:Type UserControl}" x:Key="ClockTemplateKey">
-        <TextBlock Style="{DynamicResource Clock}" Text="{Binding Path=Now, StringFormat=t, Mode=OneWay}" Name="ClockText">
-        </TextBlock>
+        <ui:ShadowText>
+            <TextBlock Style="{DynamicResource Clock}" Text="{Binding Path=Now, StringFormat=t, Mode=OneWay}" Name="ClockText">
+            </TextBlock>
+        </ui:ShadowText>
     </ControlTemplate>
 
     <Style TargetType="WrapPanel" x:Key="LanguageBar">

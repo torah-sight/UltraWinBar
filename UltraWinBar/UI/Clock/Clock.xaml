@@ -2,6 +2,7 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:UltraWinBar.Controls"
+             xmlns:utilities="clr-namespace:UltraWinBar.Utilities"
              MouseLeftButtonDown="Clock_OnMouseLeftButtonDown"
              MouseLeftButtonUp="Clock_OnMouseLeftButtonUp"
              MouseDoubleClick="Clock_OnMouseDoubleClick"
@@ -17,13 +18,13 @@
         <ControlTemplate x:Key="TwoZoneClockTemplate" TargetType="UserControl">
             <StackPanel Orientation="Vertical">
                 <ContentControl Style="{DynamicResource ClockZoneFrame}">
-                    <TextBlock Style="{DynamicResource Clock}" Text="{Binding TimeText}" />
+                    <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Text="{Binding TimeText}" /></utilities:ShadowText>
                 </ContentControl>
                 <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
-                    <TextBlock Style="{DynamicResource Clock}" Text="{Binding SecondTimeText}" />
+                    <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Text="{Binding SecondTimeText}" /></utilities:ShadowText>
                 </ContentControl>
                 <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
-                    <TextBlock Style="{DynamicResource Clock}" Text="{Binding ThirdTimeText}" />
+                    <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Text="{Binding ThirdTimeText}" /></utilities:ShadowText>
                 </ContentControl>
             </StackPanel>
         </ControlTemplate>
@@ -37,17 +38,17 @@
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0">
                         <ContentControl Style="{DynamicResource ClockZoneFrame}">
-                            <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
-                                   Text="{Binding TimeText}" />
+                            <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0"
+                                   Text="{Binding TimeText}" /></utilities:ShadowText>
                         </ContentControl>
                         <!-- The times in the second and the third time zone, when chosen. -->
                         <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
-                            <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
-                                   Text="{Binding SecondTimeText}" />
+                            <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0"
+                                   Text="{Binding SecondTimeText}" /></utilities:ShadowText>
                         </ContentControl>
                         <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
-                            <TextBlock Style="{DynamicResource Clock}" Margin="4,0"
-                                   Text="{Binding ThirdTimeText}" />
+                            <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0"
+                                   Text="{Binding ThirdTimeText}" /></utilities:ShadowText>
                         </ContentControl>
                     </StackPanel>
                     <!-- The weekday, after a candle when the Hebrew day has a yahrzeit, during the Omer the tree of the sefirot with its day, during Hanukkah a hanukkiah with the candles of the evening. -->
@@ -55,37 +56,37 @@
                         <Viewbox Height="15" Margin="0,0,3,0" VerticalAlignment="Center" Visibility="{Binding YahrzeitVisibility}">
                             <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource YahrzeitCandleIcon}" />
                         </Viewbox>
-                        <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding WeekdayText}" />
+                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding WeekdayText}" /></utilities:ShadowText>
                         <StackPanel Orientation="Horizontal" Margin="4,0,0,0" Visibility="{Binding OmerVisibility}">
                             <Viewbox Height="18" Margin="0,0,2,0" VerticalAlignment="Center">
                                 <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource OmerIcon}" />
                             </Viewbox>
-                            <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding OmerText}" />
+                            <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding OmerText}" /></utilities:ShadowText>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="4,0,0,0" Visibility="{Binding ChanukahVisibility}">
                             <Viewbox Height="16" Margin="0,0,2,0" VerticalAlignment="Center">
                                 <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource ChanukiahIcon}" />
                             </Viewbox>
-                            <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding ChanukahText}" />
+                            <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding ChanukahText}" /></utilities:ShadowText>
                         </StackPanel>
                     </StackPanel>
                     <!-- The pointer over the Hebrew date lights up a frame of running lights around it. -->
                     <Grid x:Name="HebrewDateHost" Grid.Row="2" Background="Transparent" Cursor="Hand">
-                        <TextBlock x:Name="HebrewDate" Style="{DynamicResource Clock}" Margin="4,0"
-                                   FlowDirection="LeftToRight" Text="{Binding HebrewDateText}" />
+                        <utilities:ShadowText><TextBlock x:Name="HebrewDate" Style="{DynamicResource Clock}" Margin="4,0"
+                                   FlowDirection="LeftToRight" Text="{Binding HebrewDateText}" /></utilities:ShadowText>
                         <local:MarqueeFrame x:Name="HebrewDateLights" IsHitTestVisible="False"
                                             Foreground="{Binding Foreground, ElementName=HebrewDate}" />
                     </Grid>
-                    <TextBlock x:Name="OrdinaryDate" Grid.Row="3" Style="{DynamicResource Clock}" Margin="4,0"
-                               Text="{Binding OrdinaryDateText}" />
+                    <utilities:ShadowText x:Name="OrdinaryDateHost" Grid.Row="3"><TextBlock x:Name="OrdinaryDate" Style="{DynamicResource Clock}" Margin="4,0"
+                               Text="{Binding OrdinaryDateText}" /></utilities:ShadowText>
                 </Grid>
             </Viewbox>
             <ControlTemplate.Triggers>
                 <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Horizontal">
                     <Setter TargetName="HebrewDateHost" Property="Grid.Column" Value="1"/>
                     <Setter TargetName="HebrewDateHost" Property="Grid.Row" Value="0"/>
-                    <Setter TargetName="OrdinaryDate" Property="Grid.Column" Value="1"/>
-                    <Setter TargetName="OrdinaryDate" Property="Grid.Row" Value="1"/>
+                    <Setter TargetName="OrdinaryDateHost" Property="Grid.Column" Value="1"/>
+                    <Setter TargetName="OrdinaryDateHost" Property="Grid.Row" Value="1"/>
                 </DataTrigger>
                 <Trigger SourceName="HebrewDateHost" Property="IsMouseOver" Value="True">
                     <Setter TargetName="HebrewDateLights" Property="IsRunning" Value="True"/>
@@ -97,13 +98,13 @@
             <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
                 <StackPanel>
                     <ContentControl Style="{DynamicResource ClockZoneFrame}">
-                        <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding TimeText}" />
+                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding TimeText}" /></utilities:ShadowText>
                     </ContentControl>
                     <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding SecondTimeVisibility}">
-                        <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding SecondTimeText}" />
+                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding SecondTimeText}" /></utilities:ShadowText>
                     </ContentControl>
                     <ContentControl Style="{DynamicResource ClockZoneFrame}" Visibility="{Binding ThirdTimeVisibility}">
-                        <TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding ThirdTimeText}" />
+                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding ThirdTimeText}" /></utilities:ShadowText>
                     </ContentControl>
                     <!-- The whole Hebrew block (weekday and date, with its frame) opens the calendar: the hand and the
                          running lights cover all of it. -->
@@ -115,29 +116,29 @@
                                     <Viewbox Height="15" Margin="0,0,3,0" VerticalAlignment="Center" Visibility="{Binding YahrzeitVisibility}">
                                         <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource YahrzeitCandleIcon}" />
                                     </Viewbox>
-                                    <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding WeekdayText}" />
+                                    <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding WeekdayText}" /></utilities:ShadowText>
                                     <StackPanel Orientation="Horizontal" Margin="4,0,0,0" Visibility="{Binding OmerVisibility}">
                                         <Viewbox Height="18" Margin="0,0,2,0" VerticalAlignment="Center">
                                             <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource OmerIcon}" />
                                         </Viewbox>
-                                        <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding OmerText}" />
+                                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding OmerText}" /></utilities:ShadowText>
                                     </StackPanel>
                                     <StackPanel Orientation="Horizontal" Margin="4,0,0,0" Visibility="{Binding ChanukahVisibility}">
                                         <Viewbox Height="16" Margin="0,0,2,0" VerticalAlignment="Center">
                                             <ContentControl Focusable="False" IsHitTestVisible="False" Content="{DynamicResource ChanukiahIcon}" />
                                         </Viewbox>
-                                        <TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding ChanukahText}" />
+                                        <utilities:ShadowText><TextBlock Style="{DynamicResource Clock}" Margin="0" Text="{Binding ChanukahText}" /></utilities:ShadowText>
                                     </StackPanel>
                                 </StackPanel>
-                                <TextBlock x:Name="HebrewDate" Style="{DynamicResource Clock}" Margin="4,0"
-                                           FlowDirection="LeftToRight" Text="{Binding HebrewDateText}" />
+                                <utilities:ShadowText><TextBlock x:Name="HebrewDate" Style="{DynamicResource Clock}" Margin="4,0"
+                                           FlowDirection="LeftToRight" Text="{Binding HebrewDateText}" /></utilities:ShadowText>
                             </StackPanel>
                         </ContentControl>
                         <local:MarqueeFrame x:Name="HebrewDateLights" IsHitTestVisible="False"
                                             Foreground="{Binding Foreground, ElementName=HebrewDate}" />
                     </Grid>
                     <ContentControl Style="{DynamicResource ClockZoneFrame}">
-                        <TextBlock x:Name="OrdinaryDate" Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding OrdinaryDateText}" />
+                        <utilities:ShadowText><TextBlock x:Name="OrdinaryDate" Style="{DynamicResource Clock}" Margin="4,0" Text="{Binding OrdinaryDateText}" /></utilities:ShadowText>
                     </ContentControl>
                 </StackPanel>
             </Viewbox>

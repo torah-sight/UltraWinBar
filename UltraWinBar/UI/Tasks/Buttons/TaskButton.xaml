@@ -68,16 +68,18 @@
                    Grid.Column="0"
                    Style="{DynamicResource TaskOverlayIcon}"
                    Visibility="{Binding Source={x:Static utilities:Settings.Instance}, Path=ShowTaskBadges, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource boolToVisibilityConverter}}" />
-            <TextBlock x:Name="TaskText" Grid.Column="1"
-                       Style="{DynamicResource TaskLabel}">
-                <TextBlock.Text>
-                    <MultiBinding Converter="{StaticResource taskLabelConverter}">
-                        <Binding Path="Title" />
-                        <Binding Path="ProgressValue" />
-                        <Binding Path="ProgressState" />
-                    </MultiBinding>
-                </TextBlock.Text>
-            </TextBlock>
+            <utilities:ShadowText Grid.Column="1">
+                <TextBlock x:Name="TaskText"
+                           Style="{DynamicResource TaskLabel}">
+                    <TextBlock.Text>
+                        <MultiBinding Converter="{StaticResource taskLabelConverter}">
+                            <Binding Path="Title" />
+                            <Binding Path="ProgressValue" />
+                            <Binding Path="ProgressState" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
+            </utilities:ShadowText>
         </Grid>
         <Button.ContextMenu>
             <ContextMenu Opened="ContextMenu_OpenedOrClosed"

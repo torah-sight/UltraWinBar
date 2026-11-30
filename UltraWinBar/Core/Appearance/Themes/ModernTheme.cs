@@ -20,11 +20,12 @@ namespace UltraWinBar.Utilities
         internal const string LightThemeName = "Modern Glass Light";
 
         // The accents: Tailwind CSS colors (MIT), the 400 shade and the 500 shade of each, in the order of the spectrum;
-        // then three silvers of different brightness (the zinc of Tailwind).
+        // then the metals: a copper, a gold and three silvers of different brightness (the zinc of Tailwind).
         internal static readonly string[] Accents =
         {
-            "cyan", "sky", "blue", "violet", "purple", "fuchsia", "rose", "red", "orange", "amber", "yellow", "lime", "emerald",
-            "silver-dark", "silver", "silver-bright",
+            "cyan", "sky", "blue", "indigo", "violet", "purple", "fuchsia", "pink", "rose", "red", "orange", "amber", "yellow", "lime",
+            "green", "emerald", "teal",
+            "copper", "gold", "silver-dark", "silver", "silver-bright",
         };
 
         // The slate under the accent: Tailwind slate-900, 950 and 800, and and the grays that the system controls without a template of their own use.
@@ -55,7 +56,7 @@ namespace UltraWinBar.Utilities
 
         // Dense enough that buttons stay readable over a white page behind the window.
         internal const byte WindowGlassAlpha = 0xE0;
-        // The glass of the panels takes its density from the setting (35 percent transparent by default).
+        // The glass of the panels takes its density from the setting (85 percent transparent by default).
         internal static byte PanelGlassAlpha => (byte)Math.Round(255 * (100 - Settings.Instance.PanelGlassTransparency) / 100.0);
 
         private static bool applied;
@@ -75,20 +76,35 @@ namespace UltraWinBar.Utilities
             return IsLight ? (strong, Darker(strong, 0.18)) : (light, strong);
         }
 
+        // The swatch of an accent in the list of the settings: the color the theme paints with it.
+        internal static Brush SwatchOf(string name)
+        {
+            var brush = new SolidColorBrush(AccentOf(name).Light);
+            brush.Freeze();
+            return brush;
+        }
+
         internal static (Color Light, Color Strong) ColorsOf(string name) => name switch
         {
             "sky" => (Color.FromRgb(0x38, 0xBD, 0xF8), Color.FromRgb(0x0E, 0xA5, 0xE9)),
             "blue" => (Color.FromRgb(0x60, 0xA5, 0xFA), Color.FromRgb(0x3B, 0x82, 0xF6)),
+            "indigo" => (Color.FromRgb(0x81, 0x8C, 0xF8), Color.FromRgb(0x63, 0x66, 0xF1)),
             "violet" => (Color.FromRgb(0xA7, 0x8B, 0xFA), Color.FromRgb(0x8B, 0x5C, 0xF6)),
             "purple" => (Color.FromRgb(0xC0, 0x84, 0xFC), Color.FromRgb(0xA8, 0x55, 0xF7)),
             "fuchsia" => (Color.FromRgb(0xE8, 0x79, 0xF9), Color.FromRgb(0xD9, 0x46, 0xEF)),
+            "pink" => (Color.FromRgb(0xF4, 0x72, 0xB6), Color.FromRgb(0xEC, 0x48, 0x99)),
             "rose" => (Color.FromRgb(0xFB, 0x71, 0x85), Color.FromRgb(0xF4, 0x3F, 0x5E)),
             "red" => (Color.FromRgb(0xF8, 0x71, 0x71), Color.FromRgb(0xEF, 0x44, 0x44)),
             "orange" => (Color.FromRgb(0xFB, 0x92, 0x3C), Color.FromRgb(0xF9, 0x73, 0x16)),
             "amber" => (Color.FromRgb(0xFB, 0xBF, 0x24), Color.FromRgb(0xF5, 0x9E, 0x0B)),
             "yellow" => (Color.FromRgb(0xFA, 0xCC, 0x15), Color.FromRgb(0xEA, 0xB3, 0x08)),
             "lime" => (Color.FromRgb(0xA3, 0xE6, 0x35), Color.FromRgb(0x84, 0xCC, 0x16)),
+            "green" => (Color.FromRgb(0x4A, 0xDE, 0x80), Color.FromRgb(0x22, 0xC5, 0x5E)),
             "emerald" => (Color.FromRgb(0x34, 0xD3, 0x99), Color.FromRgb(0x10, 0xB9, 0x81)),
+            "teal" => (Color.FromRgb(0x2D, 0xD4, 0xBF), Color.FromRgb(0x14, 0xB8, 0xA6)),
+            // The metals are not Tailwind's: copper (#B87333 is the classic one) and a gold that is duller than amber.
+            "copper" => (Color.FromRgb(0xD9, 0x93, 0x5F), Color.FromRgb(0xB8, 0x73, 0x33)),
+            "gold" => (Color.FromRgb(0xE3, 0xBE, 0x4B), Color.FromRgb(0xC9, 0xA0, 0x2A)),
             "silver-dark" => (Color.FromRgb(0xA1, 0xA1, 0xAA), Color.FromRgb(0x71, 0x71, 0x7A)),
             "silver" => (Color.FromRgb(0xD4, 0xD4, 0xD8), Color.FromRgb(0xA1, 0xA1, 0xAA)),
             "silver-bright" => (Color.FromRgb(0xF4, 0xF4, 0xF5), Color.FromRgb(0xE4, 0xE4, 0xE7)),

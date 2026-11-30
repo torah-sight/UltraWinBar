@@ -82,6 +82,8 @@
     <SolidColorBrush x:Key="ButtonForeground" Color="#E2E8F0" />
     <SolidColorBrush x:Key="ButtonFlashingForeground" Color="#F8FAFC" />
     <SolidColorBrush x:Key="ClockForeground" Color="#E2E8F0" />
+    <!-- The shadow of the panel's light text: slate-950, so that it does not dissolve into a light desktop behind the glass. -->
+    <SolidColorBrush x:Key="PanelTextShadow" Color="#B3020617" />
     <SolidColorBrush x:Key="InputLanguageForeground" Color="#020617" />
     <SolidColorBrush x:Key="InputLanguageBackground" Color="#22D3EE" />
     <SolidColorBrush x:Key="InputLanguageSelectorForeground" Color="#020617" />

@@ -163,10 +163,12 @@
                                                             Source="../../Assets/Resources/Brand/ultrawinbar.ico"
                                                             Grid.Column="0"
                                                             Style="{DynamicResource TaskIcon}" />
-                                                        <TextBlock
-                                                            Text="UltraWinBar"
-                                                            Grid.Column="1"
-                                                            Style="{DynamicResource TaskLabel}" />
+                                                        <Settings:ShadowText
+                                                            Grid.Column="1">
+                                                            <TextBlock
+                                                                Text="UltraWinBar"
+                                                                Style="{DynamicResource TaskLabel}" />
+                                                        </Settings:ShadowText>
                                                     </Grid>
                                                 </Button>
                                             </ScrollViewer>
@@ -195,7 +197,18 @@
                                 <Grid x:Name="AccentRow">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
                                     <Label VerticalAlignment="Center" Target="{Binding ElementName=cboAccentSelect}"><AccessText Text="{DynamicResource accent_text}" ToolTip="{DynamicResource accent_tip}" /></Label>
-                                    <ComboBox Grid.Column="1" x:Name="cboAccentSelect" ItemsSource="{DynamicResource accent_values}" SelectionChanged="CboAccentSelect_OnSelectionChanged" />
+                                    <!-- The items are made in code: the names of the language, each with the swatch of its accent. -->
+                                    <ComboBox Grid.Column="1" x:Name="cboAccentSelect" SelectionChanged="CboAccentSelect_OnSelectionChanged">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="14" Height="14" CornerRadius="3" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                            Background="{Binding Swatch}" BorderBrush="#66808080" BorderThickness="1" />
+                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
                                 </Grid>
                                 <!-- Only the panels' glass: the windows keep theirs. Of no use without the blur, so it waits for the tick. -->
                                 <Grid

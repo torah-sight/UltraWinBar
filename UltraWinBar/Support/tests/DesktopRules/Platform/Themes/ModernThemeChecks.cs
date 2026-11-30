@@ -14,13 +14,16 @@ using UltraWinBar.Utilities;
 internal static class ModernThemeChecks
 {
     // Tailwind CSS colors (MIT), typed in again here: the 400 and the 500 shade of each accent, in the order of the spectrum,
-    // then the zinc steps (400/500, 300/400, 100/200) of the three silvers.
+    // then a copper and a gold (not Tailwind's: the classic copper #B87333 and a gold duller than amber) and the zinc steps
+    // (400/500, 300/400, 100/200) of the three silvers.
     private static readonly (string Name, string Light, string Strong)[] Tailwind =
     {
-        ("cyan", "22D3EE", "06B6D4"), ("sky", "38BDF8", "0EA5E9"), ("blue", "60A5FA", "3B82F6"), ("violet", "A78BFA", "8B5CF6"),
-        ("purple", "C084FC", "A855F7"), ("fuchsia", "E879F9", "D946EF"), ("rose", "FB7185", "F43F5E"), ("red", "F87171", "EF4444"),
-        ("orange", "FB923C", "F97316"), ("amber", "FBBF24", "F59E0B"), ("yellow", "FACC15", "EAB308"), ("lime", "A3E635", "84CC16"),
-        ("emerald", "34D399", "10B981"),
+        ("cyan", "22D3EE", "06B6D4"), ("sky", "38BDF8", "0EA5E9"), ("blue", "60A5FA", "3B82F6"), ("indigo", "818CF8", "6366F1"),
+        ("violet", "A78BFA", "8B5CF6"), ("purple", "C084FC", "A855F7"), ("fuchsia", "E879F9", "D946EF"), ("pink", "F472B6", "EC4899"),
+        ("rose", "FB7185", "F43F5E"), ("red", "F87171", "EF4444"), ("orange", "FB923C", "F97316"), ("amber", "FBBF24", "F59E0B"),
+        ("yellow", "FACC15", "EAB308"), ("lime", "A3E635", "84CC16"), ("green", "4ADE80", "22C55E"), ("emerald", "34D399", "10B981"),
+        ("teal", "2DD4BF", "14B8A6"),
+        ("copper", "D9935F", "B87333"), ("gold", "E3BE4B", "C9A02A"),
         ("silver-dark", "A1A1AA", "71717A"), ("silver", "D4D4D8", "A1A1AA"), ("silver-bright", "F4F4F5", "E4E4E7"),
     };
 
@@ -116,6 +119,26 @@ internal static class ModernThemeChecks
             throw new Exception("Only the vertical clock's blocks are framed in the accent.");
         if (UltraWinBar.Utilities.ModernTheme.WindowGlassAlpha < 0xE0)
             throw new Exception("The glass of a window is too thin to read buttons on over a white page.");
+        // The panel's text (task labels, the clock) has a shadow opposite to its color, so that it does not dissolve into the glass
+        // over a desktop of its own color: each theme gives the brush, the two styles take it, and every text that carries one of the
+        // styles sits in a ShadowText, which draws the shadow (a plain TextBlock draws none). No bitmap effect: a layered window renders
+        // those on the processor.
+        foreach (var (themeText, themeName) in new[] { (glass, "Modern Glass"), (lightTheme, "Modern Glass Light") })
+        {
+            Color BrushOf(string key) => (Color)ColorConverter.ConvertFromString(
+                System.Text.RegularExpressions.Regex.Match(themeText, "<SolidColorBrush x:Key=\"" + key + "\" Color=\"(#[0-9A-Fa-f]+)\"").Groups[1].Value);
+            var shadowColor = BrushOf("PanelTextShadow");
+            if (shadowColor.A < 0x80 || Contrast(Color.FromRgb(shadowColor.R, shadowColor.G, shadowColor.B), BrushOf("ClockForeground")) < 12)
+                throw new Exception(themeName + " has no solid shadow opposite to the color of the panel's text.");
+        }
+        string taskXaml = File.ReadAllText(Path.Combine(ui, "Tasks", "Buttons", "TaskButton.xaml"));
+        int clockTexts = System.Text.RegularExpressions.Regex.Matches(clockXaml, "Style=\"\\{DynamicResource Clock\\}\"").Count;
+        int wrappedClockTexts = System.Text.RegularExpressions.Regex.Matches(clockXaml, "<utilities:ShadowText\\b[^>]*>\\s*<TextBlock[^>]*Style=\"\\{DynamicResource Clock\\}\"").Count;
+        if (!baseTheme.Contains("<SolidColorBrush x:Key=\"PanelTextShadow\" Color=\"Transparent\" />") ||
+            baseTheme.Split("ui:ShadowText.Shadow\" Value=\"{DynamicResource PanelTextShadow}\"").Length != 3 ||
+            !System.Text.RegularExpressions.Regex.IsMatch(baseTheme, "<ui:ShadowText>\\s*<TextBlock Style=\"\\{DynamicResource Clock\\}\"") ||
+            !System.Text.RegularExpressions.Regex.IsMatch(taskXaml, "<utilities:ShadowText[^>]*>\\s*<TextBlock x:Name=\"TaskText\"") || clockTexts < 10 || wrappedClockTexts != clockTexts)
+            throw new Exception("The task labels and the clock texts of the panel are not all in a ShadowText that draws the shadow of the theme.");
         string[] files =
         {
             Path.Combine(project, "Assets", "Themes", "Other", "Modern Glass.xaml"),
@@ -147,12 +170,12 @@ internal static class ModernThemeChecks
         Console.WriteLine("PASS: Modern Glass is plain brushes: no effects, animations, gradients or animated popups; the only layered window is the panel's.");
 
         if (!ModernTheme.Accents.SequenceEqual(Tailwind.Select(color => color.Name)))
-            throw new Exception("The accents are not the Tailwind colors and the three silvers, in order.");
+            throw new Exception("The accents are not the Tailwind colors, the copper, the gold and the three silvers, in order.");
         foreach (var (name, light, strong) in Tailwind)
         {
             var (actualLight, actualStrong) = ModernTheme.ColorsOf(name);
             if (Hex(actualLight) != light || Hex(actualStrong) != strong)
-                throw new Exception($"Accent {name} is {Hex(actualLight)}/{Hex(actualStrong)}, Tailwind has {light}/{strong}.");
+                throw new Exception($"Accent {name} is {Hex(actualLight)}/{Hex(actualStrong)}, the table has {light}/{strong}.");
             // Dark text (slate-950) is set on the accent: readable on the 400 shade, and on the 500 shade as a large UI mark.
             if (Contrast(actualLight, Color.FromRgb(0x02, 0x06, 0x17)) < 4.5 || Contrast(actualStrong, Color.FromRgb(0x02, 0x06, 0x17)) < 4.0)
                 throw new Exception($"Dark text on the {name} accent is too faint.");
@@ -161,7 +184,7 @@ internal static class ModernThemeChecks
         for (int i = 1; i < Silvers.Length; i++)
             if (Contrast(ModernTheme.ColorsOf(Silvers[i]).Light, Colors.Black) < Contrast(ModernTheme.ColorsOf(Silvers[i - 1]).Light, Colors.Black) + 3)
                 throw new Exception($"{Silvers[i]} is not clearly brighter than {Silvers[i - 1]}.");
-        if (ModernTheme.IsAccent("pink") || ModernTheme.IsAccent("") || ModernTheme.IsAccent(null)) throw new Exception("An unknown accent is accepted.");
+        if (ModernTheme.IsAccent("chartreuse") || ModernTheme.IsAccent("") || ModernTheme.IsAccent(null)) throw new Exception("An unknown accent is accepted.");
         CheckAccentNames(project);
         string theme = File.ReadAllText(files[0]);
         if (!theme.Contains("x:Key=\"ModernAccent\" Color=\"#22D3EE\"")) throw new Exception("The theme's default accent is not cyan-400.");
@@ -197,7 +220,7 @@ internal static class ModernThemeChecks
         if (settings.AccentColor != "rose") throw new Exception("An unknown accent in the settings file is not turned into rose.");
         settings.AccentColor = "cyan";
         if (settings.AccentColor != "cyan") throw new Exception("A known accent was not kept.");
-        Console.WriteLine($"PASS: the {ModernTheme.Accents.Length} accents are the Tailwind colors and three silvers, readable under dark text, each named in every language; Modern Glass Light in rose is the default and a wrong accent falls back to rose.");
+        Console.WriteLine($"PASS: the {ModernTheme.Accents.Length} accents are the Tailwind colors, a copper, a gold and three silvers, readable under dark text, each named in every language; Modern Glass Light in rose is the default and a wrong accent falls back to rose.");
     }
 
     // Each language names every accent, in the order of the list, no two alike.
@@ -275,6 +298,25 @@ internal static class ModernThemeChecks
                 if (Contrast(painted.Color, Color.FromRgb(0xE2, 0xE8, 0xF0)) < 3.0)
                     throw new Exception($"On the light glass {silver} does not show against slate-200.");
             }
+            // The shadow is drawn (the text itself is made invisible here, so only the shadow can be red), and only when it is set.
+            bool ShadowShows(bool withShadow)
+            {
+                var label = new TextBlock { Text = "WWWW", FontSize = 28, FontWeight = FontWeights.Bold, Foreground = Brushes.Transparent };
+                if (withShadow) UltraWinBar.Utilities.ShadowText.SetShadow(label, Brushes.Red);
+                var host = new UltraWinBar.Utilities.ShadowText();
+                host.Children.Add(label);
+                host.BeginInit();
+                host.EndInit();
+                var size = Layout(host);
+                var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width) + 2, (int)Math.Ceiling(size.Height) + 2, 96, 96, PixelFormats.Pbgra32);
+                bitmap.Render(host);
+                var pixels = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
+                bitmap.CopyPixels(pixels, bitmap.PixelWidth * 4, 0);
+                for (int i = 0; i < pixels.Length; i += 4)
+                    if (pixels[i + 2] > 200 && pixels[i + 1] < 60 && pixels[i] < 60) return true;
+                return false;
+            }
+            if (!ShadowShows(true) || ShadowShows(false)) throw new Exception("A ShadowText draws no shadow when its text has one, or draws one when it has none.");
             // The glass of the panels takes the transparency of the setting (and only the glass of the panels: the windows keep theirs).
             double transparency = settings.PanelGlassTransparency;
             settings.PanelGlassTransparency = 60;
@@ -286,7 +328,8 @@ internal static class ModernThemeChecks
             settings.PanelGlassTransparency = 400;
             if (settings.PanelGlassTransparency != 90) throw new Exception("The transparency of the panels' glass is not kept within 90 percent.");
             settings.PanelGlassTransparency = double.NaN;
-            if (settings.PanelGlassTransparency != 35) throw new Exception("A transparency that is not a number is not turned into the default.");
+            if (settings.PanelGlassTransparency != Settings.DefaultPanelGlassTransparency || Settings.DefaultPanelGlassTransparency != 85)
+                throw new Exception("A transparency that is not a number is not turned into the default, 85 percent.");
             settings.PanelGlassTransparency = transparency;
             settings.Theme = ModernTheme.ThemeName;
             settings.AccentColor = "cyan";

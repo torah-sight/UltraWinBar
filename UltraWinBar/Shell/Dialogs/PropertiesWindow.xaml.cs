@@ -171,8 +171,15 @@ namespace UltraWinBar
         {
             AccentRow.Visibility = ModernTheme.IsActive ? Visibility.Visible : Visibility.Collapsed;
             grdPanelGlass.Visibility = ModernTheme.IsActive && EnvironmentHelper.IsWindows10OrBetter ? Visibility.Visible : Visibility.Collapsed;
+            var names = TryFindResource("accent_values") as string[] ?? Array.Empty<string>();
+            cboAccentSelect.ItemsSource = ModernTheme.Accents
+                .Select((accent, index) => new AccentItem(index < names.Length ? names[index] : accent, ModernTheme.SwatchOf(accent)))
+                .ToList();
             cboAccentSelect.SelectedIndex = Math.Max(0, Array.IndexOf(ModernTheme.Accents, Settings.Instance.AccentColor));
         }
+
+        // An item of the accent list: the name in the language and the swatch.
+        internal sealed record AccentItem(string Name, System.Windows.Media.Brush Swatch);
 
         private void CboAccentSelect_OnSelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {

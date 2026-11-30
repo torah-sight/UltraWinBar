@@ -727,11 +727,12 @@ namespace UltraWinBar.Utilities
         }
 
         // How much of the blurred desktop shows through the glass of the panels (not of the windows), in percent: 0 is the densest.
-        private double _panelGlassTransparency = 35;
+        public const double DefaultPanelGlassTransparency = 85;
+        private double _panelGlassTransparency = DefaultPanelGlassTransparency;
         public double PanelGlassTransparency
         {
             get => _panelGlassTransparency;
-            set => Set(ref _panelGlassTransparency, double.IsNaN(value) ? 35 : Math.Min(90, Math.Max(0, value)));
+            set => Set(ref _panelGlassTransparency, double.IsNaN(value) ? DefaultPanelGlassTransparency : Math.Min(90, Math.Max(0, value)));
         }
 
         #endregion
