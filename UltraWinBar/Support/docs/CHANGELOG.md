@@ -10,14 +10,16 @@ The second alpha of 3.0: the glass of the panels can be thinned with a slider, t
 
 ### Added
 
-- A slider in the settings, "Taskbar glass transparency", under the choice of the theme and the accent (0 to 90 percent, 35 by default): it sets how much of the blurred desktop shows through the glass of the panels; the windows keep their own fill. It is for Modern Glass on Windows 10 or later and waits for the "blur behind" tick.
-- Sixteen accents instead of six: sky, blue, purple, red, orange, yellow and lime join the Tailwind colors, in the order of the spectrum, and three silvers of different brightness (dark silver, silver, bright silver); each is named in all 47 languages. The surfaces under a silver are tinted with a darker step of it so that the text stays readable, and on the light variant a silver takes a deeper step that keeps the order of brightness.
+- A slider in the settings, "Taskbar glass transparency", under the choice of the theme and the accent (0 to 90 percent, 85 by default): it sets how much of the blurred desktop shows through the glass of the panels; the windows keep their own fill. It is for Modern Glass on Windows 10 or later and waits for the "blur behind" tick.
+- Twenty-two accents instead of six: sky, blue, indigo, purple, pink, red, orange, yellow, lime, green and teal join the Tailwind colors, in the order of the spectrum, then a copper, a gold and three silvers of different brightness (dark silver, silver, bright silver); each is named in all 47 languages. The surfaces under a silver are tinted with a darker step of it so that the text stays readable, and on the light variant a silver takes a deeper step that keeps the order of brightness.
 - The website of the program, https://torah-sight.github.io/UltraWinBar/, in English, Hebrew and Russian, with pictures of the program by section (a viewer; the pictures follow the language of the page and a theme of their own).
 - An automation mode (`--automation NAME`): a copy of the program with its own data that a script drives through a named pipe on a desktop of its own and takes pictures of its windows; the scripts that make the pictures of the website are in `Support/screenshots` (see `STRUCTURE.md`).
 
 ### Changed
 
 - The Start button is a mark of four rounded panes of the accent, smaller, with room around it; the frames of the clock's zones are a thin half-transparent line with a soft glow.
+- The text on the panel (the task labels and the clock) has a thin sharp outline opposite to its color all around the letters (dark around the light text of Modern Glass, light around the dark text of Modern Glass Light), so that it does not dissolve into the glass over a desktop of its own color; it is drawn under the text, with no blur and no bitmap effect.
+- The list of the accents shows a swatch of each color before its name; the glass of the panels is 85 percent transparent by default.
 - The clock is in the language of the program: the names of the time zones and the word "Day" (Russian, Hebrew).
 - The default accent of Modern Glass is rose (it was cyan): a new installation, and a settings file with an unknown accent, start in it; an accent already chosen is kept.
 - The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
