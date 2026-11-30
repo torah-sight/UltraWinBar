@@ -21,7 +21,6 @@ export class LinksSection extends ScopedAntiHookComponent {
                     <ExternalLink kind="doc" href={docUrl('clock-calendar', locale)} label={t.links.calendarNotes} />
                     <ExternalLink kind="doc" href={docUrl('modern-theme', locale)} label={t.links.themeNotes} />
                     <ExternalLink kind="doc" href={docUrl('STRUCTURE', locale)} label={t.linksMore.structure} />
-                    <ExternalLink kind="doc" href={LINKS.discord} label={t.linksMore.discord} />
                     <ExternalLink kind="doc" href={LINKS.issues} label={t.linksMore.issues} />
                 </div>
             </SectionFrame>

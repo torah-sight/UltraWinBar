@@ -52,6 +52,6 @@ export interface IMessages {
     languages: ISectionText;
     install: ISectionText & {requirements: readonly string[]; download: string; portable: string; releases: string};
     links: ISectionText & {readme: string; changelog: string; calendarNotes: string; themeNotes: string};
-    linksMore: {structure: string; discord: string; issues: string};
+    linksMore: {structure: string; issues: string};
     footer: {license: string; basedOn: string; repository: string};
 }

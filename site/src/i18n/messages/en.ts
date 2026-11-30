@@ -43,7 +43,7 @@ export const EN: IMessages = {
             {title: 'Many monitors', text: 'Show the panels, the tray and the clock on several monitors at once.'},
             {title: 'Input languages', text: 'A switcher for the input language and the keyboard layout.'},
             {title: 'Three time zones', text: 'A clock with up to three time zones, each with a name of its own, and an optional Hebrew date.'},
-            {title: 'Fast by design', text: 'Plain brushes, no effects, gradients or animations: a theme change is instant, and the calendar opens in about ten milliseconds.'}
+            {title: 'Fast by design', text: 'Plain fills, no effects, gradients or animations: a theme change is instant, and the calendar opens in about ten milliseconds.'}
         ]
     },
     calendar: {
@@ -57,7 +57,7 @@ export const EN: IMessages = {
             {title: 'Learning', text: 'The Daf Yomi, the counting of the Omer with the tree of the sefirot, and the changes between the summer and the winter prayers.'},
             {title: 'Moons and eclipses', text: 'The actual new and full moon, solar and lunar eclipses from 1900 to 2300, and the molad of the coming month.'},
             {title: 'Yahrzeits', text: 'Memorial days of 365 figures in 13 categories, each date confirmed by two sources, with a candle in the cell and a button to copy or look up a name.'},
-            {title: 'Places and time zones', text: 'Three time zones, and a Hebrew day that turns at the sunset of the place, in the language of the program.'}
+            {title: 'Places and time zones', text: 'Three time zones, each with a place of its own, and a Hebrew day that turns at the sunset of the place.'}
         ],
         month: 'Kislev'
     },
@@ -151,7 +151,7 @@ export const EN: IMessages = {
         calendarNotes: 'The Jewish calendar: how it works and where the data comes from',
         themeNotes: 'The Modern Glass theme'
     },
-    linksMore: {structure: 'Source tree and build instructions', discord: 'Discord', issues: 'Report an issue'},
+    linksMore: {structure: 'Source tree and build instructions', issues: 'Report an issue'},
     footer: {
         license: 'Apache-2.0 license',
         basedOn: 'A fork of RetroBar, built on ManagedShell.',
