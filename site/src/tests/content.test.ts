@@ -13,8 +13,8 @@ describe('the languages of the program', () => {
 });
 
 describe('the accents', () => {
-    it('are the spectrum and then three silvers, the dimmest first', () => {
-        expect(ACCENTS).toHaveLength(16);
+    it('are the spectrum, a copper, a gold and then three silvers, the dimmest first', () => {
+        expect(ACCENTS).toHaveLength(22);
         expect(new Set(ACCENTS).size).toBe(ACCENTS.length);
         expect(ACCENTS.slice(-3)).toEqual(['silver-dark', 'silver', 'silver-bright']);
     });
