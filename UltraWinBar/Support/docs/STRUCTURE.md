@@ -2,7 +2,7 @@
 
 **Languages:** **English** · [עברית](STRUCTURE.he.md) · [Русский](STRUCTURE.ru.md)
 
-The source code keeps at most seven entries in each directory and at most 1000 physical lines in each source file. Git metadata, generated build directories, the documents and their sources (`root-docs`) are outside this limit. [Back to the README](../../../README.md).
+The source code keeps at most seven entries in each directory and at most 1000 physical lines in each source file. Git metadata, generated build directories, the documents and their sources (`root-docs`) and the pictures of the website (`*.webp`) are outside this limit. [Back to the README](../../../README.md).
 
 ## Directories
 

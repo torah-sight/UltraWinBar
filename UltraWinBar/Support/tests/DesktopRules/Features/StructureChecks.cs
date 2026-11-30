@@ -79,7 +79,8 @@ internal static class StructureChecks
         Console.WriteLine("PASS: ExitApp is idempotent, SessionEnding signals graceful shutdown, and both FailFast restart paths flush settings first.");
 
         // "vendor": third-party sources keep upstream layout so they stay diffable against upstream.
-        // The limits are for code: documents (*.md, written in three languages) and their sources (root-docs) are outside them.
+        // The limits are for code: documents (*.md, written in three languages) and their sources (root-docs), and the pictures of the
+        // website (*.webp: a picture for every language, every color theme and every name) are outside them.
         var generatedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".git", ".gitattributes", ".gitignore", ".rush", ".vs", ".claude", "bin", "obj", "artifacts", "worktrees", "checkpoints", "vendor", "root-docs", "node_modules", "dist" };
         var sourceExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             { ".cs", ".xaml", ".json", ".iss", ".ps1", ".bat", ".pubxml", ".hlsl", ".props", ".csproj", ".sln", ".yml" };
@@ -87,7 +88,8 @@ internal static class StructureChecks
         {
             var entries = folder.EnumerateFileSystemInfos().Where(entry =>
                 !generatedFolders.Contains(entry.Name) && (entry.Attributes & System.IO.FileAttributes.ReparsePoint) == 0 &&
-                !(entry is System.IO.FileInfo && string.Equals(entry.Extension, ".md", StringComparison.OrdinalIgnoreCase))).ToArray();
+                !(entry is System.IO.FileInfo && (string.Equals(entry.Extension, ".md", StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(entry.Extension, ".webp", StringComparison.OrdinalIgnoreCase)))).ToArray();
             if (entries.Length > 7) throw new Exception($"More than seven source entries: {folder.FullName} ({entries.Length})");
             foreach (var entry in entries)
             {
@@ -99,7 +101,7 @@ internal static class StructureChecks
             }
         }
         CheckDirectory(repositoryRoot);
-        Console.WriteLine("PASS: every source folder has at most seven entries; every source file has at most 1000 lines (documents and their sources are outside the limits).");
+        Console.WriteLine("PASS: every source folder has at most seven entries; every source file has at most 1000 lines (documents, their sources and the pictures of the website are outside the limits).");
         RunLicenseWorkflowCheck(repositoryRoot);
     }
 
