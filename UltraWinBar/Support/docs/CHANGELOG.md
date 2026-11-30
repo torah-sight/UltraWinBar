@@ -4,6 +4,25 @@
 
 The changelog is kept in three languages from 3.0.0-alpha-1; the earlier releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md) (English only).
 
+## 3.0.0-alpha-2 (2026-11-30)
+
+The second alpha of 3.0: the glass of the panels can be thinned with a slider, the Start button and the accents are finer, the program has a website with pictures of itself and a mode that a script can drive, and the repository has a new home.
+
+### Added
+
+- A slider in the settings, "Taskbar glass transparency", under the choice of the theme and the accent (0 to 90 percent, 35 by default): it sets how much of the blurred desktop shows through the glass of the panels; the windows keep their own fill. It is for Modern Glass on Windows 10 or later and waits for the "blur behind" tick.
+- Sixteen accents instead of six: sky, blue, purple, red, orange, yellow and lime join the Tailwind colors, in the order of the spectrum, and three silvers of different brightness (dark silver, silver, bright silver); each is named in all 47 languages. The surfaces under a silver are tinted with a darker step of it so that the text stays readable, and on the light variant a silver takes a deeper step that keeps the order of brightness.
+- The website of the program, https://torah-sight.github.io/UltraWinBar/, in English, Hebrew and Russian, with pictures of the program by section (a viewer; the pictures follow the language of the page and a theme of their own).
+- An automation mode (`--automation NAME`): a copy of the program with its own data that a script drives through a named pipe on a desktop of its own and takes pictures of its windows; the scripts that make the pictures of the website are in `Support/screenshots` (see `STRUCTURE.md`).
+
+### Changed
+
+- The Start button is a mark of four rounded panes of the accent, smaller, with room around it; the frames of the clock's zones are a thin half-transparent line with a soft glow.
+- The clock is in the language of the program: the names of the time zones and the word "Day" (Russian, Hebrew).
+- The default accent of Modern Glass is rose (it was cyan): a new installation, and a settings file with an unknown accent, start in it; an accent already chosen is kept.
+- The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
+- The documents are written in English, Hebrew and Russian with polydoc, from units under `root-docs/`; the Jewish calendar's features are described in blocks of their own, so each can be translated and kept up to date alone (see `STRUCTURE.md`).
+
 ## 3.0.0-alpha-1 (2026-11-29)
 
 The first alpha of 3.0. The major number is for the Jewish calendar, which has grown from a month of days into a calendar of its own, drawn in the Modern Glass look (the only theme family now). This entry describes the calendar as a whole; the steps that led to it are in 2.5.2-alpha in the archive. Every feature of the calendar has a block of its own in [clock-calendar.md](clock-calendar.md).
@@ -62,12 +81,7 @@ The first alpha of 3.0. The major number is for the Jewish calendar, which has g
 
 ### Changed
 
-- The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
-- The default accent of Modern Glass is rose (it was cyan): a new installation, and a settings file with an unknown accent, start in it; an accent already chosen is kept.
-- Sixteen accents instead of six: sky, blue, purple, red, orange, yellow and lime join the Tailwind colors, in the order of the spectrum, and three silvers of different brightness (dark silver, silver, bright silver); each is named in all 47 languages. The surfaces under a silver are tinted with a darker step of it so that the text stays readable, and on the light variant a silver takes a deeper step that keeps the order of brightness.
-- A slider in the settings, "Taskbar glass transparency" (0 to 90 percent, 35 by default), sets how much of the blurred desktop shows through the glass of the panels; the windows keep their own fill. The Start button is a mark of four rounded panes of the accent, smaller, with room around it, and the frames of the clock's zones are more transparent.
 - A theme change puts the new theme together off to the side (its file and the brushes it derives, the accent's layers and the panel's fills, as one layer) and merges it in one step, the previous one going after it, instead of removing the old theme, leaving the base alone for a moment and putting about seventy keys into the application's resources one by one: the windows no longer show the plain system look for an instant while the theme changes, and they are walked twice instead of six times. The base is read once; the Properties window restyles in the same turn. The log tells how long each step took, and a busy UI thread is named when it is free again.
-- The documents are written in English, Hebrew and Russian with polydoc, from units under `root-docs/`; the Jewish calendar's features are described in blocks of their own, so each can be translated and kept up to date alone (see `STRUCTURE.md`).
 
 ### Fixed
 

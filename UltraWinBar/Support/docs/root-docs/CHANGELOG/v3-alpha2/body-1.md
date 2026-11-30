@@ -1,0 +1,60 @@
+>>>>> lang=en
+## 3.0.0-alpha-2 (2026-11-30)
+
+The second alpha of 3.0: the glass of the panels can be thinned with a slider, the Start button and the accents are finer, the program has a website with pictures of itself and a mode that a script can drive, and the repository has a new home.
+
+### Added
+
+- A slider in the settings, "Taskbar glass transparency", under the choice of the theme and the accent (0 to 90 percent, 35 by default): it sets how much of the blurred desktop shows through the glass of the panels; the windows keep their own fill. It is for Modern Glass on Windows 10 or later and waits for the "blur behind" tick.
+- Sixteen accents instead of six: sky, blue, purple, red, orange, yellow and lime join the Tailwind colors, in the order of the spectrum, and three silvers of different brightness (dark silver, silver, bright silver); each is named in all 47 languages. The surfaces under a silver are tinted with a darker step of it so that the text stays readable, and on the light variant a silver takes a deeper step that keeps the order of brightness.
+- The website of the program, https://torah-sight.github.io/UltraWinBar/, in English, Hebrew and Russian, with pictures of the program by section (a viewer; the pictures follow the language of the page and a theme of their own).
+- An automation mode (`--automation NAME`): a copy of the program with its own data that a script drives through a named pipe on a desktop of its own and takes pictures of its windows; the scripts that make the pictures of the website are in `Support/screenshots` (see `STRUCTURE.md`).
+
+### Changed
+
+- The Start button is a mark of four rounded panes of the accent, smaller, with room around it; the frames of the clock's zones are a thin half-transparent line with a soft glow.
+- The clock is in the language of the program: the names of the time zones and the word "Day" (Russian, Hebrew).
+- The default accent of Modern Glass is rose (it was cyan): a new installation, and a settings file with an unknown accent, start in it; an accent already chosen is kept.
+- The repository is now `torah-sight/UltraWinBar` (the old address redirects): the check for updates, the installer, the link in the settings and the README name the new one.
+- The documents are written in English, Hebrew and Russian with polydoc, from units under `root-docs/`; the Jewish calendar's features are described in blocks of their own, so each can be translated and kept up to date alone (see `STRUCTURE.md`).
+
+>>>>> lang=he
+## 3.0.0-alpha-2 (2026-11-30)
+
+האלפא השנייה של 3.0: אפשר לדלל את זכוכית שורות המשימות במחוון, כפתור התחלה וההדגשות עדינים יותר, לתוכנה יש אתר עם תמונות שלה ומצב שסקריפט יכול להפעיל, ולמאגר יש בית חדש.
+
+### נוסף
+
+- מחוון בהגדרות, "שקיפות הזכוכית של שורת המשימות", מתחת לבחירת הערכה וההדגשה (מ-0 עד 90 אחוז, ברירת מחדל 35): הוא קובע כמה מהשולחן המטושטש נראה דרך הזכוכית של השורות; החלונות שומרים על המילוי שלהם. הוא מיועד ל-Modern Glass ב-Windows 10 ואילך וממתין לסימון "טשטוש מאחור".
+- שש עשרה הדגשות במקום שש: sky, blue, purple, red, orange, yellow ו-lime מצטרפים לצבעי Tailwind, לפי סדר הספקטרום, ואיתם שלושה כספים בבהירות שונות (כסף כהה, כסף, כסף בהיר); כל אחד נקרא בשמו בכל 47 השפות. המשטחים מתחת לכסף מגוונים בשלב כהה יותר שלו כדי שהטקסט יישאר קריא, ובגוון הבהיר כסף לוקח שלב עמוק יותר ששומר על סדר הבהירות.
+- אתר התוכנה, https://torah-sight.github.io/UltraWinBar/, באנגלית, בעברית וברוסית, עם תמונות של התוכנה לפי חלקים (מציג תמונות; התמונות הולכות אחרי שפת הדף ובערכת נושא משלהן).
+- מצב אוטומציה (`--automation NAME`): עותק של התוכנה עם נתונים משלו שסקריפט מפעיל דרך צינור בעל שם על שולחן עבודה משלו ומצלם את חלוניו; הסקריפטים שיוצרים את תמונות האתר נמצאים ב-`Support/screenshots` (ראו `STRUCTURE.he.md`).
+
+### שונה
+
+- כפתור התחלה הוא סימן של ארבע לוחות מעוגלים בצבע ההדגשה, קטן יותר, עם מרווח סביבו; מסגרות אזורי הזמן בשעון הן קו דק שקוף למחצה עם זוהר רך.
+- השעון בשפת התוכנה: שמות אזורי הזמן והמילה "יום" (ברוסית, בעברית).
+- ברירת המחדל להדגשה של Modern Glass היא rose (הייתה cyan): התקנה חדשה וקובץ הגדרות עם הדגשה לא ידועה מתחילים בה; הדגשה שכבר נבחרה נשמרת.
+- המאגר הוא כעת `torah-sight/UltraWinBar` (הכתובת הישנה מפנה): בדיקת העדכונים, המתקין, הקישור בהגדרות וה-README מציינים את החדשה.
+- המסמכים כתובים באנגלית, בעברית וברוסית עם polydoc, מיחידות תחת `root-docs/`; יכולות הלוח היהודי מתוארות בבלוקים משלהן, כך שאפשר לתרגם כל אחד ולעדכן אותו בנפרד (ראו `STRUCTURE.he.md`).
+
+>>>>> lang=ru
+## 3.0.0-alpha-2 (2026-11-30)
+
+Вторая альфа 3.0: стекло панелей можно сделать прозрачнее бегунком, кнопка «Пуск» и акценты стали тоньше, у программы есть сайт с её картинками и режим, которым управляет скрипт, а у репозитория новый дом.
+
+### Добавлено
+
+- Бегунок в настройках «Прозрачность стекла панелей» под выбором темы и акцента (от 0 до 90 процентов, по умолчанию 35): задаёт, сколько размытого рабочего стола видно сквозь стекло панелей; у окон свой фон. Он для Modern Glass в Windows 10 и новее и ждёт галочку «размытие за».
+- Шестнадцать акцентов вместо шести: к цветам Tailwind в порядке спектра добавились sky, blue, purple, red, orange, yellow и lime, а также три серебристых разной яркости (тёмное серебро, серебро, светлое серебро); у каждого есть название на всех 47 языках. Поверхности под серебристым оттенены его более тёмной ступенью, чтобы текст оставался читаемым, а в светлом варианте серебристый берёт более глубокую ступень, сохраняющую порядок яркости.
+- Сайт программы, https://torah-sight.github.io/UltraWinBar/, на английском, иврите и русском, с картинками программы по разделам (просмотрщик; картинки следуют языку страницы и своей теме).
+- Режим автоматизации (`--automation NAME`): копия программы со своими данными, которой скрипт управляет через именованный канал на отдельном рабочем столе и снимает её окна; скрипты, делающие картинки сайта, лежат в `Support/screenshots` (см. `STRUCTURE.ru.md`).
+
+### Изменено
+
+- Кнопка «Пуск» - знак из четырёх скруглённых панелей цвета акцента, меньше и с отступами вокруг; рамки часовых поясов в часах - тонкая полупрозрачная линия с мягким свечением.
+- Часы на языке программы: названия часовых поясов и слово «День» (русский, иврит).
+- Акцент Modern Glass по умолчанию теперь rose (был cyan): с него начинают новая установка и файл настроек с неизвестным акцентом; уже выбранный акцент сохраняется.
+- Репозиторий теперь `torah-sight/UltraWinBar` (старый адрес перенаправляет): проверка обновлений, установщик, ссылка в настройках и README называют новый.
+- Документы написаны на английском, иврите и русском с помощью polydoc из юнитов в `root-docs/`; возможности еврейского календаря описаны отдельными блоками, так что каждый можно переводить и поддерживать отдельно (см. `STRUCTURE.ru.md`).
+
