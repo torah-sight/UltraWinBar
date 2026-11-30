@@ -9,6 +9,7 @@ import type {ILightbox} from '#src/stores/lightbox/LightboxStore.ts';
 import {lightboxToken} from '#src/stores/lightbox/lightboxToken.ts';
 import type {Theme} from '#src/stores/prefs/PrefsStore.ts';
 import {prefsToken} from '#src/stores/prefs/prefsToken.ts';
+import {ControlIcon} from '#src/ui/icons/ControlIcon.tsx';
 import {LightboxThemeSwitch} from './LightboxThemeSwitch.tsx';
 
 /** Whether a picture is open. */
@@ -113,13 +114,13 @@ export class Lightbox extends ScopedAntiHookComponent {
                     onClick={this.close}
                     className="lightbox-close"
                 >
-                    {'✕'}
+                    <ControlIcon kind="close" />
                 </button>
                 <button type="button" aria-label={t.previous} onClick={this.previous} className="lightbox-previous">
-                    {rtl ? '›' : '‹'}
+                    <ControlIcon kind={rtl ? 'right' : 'left'} />
                 </button>
                 <button type="button" aria-label={t.next} onClick={this.next} className="lightbox-next">
-                    {rtl ? '‹' : '›'}
+                    <ControlIcon kind={rtl ? 'left' : 'right'} />
                 </button>
             </>
         );

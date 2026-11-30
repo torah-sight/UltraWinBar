@@ -31,7 +31,7 @@ export class ThemeIcon extends AntiHookComponent<IThemeIconProps> {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="theme-icon"
+                className="glyph-icon"
             >
                 {this.props.theme === 'dark' ? MOON : SUN}
             </svg>

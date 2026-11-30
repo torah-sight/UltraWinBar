@@ -44,7 +44,7 @@
   .flag-icon {
     @apply shape-flag layout-fixed tone-neutral-inherit;
   }
-  .theme-icon {
+  .glyph-icon {
     @apply shape-glyph layout-fixed tone-neutral-inherit;
   }
 

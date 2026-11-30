@@ -133,9 +133,6 @@
 @utility type-center {
   @apply text-center;
 }
-@utility type-glyph {
-  @apply text-2xl leading-none;
-}
 @utility type-viewer-caption {
   @apply text-center text-sm text-pretty;
 }
