@@ -165,10 +165,12 @@ namespace UltraWinBar
             Resources = new ResourceDictionary { Source = new Uri("pack://application:,,,/UltraWinBar;component/Shell/Dialogs/SettingsStyles.xaml") };
         }
 
-        // The accent row is only for the Modern Glass theme; the list of names comes with the language.
+        // The accent row and the glass slider are only for the Modern Glass theme (the glass also needs Windows 10);
+        // the list of names comes with the language.
         private void LoadAccent()
         {
             AccentRow.Visibility = ModernTheme.IsActive ? Visibility.Visible : Visibility.Collapsed;
+            grdPanelGlass.Visibility = ModernTheme.IsActive && EnvironmentHelper.IsWindows10OrBetter ? Visibility.Visible : Visibility.Collapsed;
             cboAccentSelect.SelectedIndex = Math.Max(0, Array.IndexOf(ModernTheme.Accents, Settings.Instance.AccentColor));
         }
 
@@ -216,7 +218,6 @@ namespace UltraWinBar
             if (!EnvironmentHelper.IsWindows10OrBetter)
             {
                 cbAllowBlurBehind.Visibility = Visibility.Collapsed;
-                grdPanelGlass.Visibility = Visibility.Collapsed;
                 cbShowStartButtonMultiMon.Visibility = Visibility.Collapsed;
             }
         }
