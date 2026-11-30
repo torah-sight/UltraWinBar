@@ -223,6 +223,31 @@ def free_area(layout):
     return [left, top, right - left, bottom - top]
 
 
+# The day whose column of details holds the most that fits the window, and the day whose month is shown up close.
+RICH_DAY = "2030-06-01"
+GRID_DAY = "2026-12-05"
+
+
+def closeups(pipe, free):
+    """The calendar up close: the column of details of a rich day, the grid of a month, and the settings of the calendar alone."""
+    opened = pipe.call(cmd="open-calendar", date=RICH_DAY)
+    pipe.call(cmd="place", window=opened["window"], rect=free)
+    time.sleep(2.5)
+    print("capture times", pipe.call(cmd="capture", window=opened["window"], element="Details", name="times", scale=2))
+    opened = pipe.call(cmd="open-calendar", date=GRID_DAY)
+    for attempt in range(8):  # the grid of another month is made again after the day is shown
+        time.sleep(1.5)
+        cells = pipe.try_call(cmd="capture", window=opened["window"], element="WeekRowsPanel", name="cells", scale=3)
+        if isinstance(cells, dict):
+            break
+        print("capture cells:", cells)
+    print("capture cells", cells)
+    place = pipe.call(cmd="open-calendar-settings")
+    pipe.call(cmd="capture", window=place["window"], name="calendar-place-big", scale=2)
+    pipe.call(cmd="close", window=place["window"])
+    pipe.call(cmd="close", window=opened["window"])
+
+
 def scenario(pipe, out):
     """The pictures of one language: the four panels, the clocks, the calendar and the places where it is set up."""
     print("ping:", pipe.call(cmd="ping"))
@@ -251,11 +276,17 @@ def scenario(pipe, out):
     pipe.call(cmd="close", window=place["window"])
     pipe.call(cmd="close", window=opened["window"])
 
-    for name, tabs in (("settings-date", ["notification_area", "hebrew_date_tab"]), ("settings-zones", ["notification_area", "zones_tab"])):
+    # The settings window magnified and alone, for the close-ups: its tall tab (the zones) and its short one (one tick) have each a height of their own.
+    for name, tabs, height in (("settings-zones", ["notification_area", "zones_tab"], 620), ("settings-date", ["notification_area", "hebrew_date_tab"], 380)):
         settings = pipe.call(cmd="open-settings", path=tabs)
         pipe.call(cmd="place", window=settings["window"], rect=free, center=True)
         shoot(pipe, layout, name, settings["window"], settle=1.5)
+        left, top, width, _ = layout[name]
+        pipe.call(cmd="place", window=settings["window"], rect=[left, top, width, height])
+        time.sleep(1)
+        pipe.call(cmd="capture", window=settings["window"], name=name + "-big", scale=2)
     pipe.call(cmd="close", window=settings["window"])
+    closeups(pipe, free)
     (out / "layout.json").write_text(json.dumps(layout, indent=1))
 
 
@@ -268,6 +299,7 @@ def main():
     parser.add_argument("--keep", action="store_true", help="keep the data folder of the copy")
     options = parser.parse_args()
 
+    options.out = options.out.resolve()  # the copy runs from its own folder: a relative path would be read from there
     out = options.out / options.lang / options.theme / "raw"
     data = options.out / f"data-{options.lang}-{options.theme}"
     shutil.rmtree(data, ignore_errors=True)

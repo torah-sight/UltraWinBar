@@ -112,6 +112,77 @@ def save(image, folder, name):
     image.convert("RGB").save(folder / (name + ".webp"), quality=84, method=6)
 
 
+def changed_rows(picture):
+    """For each row of a picture of the calendar's column: whether it differs from the window behind the cards (a gap between cards does not)."""
+    background = picture.getpixel((5, picture.height - 1))
+    differs = ImageChops.difference(picture, Image.new("RGBA", picture.size, background)).convert("L").point(lambda v: 255 if v > 3 else 0)
+    return [differs.crop((0, y, picture.width, y + 1)).getbbox() is not None for y in range(picture.height)]
+
+
+def split_at_gap(picture):
+    """Cuts the column of cards in two at the gap between cards nearest to the middle; returns (upper, lower), the blank end cut off."""
+    rows = changed_rows(picture)
+    # The cards end at the last row that has some rows of cards above it (the window's own edge is a line of one row).
+    bottom = max(y for y in range(3, len(rows)) if all(rows[y - 3:y + 1])) + 1
+    gaps = [y for y in range(1, bottom) if not rows[y]]
+    cut = min(gaps, key=lambda y: abs(y - bottom / 2))
+    return picture.crop((0, 0, picture.width, cut)), picture.crop((0, cut, picture.width, bottom)), bottom >= picture.height - 4
+
+
+def times_card(folder, wallpaper_image):
+    """The details of a rich day, large: the column is cut in two at a gap between cards and set side by side on the glass."""
+    upper, lower, overflows = split_at_gap(Image.open(folder / "times.png").convert("RGBA"))
+    if overflows:
+        print("WARNING: the column of details fills the window to its end: it may be cut off, choose a shorter day")
+    gap, margin, limit = 40, 40, wallpaper_image.height
+    tallest = max(upper.height, lower.height)
+    scale = min(1.0, (limit - 2 * margin) / tallest)
+    parts = [part if scale == 1 else part.resize((round(part.width * scale), round(part.height * scale)), Image.LANCZOS) for part in (upper, lower)]
+    width = 1280
+    height = max(720, round(tallest * scale) + 2 * margin)
+    canvas = wallpaper_image.crop((320, 0, 320 + width, height))
+    x = (width - (parts[0].width + gap + parts[1].width)) // 2
+    for part in parts:
+        glass(canvas, part, (x, margin, part.width, part.height), 26)
+        x += part.width + gap
+    return canvas
+
+
+def closeup(wallpaper_image, picture, size=(1280, 720), pad=0, offset=(320, 120)):
+    """A picture of a part of the program, as large as the card allows, centred on the glass over the lights."""
+    width, height = size
+    canvas = wallpaper_image.crop((offset[0], offset[1], offset[0] + width, offset[1] + height))
+    room = 0.86
+    scale = min(width * room / picture.width, height * room / picture.height)
+    picture = picture.resize((round(picture.width * scale), round(picture.height * scale)), Image.LANCZOS)
+    x, y = (width - picture.width) // 2, (height - picture.height) // 2
+    if pad:
+        glass(canvas, Image.new("RGBA", (picture.width + 2 * pad, picture.height + 2 * pad), (255, 255, 255, 38)), (x - pad, y - pad, picture.width + 2 * pad, picture.height + 2 * pad), 26)
+    glass(canvas, picture, (x, y, picture.width, picture.height))
+    return canvas
+
+
+# The block of the month grid shown up close: its columns (0 Sunday .. 6 Shabbat), its rows (weeks of the month), and how many rows
+# the month has.
+CELL_COLUMNS, CELL_ROWS, GRID_ROWS = (4, 5, 6), (0, 1, 2), 5
+
+
+def cells_card(folder, wallpaper_image, rtl=False):
+    """Nine cells of the grid, large. The grid of a right-to-left language runs the other way: its columns are counted from the right."""
+    grid = Image.open(folder / "cells.png").convert("RGBA")
+    cell_width, cell_height = grid.width / 7, grid.height / GRID_ROWS
+    columns = [6 - c if rtl else c for c in CELL_COLUMNS]
+    left, right = round(min(columns) * cell_width), round((max(columns) + 1) * cell_width)
+    top, bottom = round(CELL_ROWS[0] * cell_height), round((CELL_ROWS[-1] + 1) * cell_height)
+    return closeup(wallpaper_image, grid.crop((left, top, right, bottom)), size=(1280, 960), offset=(320, 60))
+
+
+def checkbox_card(folder, wallpaper_image):
+    """The tick that turns the Hebrew date on, large: the strip of the short settings window with its tab, the tick and its note."""
+    window = Image.open(folder / "settings-date-big.png").convert("RGBA")
+    return closeup(wallpaper_image, window.crop((0, 262, window.width, 522)), size=(1280, 520), offset=(320, 280))
+
+
 def main():
     root = pathlib.Path(sys.argv[1])
     folder = root / "raw"
@@ -124,9 +195,12 @@ def main():
     save(clocks_card(folder, wallpaper_image), final, "clocks")
     save(desktop(folder, layout, wallpaper_image, ["calendar"]), final, "calendar")
     save(desktop(folder, layout, wallpaper_image, ["calendar-hanukkah"]), final, "calendar-hanukkah")
-    save(desktop(folder, layout, wallpaper_image, ["calendar-hanukkah", "calendar-place"]), final, "calendar-place")
-    for name in ("settings-date", "settings-zones"):
-        save(desktop(folder, layout, wallpaper_image, [name]), final, name)
+    save(times_card(folder, wallpaper_image), final, "calendar-times")
+    save(cells_card(folder, wallpaper_image, rtl=root.parent.name == "he"), final, "calendar-cells")
+    save(checkbox_card(folder, wallpaper_image), final, "settings-checkbox")
+    # The settings windows alone and large, not lost in a desktop.
+    for name in ("settings-date", "settings-zones", "calendar-place"):
+        save(closeup(wallpaper_image, Image.open(folder / (name + "-big.png")).convert("RGBA")), final, name)
     print("written:", ", ".join(sorted(p.name for p in final.glob("*.webp"))))
 
 
