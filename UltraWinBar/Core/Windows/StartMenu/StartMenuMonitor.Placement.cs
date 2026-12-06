@@ -47,7 +47,12 @@ namespace UltraWinBar.Utilities
             {
                 Left = screen.Bounds.Left, Top = screen.Bounds.Top, Right = screen.Bounds.Right, Bottom = screen.Bounds.Bottom
             };
-            Vector? shift = StartMenuPlacement.GetShellFlyoutShift(flyout, trayRect, bounds, WindowPlacementGuard.AvailableArea(screen.Bounds));
+            System.Windows.Rect area = WindowPlacementGuard.AvailableArea(screen.Bounds);
+            // The tray's flyouts (network, volume, battery, clock, Action Center) are foreground before they are laid out.
+            Vector? shift = IsShellExperienceHost(hwnd)
+                ? StartMenuPlacement.GetUnplacedFlyoutShift(flyout, trayRect, bounds, area)
+                : null;
+            shift ??= StartMenuPlacement.GetShellFlyoutShift(flyout, trayRect, bounds, area);
             if (!shift.HasValue)
             {
                 ShellLogger.Debug($"StartMenuMonitor: shell flyout {hwnd} left in place: flyout=({flyout.Left},{flyout.Top},{flyout.Right},{flyout.Bottom}), Explorer taskbar=({trayRect.Left},{trayRect.Top},{trayRect.Right},{trayRect.Bottom})");
@@ -56,7 +61,21 @@ namespace UltraWinBar.Utilities
             int x = flyout.Left + (int)shift.Value.X, y = flyout.Top + (int)shift.Value.Y;
             bool moved = SetWindowPos(hwnd, IntPtr.Zero, x, y, 0, 0,
                 (int)(SetWindowPosFlags.SWP_NOSIZE | SetWindowPosFlags.SWP_NOZORDER | SetWindowPosFlags.SWP_NOACTIVATE));
-            ShellLogger.Debug($"StartMenuMonitor: shell flyout {hwnd} moved to ({x},{y}): {moved}");
+            ShellLogger.Debug($"StartMenuMonitor: shell flyout {hwnd} moved from ({flyout.Left},{flyout.Top}) to ({x},{y}): {moved}");
+        }
+
+        private static bool IsShellExperienceHost(IntPtr hwnd)
+        {
+            GetWindowThreadProcessId(hwnd, out uint pid);
+            try
+            {
+                using var process = System.Diagnostics.Process.GetProcessById((int)pid);
+                return string.Equals(process.ProcessName, "ShellExperienceHost", StringComparison.OrdinalIgnoreCase);
+            }
+            catch (ArgumentException)
+            {
+                return false;
+            }
         }
 
         // Explorer's own (hidden) taskbar on that monitor; ours shares the class, so filter by process.

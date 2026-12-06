@@ -246,6 +246,22 @@ internal static class TaskOrderChecks
             throw new Exception("A window not docked to Explorer's taskbar must not move while it is parked.");
         Console.WriteLine("PASS: shell flyouts also move flush to our panel when Explorer's taskbar is auto-hidden and parked past the screen edge.");
 
+        // Regression: the network flyout is foreground while still 1x1 at (1338,458); moved once laid out, its window moved but
+        // its content stayed 74 px off our 148 px right panel (Explorer's parked taskbar is 222 px). It moves while unplaced.
+        var unplaced = R(1338, 458, 1339, 459);
+        var rightArea = new System.Windows.Rect(148, 40, 1772 - 148, 1040 - 40);
+        if (StartMenuPlacement.GetUnplacedFlyoutShift(unplaced, R(1918, 0, 2140, 1080), screenRect, rightArea) != new System.Windows.Vector(74, 0))
+            throw new Exception("An unplaced flyout must move by the gap between Explorer's parked right taskbar and our panel.");
+        if (StartMenuPlacement.GetUnplacedFlyoutShift(R(1338, 458, 1698, 1040), R(1918, 0, 2140, 1080), screenRect, rightArea) != null)
+            throw new Exception("A laid-out flyout is not moved as unplaced.");
+        if (StartMenuPlacement.GetUnplacedFlyoutShift(unplaced, R(1918, 0, 2066, 1080), screenRect, rightArea) != null)
+            throw new Exception("No move when Explorer's taskbar is as thick as our panel.");
+        if (StartMenuPlacement.GetUnplacedFlyoutShift(R(300, 458, 301, 459), R(-220, 0, 2, 1080), screenRect, rightArea) != new System.Windows.Vector(-74, 0))
+            throw new Exception("An unplaced flyout of a left taskbar must move to the left area edge.");
+        if (StartMenuPlacement.GetUnplacedFlyoutShift(R(1500, 600, 1501, 601), R(0, 1078, 1920, 1158), screenRect, rightArea) != new System.Windows.Vector(0, 40))
+            throw new Exception("An unplaced flyout of a bottom taskbar must move to the bottom area edge.");
+        Console.WriteLine("PASS: a tray flyout still unplaced (1x1) moves beside our panel before it lays out; a laid-out one is not moved that way.");
+
         var startMenuMonitorType = typeof(TaskAssignmentManager).Assembly.GetType("UltraWinBar.Utilities.StartMenuMonitor");
         var shouldHookMenuEvents = startMenuMonitorType?.GetMethod("ShouldHookMenuEvents", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
         if (shouldHookMenuEvents == null) throw new Exception("Start menu event hook policy is missing.");

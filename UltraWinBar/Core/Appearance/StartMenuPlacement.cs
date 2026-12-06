@@ -42,6 +42,23 @@ namespace UltraWinBar.Utilities
             return dx == 0 && dy == 0 ? null : new Vector(dx, dy);
         }
 
+        // A shell flyout is foreground while still 1x1 at its final top-left; moved later, its window moves but its
+        // content stays drawn where it was. Offset that puts it beside our panel instead of Explorer's taskbar,
+        // applied before it lays out. Null if it is laid out already or the offset is zero.
+        public static Vector? GetUnplacedFlyoutShift(NativeMethods.Rect flyout, NativeMethods.Rect explorerTray, NativeMethods.Rect monitor, Rect area)
+        {
+            if (flyout.Right - flyout.Left > 1 || flyout.Bottom - flyout.Top > 1) return null;
+            explorerTray = DockedPosition(explorerTray, monitor);
+            bool spansHeight = explorerTray.Top <= monitor.Top && explorerTray.Bottom >= monitor.Bottom;
+            bool spansWidth = explorerTray.Left <= monitor.Left && explorerTray.Right >= monitor.Right;
+            double dx = 0, dy = 0;
+            if (spansHeight && !spansWidth)
+                dx = explorerTray.Left > monitor.Left ? area.Right - explorerTray.Left : area.Left - explorerTray.Right;
+            else if (spansWidth && !spansHeight)
+                dy = explorerTray.Top > monitor.Top ? area.Bottom - explorerTray.Top : area.Top - explorerTray.Bottom;
+            return dx == 0 && dy == 0 ? null : new Vector(dx, dy);
+        }
+
         // An auto-hidden Explorer taskbar is parked just past the screen edge, yet flyouts still dock at its full
         // thickness: where it sits when shown.
         private static NativeMethods.Rect DockedPosition(NativeMethods.Rect tray, NativeMethods.Rect monitor)
