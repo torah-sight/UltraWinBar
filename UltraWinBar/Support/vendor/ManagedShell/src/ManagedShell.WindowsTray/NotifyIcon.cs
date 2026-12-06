@@ -468,7 +468,7 @@ namespace ManagedShell.WindowsTray
 
         public void IconMouseUp(MouseButton button, uint mouse, int doubleClickTime)
         {
-            ShellLogger.Debug($"NotifyIcon: {button} mouse button clicked: {Title}");
+            ShellLogger.Debug($"NotifyIcon: {button} mouse button clicked: {Title} (hWnd {HWnd}, uID {UID}, callback 0x{CallbackMessage:X}, version {Version}, GUID {GUID}, placement {Placement.Left},{Placement.Top} {Placement.Right}x{Placement.Bottom})");
 
             if (button == MouseButton.Left)
             {
