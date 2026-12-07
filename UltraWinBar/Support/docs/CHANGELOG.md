@@ -4,6 +4,18 @@
 
 The changelog is kept in three languages from 3.0.0-alpha-1; the earlier releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md) (English only).
 
+## 3.0.1 (2026-12-07)
+
+A fix of the tray.
+
+### Fixed
+
+- The windows of the network, the volume and the battery opened from the tray lie flush to the panel: they opened 74 px off it when Explorer's hidden taskbar was thicker than the panel.
+
+### Changed
+
+- The log of a click on a tray icon names the icon's window, ID, callback message, version, GUID and place, so that an icon whose menu does not open can be told apart.
+
 ## 3.0.0 (2026-11-30)
 
 The first public release of 3.0, after 2.5.0. The major number is for the Jewish calendar, which has grown from a month of days into a calendar of its own, built into the clock and drawn in a new look, Modern Glass. The two alphas below (builds of the repository, never published) describe every part in detail; this entry says what 3.0.0 is as a whole.
