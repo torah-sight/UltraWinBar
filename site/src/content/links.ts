@@ -1,7 +1,7 @@
 const REPO = 'https://github.com/torah-sight/UltraWinBar';
 
 /** The version the page offers; its files are on the page of its release. */
-const VERSION = '3.0.0';
+const VERSION = '3.0.1';
 const RELEASE_FILES = `${REPO}/releases/download/v${VERSION}`;
 
 /** The addresses the page points to. */

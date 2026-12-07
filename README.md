@@ -14,7 +14,7 @@ UltraWinBar is a fork of [RetroBar](https://github.com/dremin/RetroBar), the ups
 
 [Website](https://torah-sight.github.io/UltraWinBar/en/)
 
-[Download UltraWinBar 3.0.0: installer](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Setup.exe) · [portable build](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.0/UltraWinBar-3.0.0-Portable.zip) · [all releases](https://github.com/torah-sight/UltraWinBar/releases)
+[Download UltraWinBar 3.0.1: installer](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.1/UltraWinBar-3.0.1-Setup.exe) · [portable build](https://github.com/torah-sight/UltraWinBar/releases/download/v3.0.1/UltraWinBar-3.0.1-Portable.zip) · [all releases](https://github.com/torah-sight/UltraWinBar/releases)
 
 [![Current release](https://img.shields.io/github/v/release/torah-sight/UltraWinBar)](https://github.com/torah-sight/UltraWinBar/releases/latest) ![Build status](https://github.com/torah-sight/UltraWinBar/workflows/UltraWinBar/badge.svg)  [![Discord](https://img.shields.io/badge/discord-white?logo=discord)](https://discord.gg/8bGuPmerxC)
 
