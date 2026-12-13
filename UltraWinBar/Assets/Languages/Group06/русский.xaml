@@ -267,6 +267,7 @@
     <s:String x:Key="calendar_next_month">Следующий месяц</s:String>
     <s:String x:Key="calendar_settings">Настройки...</s:String>
     <s:String x:Key="calendar_close">Закрыть</s:String>
+    <s:String x:Key="calendar_minimize">Свернуть</s:String>
     <s:String x:Key="calendar_portion">Недельная глава: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">В эту субботу читают праздничное чтение</s:String>
     <s:String x:Key="calendar_day_of">{0}, день {1} из {2}</s:String>

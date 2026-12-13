@@ -268,6 +268,7 @@
 <s:String x:Key="calendar_next_month">Xahar li jmiss</s:String>
 <s:String x:Key="calendar_settings">Settings...</s:String>
 <s:String x:Key="calendar_close">Agħlaq</s:String>
+<s:String x:Key="calendar_minimize">Minimizza</s:String>
 <s:String x:Key="calendar_portion">Porzjoni tal-ġimgħa: {0}</s:String>
 <s:String x:Key="calendar_festival_reading">F’dan ix-Shabbat jinqara silta ta’ festa</s:String>
 <s:String x:Key="calendar_day_of">{0}, jum {1} minn {2}</s:String>

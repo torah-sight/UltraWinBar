@@ -265,6 +265,7 @@
     <s:String x:Key="calendar_next_month">Następny miesiąc</s:String>
     <s:String x:Key="calendar_settings">Ustawienia...</s:String>
     <s:String x:Key="calendar_close">Zamknij</s:String>
+    <s:String x:Key="calendar_minimize">Minimalizuj</s:String>
     <s:String x:Key="calendar_portion">Cotygodniowy fragment Tory: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">W ten szabat czyta się fragment świąteczny</s:String>
     <s:String x:Key="calendar_day_of">{0}, dzień {1} miesiąca {2}</s:String>

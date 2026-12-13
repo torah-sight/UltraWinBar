@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Sledeći mesec</s:String>
     <s:String x:Key="calendar_settings">Postavke...</s:String>
     <s:String x:Key="calendar_close">Zatvori</s:String>
+    <s:String x:Key="calendar_minimize">Umanji</s:String>
     <s:String x:Key="calendar_portion">Nedeljni odlomak: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Ovog šabata čita se praznični odlomak</s:String>
     <s:String x:Key="calendar_day_of">{0}, {1}. dan meseca {2}</s:String>

@@ -232,6 +232,7 @@
     <s:String x:Key="calendar_next_month">Следващ месец</s:String>
     <s:String x:Key="calendar_settings">Настройки...</s:String>
     <s:String x:Key="calendar_close">Затвори</s:String>
+    <s:String x:Key="calendar_minimize">Минимизиране</s:String>
     <s:String x:Key="calendar_portion">Седмична глава: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">На този шабат се чете празничен откъс</s:String>
     <s:String x:Key="calendar_day_of">{0}, ден {1} от {2}</s:String>

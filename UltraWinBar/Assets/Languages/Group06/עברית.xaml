@@ -212,6 +212,7 @@
     <s:String x:Key="calendar_next_month">החודש הבא</s:String>
     <s:String x:Key="calendar_settings">הגדרות...</s:String>
     <s:String x:Key="calendar_close">סגור</s:String>
+    <s:String x:Key="calendar_minimize">מזעור</s:String>
     <s:String x:Key="calendar_portion">פרשת השבוע: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">בשבת זו קוראים קריאה של חג</s:String>
     <s:String x:Key="calendar_day_of">{0}, יום {1} מתוך {2}</s:String>

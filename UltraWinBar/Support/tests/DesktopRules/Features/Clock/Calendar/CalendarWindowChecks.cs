@@ -648,9 +648,18 @@ internal static class CalendarWindowChecks
               DayDetailsBuilder.WithNow(fridayTimes, Day("2026-11-21"), Jerusalem, new DateTime(2026, 11, 20, 22, 30, 0, DateTimeKind.Utc), "Now", usCulture).Count == fridayTimes.Count + 1,
             "The line of the present moment is only on today by the place's clock (22:30 UTC is already the next day in Jerusalem), and moves with the minute.");
         Check(calendarCode.Contains("DayDetailsBuilder.WithNow(timesShown.Times, chosen, timesPlace, DateTime.UtcNow, Text(\"calendar_now\")") && calendarCode.Contains("private FrameworkElement NowLine(") &&
-              calendarCode.Contains("minuteTimer.Interval = TimeSpan.FromMilliseconds(60000 - DateTime.UtcNow.TimeOfDay.TotalMilliseconds % 60000 + 100)") &&
+              calendarCode.Contains("minuteTimer.Interval = TimeSpan.FromMilliseconds(period - DateTime.UtcNow.TimeOfDay.TotalMilliseconds % period + 100)") &&
               calendarCode.Contains("Closed += (_, _) => minuteTimer.Stop();") && calendarCode.Contains("StartMinuteTimer();"),
             "The window moves the present moment's line when the minute turns, while it is in sight.");
+        // The minimize button puts the window into the panels' task list; minimized it ticks every ten minutes, brought back it ticks once and goes on by the minute.
+        string[] languageFiles = Directory.GetFiles(Path.Combine(root.FullName, "UltraWinBar", "Assets", "Languages"), "*.xaml", SearchOption.AllDirectories);
+        var withoutMinimize = languageFiles.Where(file => !Path.GetFileName(file).StartsWith("English (") && !File.ReadAllText(file).Contains("x:Key=\"calendar_minimize\"")).Select(Path.GetFileName).ToList();
+        Check(calendarXaml.Contains("Click=\"Minimize_Click\"") && calendarXaml.Contains("ToolTip=\"{DynamicResource calendar_minimize}\"") &&
+              Regex.IsMatch(calendarCode, @"ShowInTaskbar = true;\s*WindowState = WindowState\.Minimized;") &&
+              calendarCode.Contains("double period = WindowState == WindowState.Minimized ? 600000 : 60000;") &&
+              Regex.IsMatch(calendarCode, @"StateChanged \+= \(_, _\) =>\s*\{\s*if \(WindowState != WindowState\.Minimized\)\s*\{\s*ShowInTaskbar = false;\s*RefreshToNow\(\);\s*\}\s*if \(IsVisible\) ScheduleMinute\(\);") &&
+              withoutMinimize.Count == 0,
+            $"The calendar has a minimize button: minimized it has a task button and ticks every ten minutes, brought back it ticks once; the tip is in every language (lacking: {string.Join(", ", withoutMinimize)}).");
         // The civil date is dd.mm.yyyy, with no name of a month, in every language.
         var civilCells = new[] { "English", "русский", "עברית", "العربية", "日本語" }
             .Select(language => DayDetailsBuilder.Cell(Day("2026-03-05"), Day("2026-03-01"), Day("2026-03-02"), false, language, null, Text)).ToArray();
@@ -800,8 +809,14 @@ internal static class CalendarWindowChecks
         Check(calendarXaml.Contains("x:Name=\"EveningEndShade\"") && calendarXaml.Contains("Points=\"1,0 1,1 0,1\"") &&
               calendarXaml.Contains("x:Name=\"EveningBeginShade\"") && calendarXaml.Contains("Points=\"0,0 1,0 0,1\"") &&
               calendarCode.Contains("EveningEnds = now.Civil == cell.Date") && calendarCode.Contains("EveningBegins = now.AfterSunset && now.Day == cell.Date") &&
-              calendarCode.Contains("shown.RebuildIfEveningChanged()"),
+              calendarCode.Contains("shown.RefreshToNow();"),
             "From sunset to midnight the two days share a shade, and a calendar shown again follows the sunset.");
+        // An open calendar follows the clock: each minute the times, and at a turn of the day or of the evening the grid and the details, as when just opened.
+        Check(calendarCode.Contains("private void RefreshToNow()") && calendarCode.Contains("if (DateTime.Today == dayShown && now.Civil == eveningShown && now.Day == hebrewDayShown)") &&
+              calendarCode.Contains("if (chosen.Date == dayShown)") && calendarCode.Contains("dayShown = DateTime.Today;") && calendarCode.Contains("hebrewDayShown = now.Day;") &&
+              Regex.IsMatch(calendarCode, @"ScheduleMinute\(\);\s*RefreshToNow\(\);") && Regex.IsMatch(calendarCode, @"if \(IsVisible\)\s*\{\s*RefreshToNow\(\);") &&
+              !calendarCode.Contains("RebuildIfEveningChanged"),
+            "Each minute, and when the window comes forward or into sight, it follows the clock: the line of the present moment moves, and a turn of the day or of the evening makes the grid and the details again, the window that stood on today going on to the new one.");
         // The calendar fills the work area of the clock's screen and is neither resized nor maximized.
         Check(!calendarXaml.Contains("SizeToContent") && calendarXaml.Contains("ResizeMode=\"NoResize\"") && calendarXaml.Contains("ResizeBorderThickness=\"0\"") &&
               calendarCode.Contains("shown.FillWorkArea(clock);") && calendarCode.Contains("Width = area.Width;") && calendarCode.Contains("Height = area.Height;") &&

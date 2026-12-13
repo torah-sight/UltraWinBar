@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Επόμενος μήνας</s:String>
     <s:String x:Key="calendar_settings">Ρυθμίσεις...</s:String>
     <s:String x:Key="calendar_close">Κλείσιμο</s:String>
+    <s:String x:Key="calendar_minimize">Ελαχιστοποίηση</s:String>
     <s:String x:Key="calendar_portion">Εβδομαδιαία παρασά: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Αυτό το Σαμπάτ διαβάζεται περικοπή εορτής</s:String>
     <s:String x:Key="calendar_day_of">{0}, ημέρα {1} του {2}</s:String>

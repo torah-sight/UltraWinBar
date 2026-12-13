@@ -258,6 +258,7 @@
     <s:String x:Key="calendar_next_month">Nächster Monat</s:String>
     <s:String x:Key="calendar_settings">Einstellungen...</s:String>
     <s:String x:Key="calendar_close">Schließen</s:String>
+    <s:String x:Key="calendar_minimize">Minimieren</s:String>
     <s:String x:Key="calendar_portion">Wöchentliche Parascha: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">An diesem Schabbat wird eine Festlesung gelesen</s:String>
     <s:String x:Key="calendar_day_of">{0}, Tag {1} von {2}</s:String>

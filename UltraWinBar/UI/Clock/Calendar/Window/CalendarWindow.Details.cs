@@ -294,7 +294,7 @@ namespace UltraWinBar
             return new Border { Child = row, Margin = new Thickness(0, 1, 0, 1), Padding = new Thickness(8, 1, RowInset, 1), BorderThickness = new Thickness(0, 1, 0, 1), BorderBrush = accent };
         }
 
-        // The line of the present moment moves on when the minute changes: a timer to the next change of it, while the window is in sight.
+        // The window follows the clock: a timer to the next change of the minute, while the window is in sight (see RefreshToNow).
         private readonly System.Windows.Threading.DispatcherTimer minuteTimer = new(System.Windows.Threading.DispatcherPriority.Background);
 
         private void StartMinuteTimer()
@@ -302,13 +302,13 @@ namespace UltraWinBar
             minuteTimer.Tick += (_, _) =>
             {
                 ScheduleMinute();
-                FillTimes();
+                RefreshToNow();
             };
             IsVisibleChanged += (_, _) =>
             {
                 if (IsVisible)
                 {
-                    FillTimes();
+                    RefreshToNow();
                     ScheduleMinute();
                 }
                 else
@@ -316,14 +316,26 @@ namespace UltraWinBar
                     minuteTimer.Stop();
                 }
             };
+            // Minimized, the window ticks every ten minutes; brought back, it ticks once at once and goes on by the minute.
+            StateChanged += (_, _) =>
+            {
+                if (WindowState != WindowState.Minimized)
+                {
+                    ShowInTaskbar = false;
+                    RefreshToNow();
+                }
+                if (IsVisible) ScheduleMinute();
+            };
             Closed += (_, _) => minuteTimer.Stop();
         }
 
-        // The minute turns at the same moment everywhere (zones differ by whole minutes), a little after it is safe.
+        // The minute turns at the same moment everywhere (zones differ by whole minutes), a little after it is safe; a minimized
+        // window waits for the next tenth minute.
         private void ScheduleMinute()
         {
+            double period = WindowState == WindowState.Minimized ? 600000 : 60000;
             minuteTimer.Stop();
-            minuteTimer.Interval = TimeSpan.FromMilliseconds(60000 - DateTime.UtcNow.TimeOfDay.TotalMilliseconds % 60000 + 100);
+            minuteTimer.Interval = TimeSpan.FromMilliseconds(period - DateTime.UtcNow.TimeOfDay.TotalMilliseconds % period + 100);
             minuteTimer.Start();
         }
 

@@ -272,6 +272,7 @@
     <s:String x:Key="calendar_next_month">Next month</s:String>
     <s:String x:Key="calendar_settings">Settings...</s:String>
     <s:String x:Key="calendar_close">Close</s:String>
+    <s:String x:Key="calendar_minimize">Minimize</s:String>
     <s:String x:Key="calendar_portion">Weekly portion: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">A festival reading is read this Shabbat</s:String>
     <s:String x:Key="calendar_day_of">{0}, day {1} of {2}</s:String>

@@ -266,6 +266,7 @@
     <s:String x:Key="calendar_next_month">Következő hónap</s:String>
     <s:String x:Key="calendar_settings">Beállítások...</s:String>
     <s:String x:Key="calendar_close">Bezárás</s:String>
+    <s:String x:Key="calendar_minimize">Kis méret</s:String>
     <s:String x:Key="calendar_portion">Heti szakasz: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Ezen a sábáton ünnepi felolvasás van</s:String>
     <s:String x:Key="calendar_day_of">{0}, {1}. nap, {2}</s:String>

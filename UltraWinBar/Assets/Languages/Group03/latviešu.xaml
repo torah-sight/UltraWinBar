@@ -259,6 +259,7 @@
     <s:String x:Key="calendar_next_month">Nākamais mēnesis</s:String>
     <s:String x:Key="calendar_settings">Iestatījumi...</s:String>
     <s:String x:Key="calendar_close">Aizvērt</s:String>
+    <s:String x:Key="calendar_minimize">Minimizēt</s:String>
     <s:String x:Key="calendar_portion">Nedēļas Toras daļa: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Šajā šabatā tiek lasīts svētku teksts</s:String>
     <s:String x:Key="calendar_day_of">{0}, {1}. diena no {2}</s:String>

@@ -31,13 +31,31 @@ namespace UltraWinBar
 
         private static bool HebrewGrid => Settings.Instance.CalendarHebrewGrid;
 
-        // The evening the grid was built for (the civil day after whose sunset it was), to build it again when that changed.
+        // The moment the window was built for: the computer's day, the Hebrew day of the place and the evening (the civil day after
+        // whose sunset it was). When any of them turns, the window is made again, as if it had just been opened.
         private DateTime? eveningShown;
+        private DateTime dayShown = DateTime.Today;
+        private DateTime hebrewDayShown;
 
-        private void RebuildIfEveningChanged()
+        // Each minute, and when the window comes forward: a turn of the day or of the evening (sunset) makes the grid and the details
+        // again, and a window that stood on today goes on to the new today; a day the user chose elsewhere stays. Otherwise only the
+        // line of the present moment moves among the times.
+        private void RefreshToNow()
         {
-            if (HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace()).Civil != eveningShown) Rebuild();
+            HebrewDayNow now = HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace());
+            if (DateTime.Today == dayShown && now.Civil == eveningShown && now.Day == hebrewDayShown)
+            {
+                FillTimes();
+                return;
+            }
+            if (chosen.Date == dayShown)
+            {
+                chosen = DateTime.Today;
+                month = CalendarGrid.MonthStart(chosen, HebrewGrid);
+            }
+            Rebuild();
         }
+
         private DateTime chosen = DateTime.Today;
         private bool rebuilding;
 
@@ -200,8 +218,7 @@ namespace UltraWinBar
                     if (Settings.Instance.ShowHebrewDate) Application.Current?.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(() => Prepare()));
                 };
             }
-            if (!created) shown.RebuildIfEveningChanged();
-            else if (shown.eveningShown != HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace()).Civil) shown.Rebuild();
+            shown.RefreshToNow();
             shown.FillWorkArea(clock);
             if (created && shown.warm)
             {
@@ -241,6 +258,13 @@ namespace UltraWinBar
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+        // A window kept out of the task list has no button to come back from: it has one while it is minimized.
+        private void Minimize_Click(object sender, RoutedEventArgs e)
+        {
+            ShowInTaskbar = true;
+            WindowState = WindowState.Minimized;
+        }
 
         public CalendarWindow()
         {
@@ -372,6 +396,8 @@ namespace UltraWinBar
             NextButton.SetResourceReference(ToolTipProperty, ArrowsSwapped ? "calendar_previous_month" : "calendar_next_month");
             HebrewDayNow now = HebrewDayClock.Now(DateTime.UtcNow, ClockZones.CalendarPlace());
             eveningShown = now.Civil;
+            dayShown = DateTime.Today;
+            hebrewDayShown = now.Day;
             // The list in sight keeps showing the month (the kind of grid may have changed what that is).
             foreach (var pair in made.Where(pair => pair.Value.List == current).ToList()) made.Remove(pair.Key);
             if (made.TryGetValue(month, out var other)) Free(other.List);

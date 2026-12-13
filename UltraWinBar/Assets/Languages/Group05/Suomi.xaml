@@ -248,6 +248,7 @@
     <s:String x:Key="calendar_next_month">Seuraava kuukausi</s:String>
     <s:String x:Key="calendar_settings">Asetukset...</s:String>
     <s:String x:Key="calendar_close">Sulje</s:String>
+    <s:String x:Key="calendar_minimize">Pienennä</s:String>
     <s:String x:Key="calendar_portion">Viikon parasha: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Tänä Shabbatina luetaan juhlapäivän lukukappale</s:String>
     <s:String x:Key="calendar_day_of">{0}, {1}. päivä kuuta {2}</s:String>

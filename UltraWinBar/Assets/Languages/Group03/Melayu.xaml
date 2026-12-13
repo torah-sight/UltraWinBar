@@ -259,6 +259,7 @@
     <s:String x:Key="calendar_next_month">Bulan seterusnya</s:String>
     <s:String x:Key="calendar_settings">Tetapan...</s:String>
     <s:String x:Key="calendar_close">Tutup</s:String>
+    <s:String x:Key="calendar_minimize">Minimumkan</s:String>
     <s:String x:Key="calendar_portion">Bahagian mingguan: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Bacaan perayaan dibaca pada Shabbat ini</s:String>
     <s:String x:Key="calendar_day_of">{0}, hari {1} bagi {2}</s:String>

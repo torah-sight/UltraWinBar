@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Næsti mánuður</s:String>
     <s:String x:Key="calendar_settings">Stillingar...</s:String>
     <s:String x:Key="calendar_close">Loka</s:String>
+    <s:String x:Key="calendar_minimize">Lágmarka</s:String>
     <s:String x:Key="calendar_portion">Vikulegur Torah-lestrarhluti: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Hátíðarlesning er lesin þennan Shabbat</s:String>
     <s:String x:Key="calendar_day_of">{0}, dagur {1} í {2}</s:String>

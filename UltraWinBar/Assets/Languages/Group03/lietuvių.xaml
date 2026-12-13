@@ -260,6 +260,7 @@
     <s:String x:Key="calendar_next_month">Kitas mėnuo</s:String>
     <s:String x:Key="calendar_settings">Parametrai...</s:String>
     <s:String x:Key="calendar_close">Užverti</s:String>
+    <s:String x:Key="calendar_minimize">Sumažinti</s:String>
     <s:String x:Key="calendar_portion">Savaitės Toros dalis: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Šį šabą skaitoma šventinė ištrauka</s:String>
     <s:String x:Key="calendar_day_of">{0}, {1}-oji {2} diena</s:String>

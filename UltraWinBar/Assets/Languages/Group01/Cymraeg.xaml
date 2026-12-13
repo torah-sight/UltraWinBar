@@ -258,6 +258,7 @@
     <s:String x:Key="calendar_next_month">Mis nesaf</s:String>
     <s:String x:Key="calendar_settings">Gosodiadau...</s:String>
     <s:String x:Key="calendar_close">Cau</s:String>
+    <s:String x:Key="calendar_minimize">Lleihau</s:String>
     <s:String x:Key="calendar_portion">Cyfran wythnosol: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Darllenir darlleniad gŵyl ar y Shabbat hwn</s:String>
     <s:String x:Key="calendar_day_of">{0}, diwrnod {1} o {2}</s:String>

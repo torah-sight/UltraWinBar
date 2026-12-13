@@ -258,6 +258,7 @@
     <s:String x:Key="calendar_next_month">Příští měsíc</s:String>
     <s:String x:Key="calendar_settings">Nastavení...</s:String>
     <s:String x:Key="calendar_close">Zavřít</s:String>
+    <s:String x:Key="calendar_minimize">Minimalizovat</s:String>
     <s:String x:Key="calendar_portion">Týdenní paraša: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">O tomto šabatu se čte festivalové čtení</s:String>
     <s:String x:Key="calendar_day_of">{0}, den {1} z {2}</s:String>

@@ -243,6 +243,7 @@
     <s:String x:Key="calendar_next_month">다음 달</s:String>
     <s:String x:Key="calendar_settings">설정...</s:String>
     <s:String x:Key="calendar_close">닫기</s:String>
+    <s:String x:Key="calendar_minimize">최소화</s:String>
     <s:String x:Key="calendar_portion">주간 토라 포션: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">이번 샤바트에는 축제 독서가 있습니다</s:String>
     <s:String x:Key="calendar_day_of">{0}, {2}월 {1}일</s:String>

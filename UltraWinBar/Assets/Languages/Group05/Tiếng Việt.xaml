@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Tháng sau</s:String>
     <s:String x:Key="calendar_settings">Cài đặt...</s:String>
     <s:String x:Key="calendar_close">Đóng</s:String>
+    <s:String x:Key="calendar_minimize">Thu nhỏ</s:String>
     <s:String x:Key="calendar_portion">Phần Torah hằng tuần: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Shabbat này đọc phần kinh ngày lễ</s:String>
     <s:String x:Key="calendar_day_of">{0}, ngày {1} tháng {2}</s:String>

@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">下個月</s:String>
     <s:String x:Key="calendar_settings">設定...</s:String>
     <s:String x:Key="calendar_close">關閉</s:String>
+    <s:String x:Key="calendar_minimize">最小化</s:String>
     <s:String x:Key="calendar_portion">每週妥拉段落：{0}</s:String>
     <s:String x:Key="calendar_festival_reading">本安息日誦讀節日經文</s:String>
     <s:String x:Key="calendar_day_of">{0}，{2}的第 {1} 日</s:String>

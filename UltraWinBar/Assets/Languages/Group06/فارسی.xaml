@@ -272,6 +272,7 @@
     <s:String x:Key="calendar_next_month">ماه بعد</s:String>
     <s:String x:Key="calendar_settings">تنظیمات...</s:String>
     <s:String x:Key="calendar_close">بستن</s:String>
+    <s:String x:Key="calendar_minimize">کوچک کردن</s:String>
     <s:String x:Key="calendar_portion">بخش هفتگی تورات: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">در این شبات، قرائت ویژهٔ عید انجام می‌شود</s:String>
     <s:String x:Key="calendar_day_of">{0}، روز {1} از {2}</s:String>

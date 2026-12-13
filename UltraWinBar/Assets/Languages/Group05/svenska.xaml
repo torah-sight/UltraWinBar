@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Nästa månad</s:String>
     <s:String x:Key="calendar_settings">Inställningar...</s:String>
     <s:String x:Key="calendar_close">Stäng</s:String>
+    <s:String x:Key="calendar_minimize">Minimera</s:String>
     <s:String x:Key="calendar_portion">Veckans parasha: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">En högtidsläsning läses denna Shabbat</s:String>
     <s:String x:Key="calendar_day_of">{0}, dag {1} av {2}</s:String>

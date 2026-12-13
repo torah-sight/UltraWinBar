@@ -267,6 +267,7 @@
     <s:String x:Key="calendar_next_month">次の月</s:String>
     <s:String x:Key="calendar_settings">設定...</s:String>
     <s:String x:Key="calendar_close">閉じる</s:String>
+    <s:String x:Key="calendar_minimize">最小化</s:String>
     <s:String x:Key="calendar_portion">今週のトーラーの朗読箇所: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">今週のシャバットには祭日の朗読箇所が読まれます</s:String>
     <s:String x:Key="calendar_day_of">{0}、{2}の{1}日目</s:String>

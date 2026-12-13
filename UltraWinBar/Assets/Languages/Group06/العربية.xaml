@@ -272,6 +272,7 @@
     <s:String x:Key="calendar_next_month">الشهر التالي</s:String>
     <s:String x:Key="calendar_settings">الإعدادات...</s:String>
     <s:String x:Key="calendar_close">إغلاق</s:String>
+    <s:String x:Key="calendar_minimize">تصغير</s:String>
     <s:String x:Key="calendar_portion">القراءة الأسبوعية: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">تُقرأ قراءة العيد في هذا السبت</s:String>
     <s:String x:Key="calendar_day_of">{0}، اليوم {1} من {2}</s:String>

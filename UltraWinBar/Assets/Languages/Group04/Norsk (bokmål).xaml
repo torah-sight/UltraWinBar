@@ -257,6 +257,7 @@
     <s:String x:Key="calendar_next_month">Neste måned</s:String>
     <s:String x:Key="calendar_settings">Innstillinger...</s:String>
     <s:String x:Key="calendar_close">Lukk</s:String>
+    <s:String x:Key="calendar_minimize">Minimer</s:String>
     <s:String x:Key="calendar_portion">Ukens parsja: {0}</s:String>
     <s:String x:Key="calendar_festival_reading">Denne shabbaten leses en høytidstekst</s:String>
     <s:String x:Key="calendar_day_of">{0}, dag {1} i {2}</s:String>
