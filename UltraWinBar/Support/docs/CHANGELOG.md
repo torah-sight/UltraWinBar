@@ -4,6 +4,20 @@
 
 The changelog is kept in three languages from 3.0.0-alpha-1; the earlier releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md) (English only).
 
+## 3.0.2 (2026-12-13)
+
+The open calendar follows the clock, and it can be minimized.
+
+### Added
+
+- A minimize button in the title bar of the calendar: the window goes into the panels' task list (it has a button there only while it is minimized) and comes back from it.
+- A minimized calendar ticks every tenth minute instead of every minute; brought back, it ticks once at once and goes on by the minute.
+
+### Fixed
+
+- An open calendar did not follow the time: only the line of the present moment moved among the times of the day. Now each minute it is checked, and when the day or the evening (sunset) turns, the grid, its marks of today and of the evening, the times of the day and the Hebrew date are made again, as if the window had just been opened. A window that stood on today goes on to the new today; a day chosen elsewhere stays.
+- The close cross and the minimize dash of the calendar's title bar stand at the height of the settings gear (they are drawn now, not typed with a font's glyph, which sat lower).
+
 ## 3.0.1 (2026-12-07)
 
 A fix of the tray.
