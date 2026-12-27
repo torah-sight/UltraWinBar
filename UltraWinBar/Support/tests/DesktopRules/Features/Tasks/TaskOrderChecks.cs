@@ -210,6 +210,12 @@ internal static class TaskOrderChecks
             throw new Exception("Start menu anchor must prefer the Start-hosting panel on the menu's monitor, then any panel there, then the primary Start panel.");
         Console.WriteLine("PASS: a Start menu not opened by our button still anchors to a panel: Start-hosting panel on its monitor first.");
 
+        // Regression: Open Shell's Shut down submenu was taken for the menu, made transparent and never placed: it blinked.
+        if (!StartMenuPlacement.IsSubmenu((IntPtr)2, true, (IntPtr)1, true) || StartMenuPlacement.IsSubmenu((IntPtr)1, true, (IntPtr)1, true) ||
+            StartMenuPlacement.IsSubmenu((IntPtr)2, true, (IntPtr)1, false) || StartMenuPlacement.IsSubmenu((IntPtr)2, false, (IntPtr)1, true))
+            throw new Exception("An Open Shell window beside the menu in sight is its submenu, and only that.");
+        Console.WriteLine("PASS: Open Shell's submenus are not placed as the Start menu.");
+
         // Regression: Win+K docked to Explorer's 222 px hidden taskbar, leaving a 64 px gap before our 158 px right panel.
         ManagedShell.Interop.NativeMethods.Rect R(int l, int t, int r, int b) => new() { Left = l, Top = t, Right = r, Bottom = b };
         var screenRect = R(0, 0, 1920, 1080);

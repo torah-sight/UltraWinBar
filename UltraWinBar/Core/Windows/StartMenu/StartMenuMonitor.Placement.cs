@@ -198,6 +198,14 @@ namespace UltraWinBar.Utilities
 
         private void relocateStartMenu(IntPtr hStartMenu)
         {
+            // A submenu stays where Open Shell puts it: hidden and placed as the menu, it blinked.
+            if (StartMenuPlacement.IsSubmenu(hStartMenu, IsOpenShellMenu(hStartMenu), _positionedMenu,
+                IsWindowVisible(_positionedMenu) && IsOpenShellMenu(_positionedMenu)))
+            {
+                CorrectPlacement();
+                return;
+            }
+
             IntPtr anchor = _placementTaskbar != IntPtr.Zero ? _placementTaskbar : FindAnchorTaskbar(hStartMenu);
             if (_positionedMenu == hStartMenu && _correctPlacement != null && _positionedTaskbar == anchor)
             {

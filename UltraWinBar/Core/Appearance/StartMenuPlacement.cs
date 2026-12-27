@@ -75,6 +75,10 @@ namespace UltraWinBar.Utilities
                 : new NativeMethods.Rect(tray.Left, monitor.Top, tray.Right, monitor.Top + tray.Height);
         }
 
+        // Open Shell's submenus have the menu's window class: while the placed menu is in sight, another such window is its submenu.
+        public static bool IsSubmenu(IntPtr window, bool openShell, IntPtr placed, bool placedOpenShellInSight) =>
+            openShell && placedOpenShellInSight && window != placed;
+
         // Panel to anchor a menu we did not open (Win key, other launchers): the Start-hosting panel on
         // the menu's monitor, else any panel there, else the primary Start-hosting panel. -1 if none.
         public static int ChooseAnchor(IReadOnlyList<(IntPtr Monitor, bool HostsStart, bool Primary)> bars, IntPtr menuMonitor)
