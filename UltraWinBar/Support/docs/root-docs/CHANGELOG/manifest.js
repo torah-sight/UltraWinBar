@@ -1,5 +1,6 @@
 export default [
   "title",
+  "v3-0-3",
   "v3-0-2",
   "v3-0-1",
   "v3-release",

@@ -4,6 +4,14 @@
 
 The changelog is kept in three languages from 3.0.0-alpha-1; the earlier releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md) (English only).
 
+## 3.0.3 (2026-12-27)
+
+A fix of the Start menu of Open-Shell.
+
+### Fixed
+
+- A submenu of Open-Shell's Start menu (such as the one beside "Shut down") blinked, so that its items were hard to choose: the panel took it for the menu itself, made it transparent and waited to show it at the menu's place. Now it is left where Open-Shell puts it, and a large submenu is no longer moved there either.
+
 ## 3.0.2 (2026-12-13)
 
 The open calendar follows the clock, and it can be minimized.
